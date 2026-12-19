@@ -1,1 +1,387 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruang Belajar Reseller</title></head><body style="font-family:sans-serif;text-align:center;padding:40px"><h1>Ruang Belajar Reseller</h1><p>Sedang disiapkan.</p></body></html>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web Belajar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6FB;--card:#fff;--ink:#0B1F4B;--text:#33436B;--mute:#6B7899;--line:#DDE3F0;--accent:#7C4DFF;--accent-soft:#EFE9FF;--navy:#0B1F4B;--ok:#1FA37A;--bad:#D64550;--shadow:0 10px 30px rgba(11,31,75,.08)}
+:root[data-theme="dark"]{--bg:#0A1330;--card:#122049;--ink:#F2F5FF;--text:#C5CEEA;--mute:#8E9BC4;--line:#223165;--accent:#9B7BFF;--accent-soft:#241C55;--navy:#050B20;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;color:var(--ink);line-height:1.2}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:linear-gradient(135deg,var(--navy),#2A1F7A);color:#fff;padding:20px 0 64px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font:700 18px Poppins;letter-spacing:.14em;display:flex;gap:10px;align-items:center}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#7C4DFF,#B39DFF);display:inline-block}
+.icon-btn{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:500}
+.hero{padding-top:48px}
+.hero h1{color:#fff;font-size:clamp(30px,6vw,52px);font-weight:800;max-width:760px}
+.hero p{margin-top:14px;color:#D5DBF5;font-size:clamp(16px,2.4vw,20px);max-width:620px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 22px;font-weight:600;cursor:pointer;background:var(--accent);color:#fff;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.btn.small{padding:7px 13px;font-size:14px;border-radius:10px}
+.btn.danger{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero .btn{margin-top:26px;background:#fff;color:var(--navy)}
+.panel{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:20px}
+.tools{margin-top:-36px;display:grid;grid-template-columns:1fr;gap:14px;position:relative}
+@media(min-width:760px){.tools{grid-template-columns:1.4fr 1fr}}
+.search{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 16px;outline:none}
+.search:focus,.field:focus{border-color:var(--accent)}
+.prog-label{display:flex;justify-content:space-between;font-weight:600;color:var(--ink);font-size:15px}
+.track{height:10px;border-radius:6px;background:var(--line);margin-top:10px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--navy),var(--accent));border-radius:6px;transition:width .5s}
+.sec-title{margin:40px 0 16px;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border-radius:18px;padding:20px;box-shadow:var(--shadow);cursor:pointer;border:2px solid transparent;transition:transform .2s,border-color .2s;display:flex;flex-direction:column;gap:8px;position:relative}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card .no{font:600 13px Poppins;letter-spacing:.16em;color:var(--accent)}
+.card h3{font-size:20px}
+.card p{font-size:15px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.done{position:absolute;top:14px;right:14px;background:var(--ok);color:#fff;border-radius:999px;font-size:12px;padding:3px 10px;font-weight:600}
+.admin-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.empty{text-align:center;padding:48px 20px;color:var(--mute);background:var(--card);border-radius:18px;border:2px dashed var(--line)}
+.overlay{position:fixed;inset:0;background:rgba(5,11,32,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 16px;z-index:50}
+.overlay.on{display:flex}
+.modal{background:var(--card);border-radius:22px;max-width:720px;width:100%;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+.modal h2{font-size:26px;margin:4px 0 14px}
+.modal .tag{font:600 12px Poppins;letter-spacing:.18em;color:var(--accent)}
+.modal img{max-width:100%;border-radius:14px;margin:10px 0}
+.body{white-space:pre-wrap;font-size:17px}
+.box{border-radius:14px;padding:14px 16px;margin-top:16px}
+.box.ex{background:var(--accent-soft)}
+.box.sm{background:var(--navy);color:#fff}
+.box.sm b{color:#B39DFF;font:600 12px Poppins;letter-spacing:.2em;display:block;margin-bottom:4px}
+.box.ex b{color:var(--accent);font:600 12px Poppins;letter-spacing:.2em;display:block;margin-bottom:4px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.field{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;outline:none;margin-top:6px}
+textarea.field{min-height:110px;resize:vertical}
+label.l{display:block;margin-top:14px;font-weight:600;color:var(--ink);font-size:14px}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+.adminbar{position:sticky;top:0;z-index:40;background:var(--accent);color:#fff;padding:10px 0}
+.adminbar .wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.adminbar .btn{background:#fff;color:var(--navy)}
+.adminbar .btn.save{background:var(--ok);color:#fff}
+.adminbar .st{margin-left:auto;font-size:14px;font-weight:600}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;border:0;border-radius:999px;background:var(--navy);color:#fff;padding:10px 18px;font-weight:600;cursor:pointer;opacity:.85;box-shadow:var(--shadow)}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt.right{border-color:var(--ok);background:rgba(31,163,122,.14)}
+.opt.wrong{border-color:var(--bad);background:rgba(214,69,80,.12)}
+.score{font:800 56px Poppins;color:var(--accent);text-align:center;margin:10px 0}
+footer{margin:60px 0 40px;text-align:center;color:var(--mute);font-size:15px}
+footer strong{color:var(--ink)}
+.qrow{border:2px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;z-index:90;display:none;max-width:90vw}
+</style>
+</head>
+<body>
+<div id="adminbar" class="adminbar" hidden>
+  <div class="wrap">
+    <button class="btn small" id="aAdd">+ Materi</button>
+    <button class="btn small" id="aQuiz">Kelola kuis</button>
+    <button class="btn small" id="aSet">Pengaturan web</button>
+    <button class="btn small" id="aDl">Unduh JSON</button>
+    <button class="btn small save" id="aSave" disabled>Simpan ke GitHub</button>
+    <button class="btn small" id="aOut">Keluar</button>
+    <span class="st" id="aSt"></span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <div class="logo"><i></i><span id="logoText">WEB BELAJAR</span></div>
+      <button class="icon-btn" id="theme" aria-label="Ganti tema">Tema</button>
+    </div>
+    <div class="hero">
+      <h1 id="hTitle">Web Belajar</h1>
+      <p id="hSub"></p>
+      <a href="#materi" class="btn">Mulai Belajar</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tools">
+    <div class="panel"><input class="search" id="q" type="search" placeholder="Cari materi..." aria-label="Cari materi"></div>
+    <div class="panel">
+      <div class="prog-label"><span>Progres belajar</span><span id="pTxt">0 dari 0</span></div>
+      <div class="track"><div class="fill" id="pFill"></div></div>
+    </div>
+  </div>
+
+  <h2 class="sec-title" id="materi">Materi</h2>
+  <div class="grid" id="grid"></div>
+
+  <div id="quizSec" hidden>
+    <h2 class="sec-title">Kuis</h2>
+    <div class="panel"><p id="quizInfo"></p><div class="actions"><button class="btn" id="quizStart">Mulai Kuis</button></div></div>
+  </div>
+
+  <footer id="closing"></footer>
+</main>
+
+<button class="fab" id="fab">Admin</button>
+
+<div class="overlay" id="ov"><div class="modal" id="md"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ KONFIGURASI ============ */
+const DATA_PATH='data/materials.json';
+const LS={prog:'wb_progress',theme:'wb_theme',admin:'wb_admin'};
+
+/* ============ UTIL ============ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',3500)}
+function openModal(h){$('md').innerHTML=h;$('ov').classList.add('on')}
+function closeModal(){$('ov').classList.remove('on');$('md').innerHTML=''}
+$('ov').addEventListener('mousedown',e=>{if(e.target===$('ov'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* ============ STATE ============ */
+let data={title:'Web Belajar',subtitle:'',closing:'',materials:[],quiz:[]};
+let dirty=false, admin=null; // admin={repo,branch,token}
+let progress=lsGet(LS.prog,[]);
+
+/* ============ TEMA ============ */
+function applyTheme(t){document.documentElement.dataset.theme=t;lsSet(LS.theme,t)}
+applyTheme(lsGet(LS.theme,matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('theme').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+
+/* ============ RENDER PUBLIK ============ */
+function renderHead(){
+  document.title=data.title||'Web Belajar';
+  $('hTitle').textContent=data.title||'Web Belajar';
+  $('logoText').textContent=(data.title||'WEB BELAJAR').toUpperCase().slice(0,22);
+  $('hSub').textContent=data.subtitle||'';
+  $('closing').innerHTML=data.closing?`<strong>${esc(data.closing)}</strong>`:'';
+}
+function renderProgress(){
+  const ids=data.materials.map(m=>m.id);
+  const n=progress.filter(p=>ids.includes(p)).length,t=ids.length;
+  $('pTxt').textContent=`${n} dari ${t}`;
+  $('pFill').style.width=(t?n/t*100:0)+'%';
+}
+function renderGrid(){
+  const q=$('q').value.trim().toLowerCase();
+  const list=data.materials.map((m,i)=>({m,i})).filter(({m})=>!q||(m.title+' '+m.body).toLowerCase().includes(q));
+  if(!data.materials.length){
+    $('grid').innerHTML=`<div class="empty" style="grid-column:1/-1">Belum ada materi.${admin?' Klik "+ Materi" di bar atas untuk menambahkan.':''}</div>`;return;
+  }
+  if(!list.length){$('grid').innerHTML=`<div class="empty" style="grid-column:1/-1">Tidak ada materi yang cocok dengan pencarian.</div>`;return}
+  $('grid').innerHTML=list.map(({m,i})=>`
+   <div class="card" data-id="${esc(m.id)}">
+     ${progress.includes(m.id)?'<span class="done">Selesai</span>':''}
+     <span class="no">MATERI ${String(i+1).padStart(2,'0')}</span>
+     <h3>${esc(m.title)}</h3>
+     <p>${esc(m.body)}</p>
+     ${admin?`<div class="admin-row">
+        <button class="btn small ghost" data-act="up" data-id="${esc(m.id)}">↑</button>
+        <button class="btn small ghost" data-act="down" data-id="${esc(m.id)}">↓</button>
+        <button class="btn small" data-act="edit" data-id="${esc(m.id)}">Edit</button>
+        <button class="btn small danger" data-act="del" data-id="${esc(m.id)}">Hapus</button></div>`:''}
+   </div>`).join('');
+}
+function renderQuiz(){
+  const has=data.quiz.length>0;$('quizSec').hidden=!has&&!admin;
+  $('quizInfo').textContent=has?`${data.quiz.length} soal pilihan ganda. Uji pemahamanmu dari materi di atas.`:'Belum ada soal kuis. Tambahkan lewat "Kelola kuis".';
+  $('quizStart').disabled=!has;
+}
+function renderAll(){renderHead();renderGrid();renderProgress();renderQuiz()}
+$('q').addEventListener('input',renderGrid);
+
+/* ============ DETAIL MATERI ============ */
+function openMaterial(id){
+  const i=data.materials.findIndex(m=>m.id===id);if(i<0)return;const m=data.materials[i];
+  const done=progress.includes(id);
+  openModal(`<span class="tag">MATERI ${String(i+1).padStart(2,'0')} / ${String(data.materials.length).padStart(2,'0')}</span>
+   <h2>${esc(m.title)}</h2>
+   ${m.image?`<img src="${esc(m.image)}" alt="">`:''}
+   <div class="body">${esc(m.body)}</div>
+   ${m.example?`<div class="box ex"><b>CONTOH</b>${esc(m.example)}</div>`:''}
+   ${m.summary?`<div class="box sm"><b>RINGKASAN</b>${esc(m.summary)}</div>`:''}
+   <div class="actions">
+     <button class="btn" id="markBtn">${done?'Batalkan tanda selesai':'Tandai sudah dipelajari'}</button>
+     ${i<data.materials.length-1?`<button class="btn ghost" id="nextBtn">Materi berikutnya</button>`:''}
+     <button class="btn ghost" id="closeBtn">Tutup</button>
+   </div>`);
+  $('markBtn').onclick=()=>{progress=done?progress.filter(p=>p!==id):[...progress,id];lsSet(LS.prog,progress);renderGrid();renderProgress();openMaterial(id)};
+  if($('nextBtn'))$('nextBtn').onclick=()=>openMaterial(data.materials[i+1].id);
+  $('closeBtn').onclick=closeModal;
+}
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');
+  if(b){e.stopPropagation();const id=b.dataset.id,a=b.dataset.act;
+    if(a==='edit')editMaterial(id);
+    else if(a==='del'){if(confirm('Hapus materi ini?')){data.materials=data.materials.filter(m=>m.id!==id);changed();renderAll()}}
+    else{const i=data.materials.findIndex(m=>m.id===id),j=a==='up'?i-1:i+1;if(j>=0&&j<data.materials.length){[data.materials[i],data.materials[j]]=[data.materials[j],data.materials[i]];changed();renderAll()}}
+    return}
+  const c=e.target.closest('.card');if(c)openMaterial(c.dataset.id);
+});
+
+/* ============ KUIS ============ */
+function startQuiz(){
+  const qs=data.quiz;let i=0,score=0;
+  function show(){
+    if(i>=qs.length){
+      openModal(`<span class="tag">HASIL KUIS</span><h2>Skor kamu</h2><div class="score">${Math.round(score/qs.length*100)}</div>
+      <p style="text-align:center">${score} dari ${qs.length} soal benar</p>
+      <div class="actions" style="justify-content:center"><button class="btn" id="again">Ulangi</button><button class="btn ghost" id="cl">Tutup</button></div>`);
+      $('again').onclick=()=>{i=0;score=0;show()};$('cl').onclick=closeModal;return}
+    const q=qs[i];
+    openModal(`<span class="tag">SOAL ${i+1} / ${qs.length}</span><h2 style="font-size:22px">${esc(q.q)}</h2>
+      ${q.options.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}
+      <div class="actions"><button class="btn ghost" id="cl">Tutup</button></div>`);
+    $('cl').onclick=closeModal;
+    document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.k;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.style.cursor='default'});
+      document.querySelectorAll('.opt')[q.answer].classList.add('right');
+      if(k===q.answer)score++;else b.classList.add('wrong');
+      setTimeout(()=>{i++;show()},1100)});
+  }
+  show();
+}
+$('quizStart').onclick=startQuiz;
+
+/* ============ ADMIN: FORM ============ */
+function changed(){dirty=true;$('aSave').disabled=false;$('aSt').textContent='Ada perubahan yang belum disimpan'}
+function matForm(m){
+  return `<h2>${m?'Edit materi':'Tambah materi'}</h2>
+   <label class="l">Judul</label><input class="field" id="fT" value="${esc(m?.title)}">
+   <label class="l">Penjelasan</label><textarea class="field" id="fB" style="min-height:160px">${esc(m?.body)}</textarea>
+   <label class="l">Contoh (opsional)</label><textarea class="field" id="fE">${esc(m?.example)}</textarea>
+   <label class="l">Ringkasan singkat (opsional)</label><input class="field" id="fS" value="${esc(m?.summary)}">
+   <label class="l">Link gambar (opsional)</label><input class="field" id="fI" value="${esc(m?.image)}" placeholder="https://... atau images/foto.png">
+   <div class="hint">Untuk gambar sendiri, upload ke folder images/ di repo GitHub lalu tulis images/namafile.png</div>
+   <div class="actions"><button class="btn" id="fOk">Simpan</button><button class="btn ghost" id="fNo">Batal</button></div>`;
+}
+function editMaterial(id){
+  const m=id?data.materials.find(x=>x.id===id):null;openModal(matForm(m));
+  $('fNo').onclick=closeModal;
+  $('fOk').onclick=()=>{
+    const t=$('fT').value.trim();if(!t){toast('Judul wajib diisi');return}
+    const o={id:m?.id||uid(),title:t,body:$('fB').value.trim(),example:$('fE').value.trim(),summary:$('fS').value.trim(),image:$('fI').value.trim()};
+    if(m)Object.assign(m,o);else data.materials.push(o);
+    changed();renderAll();closeModal();toast('Materi tersimpan di draf. Klik "Simpan ke GitHub" agar tayang.');
+  };
+}
+function quizManager(){
+  const draw=()=>{
+    openModal(`<h2>Kelola kuis</h2>
+    ${data.quiz.length?data.quiz.map((q,i)=>`<div class="qrow"><b>${i+1}. ${esc(q.q)}</b><div class="hint">Jawaban benar: ${esc(q.options[q.answer])}</div>
+      <div class="admin-row"><button class="btn small" data-e="${i}">Edit</button><button class="btn small danger" data-d="${i}">Hapus</button></div></div>`).join(''):'<div class="empty">Belum ada soal.</div>'}
+    <div class="actions"><button class="btn" id="qAdd">+ Tambah soal</button><button class="btn ghost" id="qCl">Tutup</button></div>`);
+    $('qCl').onclick=closeModal;$('qAdd').onclick=()=>qForm(-1);
+    document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>qForm(+b.dataset.e));
+    document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(confirm('Hapus soal ini?')){data.quiz.splice(+b.dataset.d,1);changed();renderQuiz();draw()}});
+  };
+  const qForm=i=>{
+    const q=i>=0?data.quiz[i]:{q:'',options:['','','',''],answer:0};
+    openModal(`<h2>${i>=0?'Edit soal':'Tambah soal'}</h2>
+      <label class="l">Pertanyaan</label><textarea class="field" id="qq" style="min-height:80px">${esc(q.q)}</textarea>
+      ${[0,1,2,3].map(k=>`<label class="l">Pilihan ${'ABCD'[k]}</label><input class="field" id="qo${k}" value="${esc(q.options[k])}">`).join('')}
+      <label class="l">Jawaban benar</label><select class="field" id="qa">${[0,1,2,3].map(k=>`<option value="${k}" ${q.answer===k?'selected':''}>Pilihan ${'ABCD'[k]}</option>`).join('')}</select>
+      <div class="actions"><button class="btn" id="qOk">Simpan soal</button><button class="btn ghost" id="qNo">Batal</button></div>`);
+    $('qNo').onclick=draw;
+    $('qOk').onclick=()=>{
+      const o=[0,1,2,3].map(k=>$('qo'+k).value.trim());
+      if(!$('qq').value.trim()||o.some(x=>!x)){toast('Pertanyaan dan 4 pilihan wajib diisi');return}
+      const n={q:$('qq').value.trim(),options:o,answer:+$('qa').value};
+      if(i>=0)data.quiz[i]=n;else data.quiz.push(n);
+      changed();renderQuiz();draw();
+    };
+  };
+  draw();
+}
+function settingsForm(){
+  openModal(`<h2>Pengaturan web</h2>
+   <label class="l">Judul web</label><input class="field" id="sT" value="${esc(data.title)}">
+   <label class="l">Subjudul</label><textarea class="field" id="sS" style="min-height:80px">${esc(data.subtitle)}</textarea>
+   <label class="l">Pesan penutup (bawah halaman)</label><input class="field" id="sC" value="${esc(data.closing)}">
+   <div class="actions"><button class="btn" id="sOk">Simpan</button><button class="btn ghost" id="sNo">Batal</button></div>`);
+  $('sNo').onclick=closeModal;
+  $('sOk').onclick=()=>{data.title=$('sT').value.trim()||'Web Belajar';data.subtitle=$('sS').value.trim();data.closing=$('sC').value.trim();changed();renderAll();closeModal()};
+}
+
+/* ============ ADMIN: LOGIN & GITHUB ============ */
+const b64=s=>btoa(unescape(encodeURIComponent(s)));
+async function gh(path,opt={}){
+  const r=await fetch('https://api.github.com'+path,{...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+admin.token,...(opt.headers||{})}});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||('HTTP '+r.status));return j;
+}
+function enterAdmin(){
+  $('adminbar').hidden=false;$('fab').hidden=true;$('aSt').textContent=dirty?'Ada perubahan yang belum disimpan':'Mode admin aktif';renderAll();
+}
+function leaveAdmin(){
+  if(dirty&&!confirm('Ada perubahan yang belum disimpan. Tetap keluar?'))return;
+  admin=null;sessionStorage.removeItem(LS.admin);$('adminbar').hidden=true;$('fab').hidden=false;dirty=false;loadData();
+}
+function loginForm(){
+  const s=lsGet(LS.admin,{repo:'',branch:'main'});
+  openModal(`<h2>Masuk admin</h2>
+   <p>Login memakai token GitHub milikmu. Hanya pemilik repo yang bisa mengubah materi.</p>
+   <label class="l">Repo (pemilik/nama-repo)</label><input class="field" id="lR" value="${esc(s.repo)}" placeholder="usernamekamu/web-belajar" autocapitalize="off">
+   <label class="l">Branch</label><input class="field" id="lB" value="${esc(s.branch||'main')}" autocapitalize="off">
+   <label class="l">Token GitHub</label><input class="field" id="lT" type="password" placeholder="github_pat_..." autocomplete="off">
+   <div class="hint">Token tidak disimpan permanen. Hanya tersimpan selama tab ini terbuka. Cara membuatnya ada di README.</div>
+   <div class="actions"><button class="btn" id="lOk">Masuk</button><button class="btn ghost" id="lNo">Batal</button></div>`);
+  $('lNo').onclick=closeModal;
+  $('lOk').onclick=async()=>{
+    const repo=$('lR').value.trim(),branch=$('lB').value.trim()||'main',token=$('lT').value.trim();
+    if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!token){toast('Isi repo (pemilik/nama) dan token');return}
+    admin={repo,branch,token};$('lOk').disabled=true;$('lOk').textContent='Memeriksa...';
+    try{
+      const r=await gh('/repos/'+repo);
+      if(!r.permissions||!r.permissions.push)throw new Error('Token ini tidak punya izin menulis ke repo.');
+      lsSet(LS.admin,{repo,branch});sessionStorage.setItem(LS.admin,JSON.stringify(admin));
+      closeModal();enterAdmin();toast('Berhasil masuk sebagai admin');
+    }catch(e){admin=null;$('lOk').disabled=false;$('lOk').textContent='Masuk';toast('Gagal masuk: '+e.message)}
+  };
+}
+async function saveToGitHub(){
+  if(!admin)return;$('aSave').disabled=true;$('aSt').textContent='Menyimpan...';
+  try{
+    let sha;
+    try{const cur=await gh(`/repos/${admin.repo}/contents/${DATA_PATH}?ref=${encodeURIComponent(admin.branch)}`);sha=cur.sha}catch(e){}
+    await gh(`/repos/${admin.repo}/contents/${DATA_PATH}`,{method:'PUT',body:JSON.stringify({message:'Update materi dari panel admin',content:b64(JSON.stringify(data,null,2)),branch:admin.branch,...(sha?{sha}:{})})});
+    dirty=false;$('aSt').textContent='Tersimpan. Web publik update dalam ±1 menit.';toast('Tersimpan ke GitHub');
+  }catch(e){$('aSave').disabled=false;$('aSt').textContent='Gagal menyimpan';toast('Gagal menyimpan: '+e.message)}
+}
+$('fab').onclick=loginForm;
+$('aAdd').onclick=()=>editMaterial(null);
+$('aQuiz').onclick=quizManager;
+$('aSet').onclick=settingsForm;
+$('aSave').onclick=saveToGitHub;
+$('aOut').onclick=leaveAdmin;
+$('aDl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='materials.json';a.click()};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+/* ============ MUAT DATA ============ */
+async function loadData(){
+  try{
+    const r=await fetch(DATA_PATH+'?v='+Date.now(),{cache:'no-store'});
+    if(r.ok){const j=await r.json();data={title:j.title||'Web Belajar',subtitle:j.subtitle||'',closing:j.closing||'',materials:j.materials||[],quiz:j.quiz||[]}}
+  }catch(e){}
+  renderAll();
+}
+(async()=>{
+  const saved=sessionStorage.getItem(LS.admin);
+  if(saved){try{admin=JSON.parse(saved)}catch(e){admin=null}}
+  await loadData();if(admin)enterAdmin();
+})();
+</script>
+</body>
+</html>
