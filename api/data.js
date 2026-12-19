@@ -21,7 +21,7 @@ export default async function handler(req, res) {
     }
     if (req.method === 'POST') {
       const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
-      if (!body || body.user !== 'miyoo' || body.pass !== '987654') {
+      if (!body || body.user !== (process.env.ADMIN_USER||'miyoo') || body.pass !== (process.env.ADMIN_PASS||'987654')) {
         return res.status(401).json({ error: 'Nama atau password admin salah' });
       }
       const data = body.data;

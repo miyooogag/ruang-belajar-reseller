@@ -15,7 +15,7 @@ export default async function handler(req, res) {
       onBeforeGenerateToken: async (pathname, clientPayload) => {
         let cred = {};
         try { cred = JSON.parse(clientPayload || '{}'); } catch (e) {}
-        if (cred.user !== 'miyoo' || cred.pass !== '987654') {
+        if (cred.user !== (process.env.ADMIN_USER||'miyoo') || cred.pass !== (process.env.ADMIN_PASS||'987654')) {
           throw new Error('Nama atau password admin salah');
         }
         return {
