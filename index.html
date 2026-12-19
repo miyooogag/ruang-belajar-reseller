@@ -1,63 +1,45 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff7fb">
-  <title>Ruang Belajar Reseller</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff7fb">
+<title>Ruang Belajar Reseller</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="Ruang Belajar Reseller">
-      <span class="brand-mark">୨୧</span>
-      <span><b>ruang belajar</b><small>reseller class</small></span>
-    </a>
-    <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
-  </header>
+<header class="topbar">
+  <button class="brand" id="homeBtn" type="button"><span class="mark">🧸</span><span><b>Ruang Belajar</b><small>Reseller Class</small></span></button>
+  <span class="top-pill" id="topProgress">0/19 selesai</span>
+</header>
 
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <div class="side-intro">
-        <span class="eyebrow">WELCOME, BESTIE!</span>
-        <h2>Belajar dari<br>nol, yuk. ♡</h2>
-        <p>Materi reseller yang dirangkum supaya lebih gampang dipahami.</p>
+<main class="wrap">
+  <section id="dashboard">
+    <section class="hero">
+      <span class="pill">✿ KELAS RESELLER PEMULA</span>
+      <h1>Hai, calon reseller! 🧸</h1>
+      <p>Yuk belajar bersama dari nol sampai paham dunia reseller digital.</p>
+      <div class="stats">
+        <div><b id="statBab">4</b><span>Bab</span></div>
+        <div><b id="statMateri">19</b><span>Materi</span></div>
+        <div><b id="statPoin">55</b><span>Poin belajar</span></div>
+        <div><b id="statDone">0</b><span>Selesai</span></div>
       </div>
-      <div class="progress-card">
-        <div class="progress-line"><span>Progress belajar</span><b id="progressText">0/4</b></div>
-        <div class="progress-track"><span id="progressBar"></span></div>
-      </div>
-      <nav id="chapterNav" aria-label="Daftar materi"></nav>
-      <div class="side-foot">made with ♡ for your growth</div>
-    </aside>
+      <div class="progress-track"><span id="progressBar"></span></div>
+      <button class="primary" id="continueBtn" type="button">Lanjut belajar →</button>
+    </section>
 
-    <main class="main">
-      <section class="hero">
-        <div>
-          <span class="pill">✿ DIGITAL RESELLER CLASS</span>
-          <h1>Hai, calon reseller! <span>🧸</span></h1>
-          <p>Pelajari istilah, ketentuan, dan pengetahuan produk sebelum mulai berjualan.</p>
-        </div>
-        <div class="hero-art" aria-hidden="true">🎀<span>✦</span></div>
-      </section>
+    <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari materi, istilah, atau aplikasi..."></label>
+    <div class="chips" id="chips"></div>
+    <p class="count" id="resultCount"></p>
+    <section id="list"></section>
+    <footer>♡ belajar pelan-pelan, satu materi dalam satu waktu ♡</footer>
+  </section>
 
-      <section class="toolbar">
-        <label class="searchbox">
-          <span>⌕</span>
-          <input id="searchInput" type="search" placeholder="Cari materi atau kata kunci...">
-        </label>
-        <span class="result-count" id="resultCount">4 materi tersedia</span>
-      </section>
-
-      <section class="welcome-note" id="welcomeNote">
-        <span class="note-icon">💌</span>
-        <div><b>Catatan kecil</b><p>Belajar pelan-pelan, baca ketentuannya sampai paham, dan selalu pastikan informasi produk sesuai supplier.</p></div>
-      </section>
-
-      <section id="content" class="content"></section>
-      <footer>♡ semangat belajarnya — satu langkah kecil tetap berarti ♡</footer>
-    </main>
-  </div>
-  <script src="app.js"></script>
+  <section id="detail" hidden></section>
+</main>
+<div class="toast" id="toast" hidden>Materi berhasil disalin!</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
