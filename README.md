@@ -1,45 +1,31 @@
-# Web Belajar
+# Ruang Belajar Reseller
 
-Website belajar sederhana untuk GitHub Pages. Materi diisi sendiri lewat panel admin, tanpa perlu edit kode.
+Web belajar dengan panel admin nama + password. Materi dan video yang
+diupload admin **tayang untuk semua pengunjung** (disimpan publik di
+Vercel Blob), bukan hanya di browser admin.
 
-## Isi folder
+## Cara pakai (dari HP)
 
-- `index.html` : seluruh website (tampilan, kuis, panel admin)
-- `data/materials.json` : tempat materi dan soal kuis disimpan (diubah otomatis oleh panel admin)
+1. Buka https://ruang-belajar-reseller.vercel.app
+2. Tap tombol **Admin** di pojok kanan bawah, isi nama + password.
+3. **+ Materi** / **Edit**: isi materi, pilih file video (maks 20MB),
+   lalu **Simpan**. Video langsung terupload ke server dan materi
+   otomatis tersimpan & tayang.
+4. Perubahan lain (kuis, pengaturan, urutan): klik
+   **Simpan & Tayangkan**.
 
-## Cara pasang di GitHub Pages
+## Setup sekali saja (wajib agar upload jalan)
 
-1. Buat repo baru di GitHub, misalnya `web-belajar` (Public).
-2. Upload `index.html`, `data/materials.json`, dan `README.md` (pertahankan folder `data`).
-3. Buka **Settings > Pages**. Pada *Build and deployment*, pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu **Save**.
-4. Tunggu 1 sampai 2 menit. Alamat webnya: `https://USERNAME.github.io/web-belajar/`
+Di dashboard Vercel project `ruang-belajar-reseller`:
+**Storage > Create Database > Blob > Connect to Project**, lalu
+**Redeploy**. Itu menambahkan `BLOB_READ_WRITE_TOKEN` otomatis di
+server. Token tidak pernah dikirim lewat chat dan tidak ada di kode.
 
-## Cara membuat token admin
+## Struktur
 
-1. Buka GitHub > **Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token**.
-2. Isi nama (misalnya `web-belajar-admin`) dan pilih masa berlaku.
-3. Pada *Repository access*, pilih **Only select repositories**, lalu pilih repo web belajarmu.
-4. Pada *Permissions > Repository permissions*, set **Contents** ke **Read and write**.
-5. Klik **Generate token** dan salin tokennya (diawali `github_pat_`). Simpan di tempat aman.
-
-## Cara pakai panel admin
-
-1. Buka websitemu, klik tombol **Admin** di pojok kanan bawah.
-2. Isi repo (`username/web-belajar`), branch (`main`), dan token. Klik **Masuk**.
-3. Gunakan bar ungu di atas:
-   - **+ Materi** untuk menambah materi (judul, penjelasan, contoh, ringkasan, gambar).
-   - Tombol **↑ ↓ Edit Hapus** pada tiap kartu untuk mengatur urutan, mengubah, atau menghapus.
-   - **Kelola kuis** untuk soal pilihan ganda.
-   - **Pengaturan web** untuk judul, subjudul, dan pesan penutup.
-4. Klik **Simpan ke GitHub**. Perubahan tayang untuk semua pelajar dalam sekitar 1 menit.
-5. **Unduh JSON** membuat cadangan `materials.json`.
-
-## Catatan keamanan
-
-- Yang melindungi data adalah token GitHub-mu, bukan tombol Admin. Orang lain bisa membuka form login, tapi tanpa token milikmu mereka tidak bisa mengubah apa pun.
-- Jangan membagikan token. Token hanya disimpan di tab browser saat kamu login dan hilang saat tab ditutup.
-- Progres belajar tiap pelajar disimpan di browser mereka sendiri.
-
-## Menambah gambar
-
-Upload file gambar ke folder `images/` di repo, lalu tulis `images/namafile.png` pada kolom *Link gambar* di form materi.
+- `index.html` — tampilan + panel admin
+- `api/upload-token.js` — memberi izin upload video setelah cek
+  nama/password admin; file dikirim langsung HP -> Vercel Blob
+- `api/data.js` — baca/simpan data materi publik di Blob
+  (`data/materials.json`)
+- `materials.json` — data awal / cadangan bila Blob belum terhubung

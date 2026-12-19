@@ -1,0 +1,46 @@
+import { put, list } from '@vercel/blob';
+
+// Data materi disimpan publik di Vercel Blob (data/materials.json)
+// supaya semua pengunjung melihat materi + video yang sama.
+const PATH = 'data/materials.json';
+
+export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+    if (req.method === 'GET') return res.status(501).json({ error: 'setup', message: 'Vercel Blob belum terhubung' });
+    return res.status(501).json({ error: 'Penyimpanan belum diaktifkan. Hubungkan Vercel Blob di dashboard Vercel (Storage > Blob) lalu redeploy.' });
+  }
+  try {
+    if (req.method === 'GET') {
+      const { blobs } = await list({ prefix: PATH });
+      const found = blobs.find(b => b.pathname === PATH);
+      if (!found) return res.status(404).json({ error: 'empty' });
+      const r = await fetch(found.url + '?v=' + Date.now(), { cache: 'no-store' });
+      const j = await r.json();
+      return res.status(200).json(j);
+    }
+    if (req.method === 'POST') {
+      const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+      if (!body || body.user !== 'miyoo' || body.pass !== '987654') {
+        return res.status(401).json({ error: 'Nama atau password admin salah' });
+      }
+      const data = body.data;
+      if (!data || !Array.isArray(data.materials)) return res.status(400).json({ error: 'Data materi tidak valid' });
+      // Tolak video dataURL lama agar tidak membengkakkan JSON / hanya lokal
+      for (const m of data.materials) {
+        if (m.video && String(m.video).startsWith('data:')) m.video = '';
+      }
+      const blob = await put(PATH, JSON.stringify(data, null, 2), {
+        access: 'public',
+        addRandomSuffix: false,
+        allowOverwrite: true,
+        contentType: 'application/json',
+        cacheControlMaxAge: 0,
+      });
+      return res.status(200).json({ ok: true, url: blob.url });
+    }
+    return res.status(405).json({ error: 'Method tidak didukung' });
+  } catch (e) {
+    return res.status(500).json({ error: e.message || 'Gagal' });
+  }
+}

@@ -89,7 +89,7 @@ footer strong{color:var(--ink)}
     <button class="btn small" id="aQuiz">Kelola kuis</button>
     <button class="btn small" id="aSet">Pengaturan web</button>
     <button class="btn small" id="aDl">Unduh JSON</button>
-    <button class="btn small save" id="aSave" disabled>Simpan ke GitHub</button>
+    <button class="btn small save" id="aSave" disabled>Simpan &amp; Tayangkan</button>
     <button class="btn small" id="aOut">Keluar</button>
     <span class="st" id="aSt"></span>
   </div>
@@ -136,7 +136,7 @@ footer strong{color:var(--ink)}
 
 <script>
 /* ============ KONFIGURASI ============ */
-const DATA_PATH='data/materials.json';
+const DATA_PATH='materials.json';
 const LS={prog:'wb_progress',theme:'wb_theme',admin:'wb_admin'};
 
 /* ============ UTIL ============ */
@@ -264,18 +264,30 @@ function matForm(m){
    <label class="l">Penjelasan</label><textarea class="field" id="fB" style="min-height:160px">${esc(m?.body)}</textarea>
    <label class="l">Contoh (opsional)</label><textarea class="field" id="fE">${esc(m?.example)}</textarea>
    <label class="l">Ringkasan singkat (opsional)</label><input class="field" id="fS" value="${esc(m?.summary)}">
-   <label class="l">Link gambar (opsional)</label><input class="field" id="fI" value="${esc(m?.image)}" placeholder="https://... atau images/foto.png"><label class="l">Upload video (opsional)</label><input class="field" id="fV" type="file" accept="video/*"><div class="hint">Video maksimal 20MB, tersimpan di browser ini. Untuk video besar, pakai link YouTube di isi materi.</div>
+   <label class="l">Link gambar (opsional)</label><input class="field" id="fI" value="${esc(m?.image)}" placeholder="https://... atau images/foto.png"><label class="l">Upload video (opsional)</label><input class="field" id="fV" type="file" accept="video/*"><div class="hint">Video maksimal 20MB. Video langsung terupload ke server dan tayang untuk semua pengunjung.</div>
    <div class="hint">Untuk gambar sendiri, upload ke folder images/ di repo GitHub lalu tulis images/namafile.png</div>
    <div class="actions"><button class="btn" id="fOk">Simpan</button><button class="btn ghost" id="fNo">Batal</button></div>`;
 }
 function editMaterial(id){
   const m=id?data.materials.find(x=>x.id===id):null;openModal(matForm(m));
   $('fNo').onclick=closeModal;
-  $('fOk').onclick=()=>{
+  $('fOk').onclick=async()=>{
     const t=$('fT').value.trim();if(!t){toast('Judul wajib diisi');return}
-    const o={id:m?.id||uid(),title:t,body:$('fB').value.trim(),example:$('fE').value.trim(),summary:$('fS').value.trim(),image:$('fI').value.trim(),video:m?.video||''};const vf=$('fV').files[0];if(vf&&vf.size>20*1024*1024){toast('Video maksimal 20MB ya');return}if(vf){const r=new FileReader();r.onload=()=>{o.video=r.result;if(m)Object.assign(m,o);else data.materials.push(o);changed();renderAll();closeModal();toast('Materi + video tersimpan')};r.readAsDataURL(vf);return}
-    if(m)Object.assign(m,o);else data.materials.push(o);
-    changed();renderAll();closeModal();toast('Materi tersimpan di draf. Klik "Simpan ke GitHub" agar tayang.');
+    const o={id:m?.id||uid(),title:t,body:$('fB').value.trim(),example:$('fE').value.trim(),summary:$('fS').value.trim(),image:$('fI').value.trim(),video:(m?.video&&!String(m.video).startsWith('data:'))?m.video:''};
+    const vf=$('fV').files[0];
+    if(vf&&vf.size>20*1024*1024){toast('Video maksimal 20MB ya');return}
+    $('fOk').disabled=true;
+    try{
+      if(vf){
+        $('fOk').textContent='Mengupload video...';
+        const {upload}=await import('https://esm.sh/@vercel/blob@0.27.0/client');
+        const blob=await upload('videos/'+o.id+'-'+vf.name,vf,{access:'public',handleUploadUrl:'/api/upload-token',multipart:true,clientPayload:JSON.stringify({user:admin.user,pass:admin.pass})});
+        o.video=blob.url;
+      }
+      if(m)Object.assign(m,o);else data.materials.push(o);
+      changed();renderAll();closeModal();
+      await saveData();
+    }catch(e){toast('Gagal: '+(e.message||e));$('fOk').disabled=false;$('fOk').textContent='Simpan'}
   };
 }
 function quizManager(){
@@ -336,40 +348,39 @@ function loginForm(){
    <div class="actions"><button class="btn" id="lOk">Masuk</button><button class="btn ghost" id="lNo">Batal</button></div>`);
   $('lNo').onclick=closeModal;
   $('lOk').onclick=()=>{
-    if($('lU').value.trim()==='miyoo'&&$('lP').value==='987654'){admin={local:true};closeModal();enterAdmin();toast('Berhasil masuk sebagai admin')}
+    if($('lU').value.trim()==='miyoo'&&$('lP').value==='987654'){admin={user:'miyoo',pass:$('lP').value};closeModal();enterAdmin();toast('Berhasil masuk sebagai admin')}
     else toast('Nama atau password salah');
   };
 }
-async function saveToGitHub(){
-  if(!admin)return; if(admin.local){lsSet('wb_data_local',data);dirty=false;$('aSt').textContent='Tersimpan di browser ini';toast('Tersimpan');return}$('aSave').disabled=true;$('aSt').textContent='Menyimpan...';
+async function saveData(){
+  if(!admin)return;
+  $('aSave').disabled=true;$('aSt').textContent='Menyimpan & menayangkan...';
   try{
-    let sha;
-    try{const cur=await gh(`/repos/${admin.repo}/contents/${DATA_PATH}?ref=${encodeURIComponent(admin.branch)}`);sha=cur.sha}catch(e){}
-    await gh(`/repos/${admin.repo}/contents/${DATA_PATH}`,{method:'PUT',body:JSON.stringify({message:'Update materi dari panel admin',content:b64(JSON.stringify(data,null,2)),branch:admin.branch,...(sha?{sha}:{})})});
-    dirty=false;$('aSt').textContent='Tersimpan. Web publik update dalam ±1 menit.';toast('Tersimpan ke GitHub');
+    const r=await fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user:admin.user,pass:admin.pass,data})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
+    dirty=false;$('aSt').textContent='Sudah tayang untuk semua pengunjung';toast('Tersimpan & tayang');
   }catch(e){$('aSave').disabled=false;$('aSt').textContent='Gagal menyimpan';toast('Gagal menyimpan: '+e.message)}
 }
 $('fab').onclick=loginForm;
 $('aAdd').onclick=()=>editMaterial(null);
 $('aQuiz').onclick=quizManager;
 $('aSet').onclick=settingsForm;
-$('aSave').onclick=saveToGitHub;
+$('aSave').onclick=saveData;
 $('aOut').onclick=leaveAdmin;
 $('aDl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='materials.json';a.click()};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 
 /* ============ MUAT DATA ============ */
 async function loadData(){
-  try{
-    const r=await fetch(DATA_PATH+'?v='+Date.now(),{cache:'no-store'});
-    if(r.ok){const j=await r.json();data={title:j.title||'Web Belajar',subtitle:j.subtitle||'',closing:j.closing||'',materials:j.materials||[],quiz:j.quiz||[]}}
-  }catch(e){}
+  let j=null;
+  try{const r=await fetch('/api/data?v='+Date.now(),{cache:'no-store'});if(r.ok)j=await r.json()}catch(e){}
+  if(!j){try{const r=await fetch(DATA_PATH+'?v='+Date.now(),{cache:'no-store'});if(r.ok)j=await r.json()}catch(e){}}
+  if(j)data={title:j.title||'Web Belajar',subtitle:j.subtitle||'',closing:j.closing||'',materials:j.materials||[],quiz:j.quiz||[]};
   renderAll();
 }
 (async()=>{
-  const saved=sessionStorage.getItem(LS.admin);
-  if(saved){try{admin=JSON.parse(saved)}catch(e){admin=null}}
-  await loadData();if(admin)enterAdmin();
+  await loadData();
 })();
 </script>
 </body>
