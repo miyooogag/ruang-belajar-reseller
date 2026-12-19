@@ -264,7 +264,7 @@ function matForm(m){
    <label class="l">Penjelasan</label><textarea class="field" id="fB" style="min-height:160px">${esc(m?.body)}</textarea>
    <label class="l">Contoh (opsional)</label><textarea class="field" id="fE">${esc(m?.example)}</textarea>
    <label class="l">Ringkasan singkat (opsional)</label><input class="field" id="fS" value="${esc(m?.summary)}">
-   <label class="l">Link gambar (opsional)</label><input class="field" id="fI" value="${esc(m?.image)}" placeholder="https://... atau images/foto.png"><label class="l">Upload video (opsional)</label><input class="field" id="fV" type="file" accept="video/*"><div class="hint">Video tersimpan di browser ini. Untuk video besar, pakai link YouTube di isi materi.</div>
+   <label class="l">Link gambar (opsional)</label><input class="field" id="fI" value="${esc(m?.image)}" placeholder="https://... atau images/foto.png"><label class="l">Upload video (opsional)</label><input class="field" id="fV" type="file" accept="video/*"><div class="hint">Video maksimal 5MB, tersimpan di browser ini. Untuk video besar, pakai link YouTube di isi materi.</div>
    <div class="hint">Untuk gambar sendiri, upload ke folder images/ di repo GitHub lalu tulis images/namafile.png</div>
    <div class="actions"><button class="btn" id="fOk">Simpan</button><button class="btn ghost" id="fNo">Batal</button></div>`;
 }
@@ -273,7 +273,7 @@ function editMaterial(id){
   $('fNo').onclick=closeModal;
   $('fOk').onclick=()=>{
     const t=$('fT').value.trim();if(!t){toast('Judul wajib diisi');return}
-    const o={id:m?.id||uid(),title:t,body:$('fB').value.trim(),example:$('fE').value.trim(),summary:$('fS').value.trim(),image:$('fI').value.trim(),video:m?.video||''};const vf=$('fV').files[0];if(vf){const r=new FileReader();r.onload=()=>{o.video=r.result;if(m)Object.assign(m,o);else data.materials.push(o);changed();renderAll();closeModal();toast('Materi + video tersimpan')};r.readAsDataURL(vf);return}
+    const o={id:m?.id||uid(),title:t,body:$('fB').value.trim(),example:$('fE').value.trim(),summary:$('fS').value.trim(),image:$('fI').value.trim(),video:m?.video||''};const vf=$('fV').files[0];if(vf&&vf.size>5*1024*1024){toast('Video maksimal 5MB ya');return}if(vf){const r=new FileReader();r.onload=()=>{o.video=r.result;if(m)Object.assign(m,o);else data.materials.push(o);changed();renderAll();closeModal();toast('Materi + video tersimpan')};r.readAsDataURL(vf);return}
     if(m)Object.assign(m,o);else data.materials.push(o);
     changed();renderAll();closeModal();toast('Materi tersimpan di draf. Klik "Simpan ke GitHub" agar tayang.');
   };
