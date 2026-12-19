@@ -1,45 +1,13 @@
-<!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff7fb">
-<title>Ruang Belajar Reseller</title>
-<link rel="stylesheet" href="style.css">
-</head>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f2a5c"><title>Ruang Belajar Reseller — LMS</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header class="topbar">
-  <button class="brand" id="homeBtn" type="button"><span class="mark">🧸</span><span><b>Ruang Belajar</b><small>Reseller Class</small></span></button>
-  <span class="top-pill" id="topProgress">0/19 selesai</span>
-</header>
-
-<main class="wrap">
-  <section id="dashboard">
-    <section class="hero">
-      <span class="pill">✿ KELAS RESELLER PEMULA</span>
-      <h1>Hai, calon reseller! 🧸</h1>
-      <p>Yuk belajar bersama dari nol sampai paham dunia reseller digital.</p>
-      <div class="stats">
-        <div><b id="statBab">4</b><span>Bab</span></div>
-        <div><b id="statMateri">19</b><span>Materi</span></div>
-        <div><b id="statPoin">55</b><span>Poin belajar</span></div>
-        <div><b id="statDone">0</b><span>Selesai</span></div>
-      </div>
-      <div class="progress-track"><span id="progressBar"></span></div>
-      <button class="primary" id="continueBtn" type="button">Lanjut belajar →</button>
-    </section>
-
-    <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari materi, istilah, atau aplikasi..."></label>
-    <div class="chips" id="chips"></div>
-    <p class="count" id="resultCount"></p>
-    <section id="list"></section>
-    <footer>♡ belajar pelan-pelan, satu materi dalam satu waktu ♡</footer>
-  </section>
-
-  <section id="detail" hidden></section>
-</main>
-<div class="toast" id="toast" hidden>Materi berhasil disalin!</div>
-<script src="data.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<header class="top"><button class="brand" data-go="dashboard"><span class="logo">R</span><span><b>Ruang Belajar</b><small>Reseller Learning</small></span></button>
+<div class="search"><input id="globalSearch" placeholder="Cari materi, istilah, bab… (Enter)"></div>
+<button class="icon" id="darkBtn" title="Dark mode">◐</button><div class="xp" id="xpBadge">Level 1 · 0 XP</div></header>
+<div class="layout">
+<nav class="side" id="side"></nav>
+<main id="main"></main>
+</div>
+<nav class="bottom" id="bottom"></nav>
+<div class="toast" id="toast" hidden></div>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>

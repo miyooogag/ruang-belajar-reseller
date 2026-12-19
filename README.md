@@ -1,5 +1,5 @@
-# Ruang Belajar Reseller
+# Ruang Belajar Reseller — LMS
 
-Versi biasa: dashboard, daftar 19 materi dari 4 bab (55 poin), tap satu materi untuk membuka, pencarian, filter bab, salin materi, tandai selesai, progress tersimpan di browser, materi sebelumnya/berikutnya.
+Web modul pembelajaran reseller: dashboard, modul per bab/subbab, video, bookmark, riwayat, kuis, tugas, statistik, XP/level, leaderboard, flashcards, AI tutor dari materi, focus timer, sertifikat, kalender, forum lokal, pencarian, dark mode, catatan, glosarium, simulasi ujian, panel admin lokal.
 
-Deploy: upload index.html, style.css, data.js, app.js ke Vercel/Netlify static hosting. Tambah materi baru di data.js pada bab yang sesuai.
+Static HTML/CSS/JS, data di localStorage. Deploy: Vercel/Netlify static.
