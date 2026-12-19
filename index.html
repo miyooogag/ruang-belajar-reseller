@@ -330,29 +330,18 @@ function leaveAdmin(){
   admin=null;sessionStorage.removeItem(LS.admin);$('adminbar').hidden=true;$('fab').hidden=false;dirty=false;loadData();
 }
 function loginForm(){
-  const s=lsGet(LS.admin,{repo:'',branch:'main'});
   openModal(`<h2>Masuk admin</h2>
-   <p>Login memakai token GitHub milikmu. Hanya pemilik repo yang bisa mengubah materi.</p>
-   <label class="l">Repo (pemilik/nama-repo)</label><input class="field" id="lR" value="${esc(s.repo)}" placeholder="usernamekamu/web-belajar" autocapitalize="off">
-   <label class="l">Branch</label><input class="field" id="lB" value="${esc(s.branch||'main')}" autocapitalize="off">
-   <label class="l">Token GitHub</label><input class="field" id="lT" type="password" placeholder="github_pat_..." autocomplete="off">
-   <div class="hint">Token tidak disimpan permanen. Hanya tersimpan selama tab ini terbuka. Cara membuatnya ada di README.</div>
+   <label class="l">Nama</label><input class="field" id="lU" autocapitalize="off">
+   <label class="l">Password</label><input class="field" id="lP" type="password" autocomplete="off">
    <div class="actions"><button class="btn" id="lOk">Masuk</button><button class="btn ghost" id="lNo">Batal</button></div>`);
   $('lNo').onclick=closeModal;
-  $('lOk').onclick=async()=>{
-    const repo=$('lR').value.trim(),branch=$('lB').value.trim()||'main',token=$('lT').value.trim();
-    if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!token){toast('Isi repo (pemilik/nama) dan token');return}
-    admin={repo,branch,token};$('lOk').disabled=true;$('lOk').textContent='Memeriksa...';
-    try{
-      const r=await gh('/repos/'+repo);
-      if(!r.permissions||!r.permissions.push)throw new Error('Token ini tidak punya izin menulis ke repo.');
-      lsSet(LS.admin,{repo,branch});sessionStorage.setItem(LS.admin,JSON.stringify(admin));
-      closeModal();enterAdmin();toast('Berhasil masuk sebagai admin');
-    }catch(e){admin=null;$('lOk').disabled=false;$('lOk').textContent='Masuk';toast('Gagal masuk: '+e.message)}
+  $('lOk').onclick=()=>{
+    if($('lU').value.trim()==='miyoo'&&$('lP').value==='987654'){admin={local:true};closeModal();enterAdmin();toast('Berhasil masuk sebagai admin')}
+    else toast('Nama atau password salah');
   };
 }
 async function saveToGitHub(){
-  if(!admin)return;$('aSave').disabled=true;$('aSt').textContent='Menyimpan...';
+  if(!admin)return; if(admin.local){lsSet('wb_data_local',data);dirty=false;$('aSt').textContent='Tersimpan di browser ini';toast('Tersimpan');return}$('aSave').disabled=true;$('aSt').textContent='Menyimpan...';
   try{
     let sha;
     try{const cur=await gh(`/repos/${admin.repo}/contents/${DATA_PATH}?ref=${encodeURIComponent(admin.branch)}`);sha=cur.sha}catch(e){}
