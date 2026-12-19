@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7fb">
+  <title>Ruang Belajar Reseller</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Ruang Belajar Reseller">
+      <span class="brand-mark">୨୧</span>
+      <span><b>ruang belajar</b><small>reseller class</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-intro">
+        <span class="eyebrow">WELCOME, BESTIE!</span>
+        <h2>Belajar dari<br>nol, yuk. ♡</h2>
+        <p>Materi reseller yang dirangkum supaya lebih gampang dipahami.</p>
+      </div>
+      <div class="progress-card">
+        <div class="progress-line"><span>Progress belajar</span><b id="progressText">0/4</b></div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+      </div>
+      <nav id="chapterNav" aria-label="Daftar materi"></nav>
+      <div class="side-foot">made with ♡ for your growth</div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div>
+          <span class="pill">✿ DIGITAL RESELLER CLASS</span>
+          <h1>Hai, calon reseller! <span>🧸</span></h1>
+          <p>Pelajari istilah, ketentuan, dan pengetahuan produk sebelum mulai berjualan.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">🎀<span>✦</span></div>
+      </section>
+
+      <section class="toolbar">
+        <label class="searchbox">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Cari materi atau kata kunci...">
+        </label>
+        <span class="result-count" id="resultCount">4 materi tersedia</span>
+      </section>
+
+      <section class="welcome-note" id="welcomeNote">
+        <span class="note-icon">💌</span>
+        <div><b>Catatan kecil</b><p>Belajar pelan-pelan, baca ketentuannya sampai paham, dan selalu pastikan informasi produk sesuai supplier.</p></div>
+      </section>
+
+      <section id="content" class="content"></section>
+      <footer>♡ semangat belajarnya — satu langkah kecil tetap berarti ♡</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
