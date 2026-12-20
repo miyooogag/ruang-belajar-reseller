@@ -36,6 +36,12 @@ export default async function handler(req, res) {
           if (b.img && String(b.img).startsWith('data:')) b.img = '';
         }
       }
+      if (data.lapak !== undefined) {
+        if (!Array.isArray(data.lapak)) return res.status(400).json({ error: 'Data lapak tidak valid' });
+        for (const b of data.lapak) {
+          if (b.img && String(b.img).startsWith('data:')) b.img = '';
+        }
+      }
       if (data.suppliers !== undefined) {
         if (!Array.isArray(data.suppliers)) return res.status(400).json({ error: 'Data supplier tidak valid' });
         for (const b of data.suppliers) {

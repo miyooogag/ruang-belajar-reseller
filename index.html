@@ -188,6 +188,7 @@ label.l{display:block;margin-top:14px;font-weight:600;color:var(--ink);font-size
     <button class="btn small" id="aAdd">+ Materi</button>
     <button class="btn small" id="aBots">Bot &amp; Supplier</button>
     <button class="btn small" id="aSuppliers">Supplier Web</button>
+    <button class="btn small" id="aLapak">Lapak Jualan</button>
     <button class="btn small" id="aQuiz">Kelola kuis</button>
     <button class="btn small" id="aSet">Pengaturan web</button>
     <button class="btn small" id="aDl">Unduh JSON</button>
@@ -301,6 +302,13 @@ const SEED_SUPPLIERS=[
  {name:'HEAVENPREM',user:'heavenprem.com/reseller • Supplier APK Premium',url:'https://heavenprem.com/reseller',img:'assets/supplier/heavenprem.jpg',desc:'Supplier APK premium, ada level reseller gratis, produk di dalam berbayar. Tes order kecil dulu, cek garansi tiap produk.'},
  {name:'ZELFIA SHOP',user:'zelfiashop.tokonet.cloud • APK Premium',url:'https://zelfiashop.tokonet.cloud',img:'assets/supplier/zelfia.jpg',desc:'APK premium mulai Rp650, daftar gratis, produk berbayar. Tes order kecil dulu, jangan deposit besar.'}
 ];
+const SEED_LAPAK=[
+ {name:'LPM JUALAN (bebas promosi)',user:'@salvatorrei • Grup Telegram JB Seller',url:'https://t.me/salvatorrei',img:'assets/lapak/lpm-jualan.jpg',desc:'Grup promosi jual beli akun premium, sekitar 43.961 member. Ikuti aturan grup, jangan spam, cek pinned dulu sebelum posting.'},
+ {name:'LPM JUALAN. CEK PINNED',user:'@lpmjualanv • Grup Telegram JB Seller',url:'https://t.me/lpmjualanv',img:'assets/lapak/lpm-jualan-v.jpg',desc:'Jual beli akun aplikasi premium, sekitar 19.217 member. Wajib cek pinned, ikuti aturan grup, jangan spam.'},
+ {name:'Marketplace Skyzz II',user:'@Marketplaceskyzbackup • Grup Telegram JB Seller',url:'https://t.me/Marketplaceskyzbackup',img:'assets/lapak/marketplace-skyzz.jpg',desc:'Jual beli akun digital & akun premium, sekitar 24.051 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'},
+ {name:'lpm bebas',user:'@LPMJAGOAN • Grup Telegram JB Seller',url:'https://t.me/LPMJAGOAN',img:'assets/lapak/lpm-bebas.jpg',desc:'Lapak jual beli akun premium & produk digital, sekitar 2.213 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'},
+ {name:'ROBLOX LPM (FREE OOT)',user:'@Chellyra_Lpm • Grup Telegram JB Seller',url:'https://t.me/Chellyra_Lpm',img:'assets/lapak/roblox-lpm.jpg',desc:'Jual beli Robux & aplikasi premium, sekitar 8.863 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'}
+];
 const COVERS={
  'app-premium-istilah':'assets/sampul/sampul-01-app-premium.jpg',
  'penjelasan-02-ketentuan-pembelian-app-premium':'assets/sampul/sampul-02-ketentuan-pembelian.jpg',
@@ -314,7 +322,7 @@ const coverOf=m=>COVERS[m.id]||m.image||'';
 const NAV=[
  ['home','🏠','Beranda'],['modules','📚','Modul'],['videos','🎬','Materi Video'],
  ['mod:02','🌐','Supplier & Website'],['mod:03','🤖','Bot & Tools'],['mod:04','🔑','Muse AI'],
- ['mod:05','💸','Praktik Jualan'],['admin','🛠️','Admin']
+ ['mod:05','💸','Praktik Jualan'],['lapak','🛍️','Lapak Jualan'],['admin','🛠️','Admin']
 ];
 const BNAV=[['home','🏠','Beranda'],['modules','📚','Modul'],['videos','🎬','Video'],['admin','🛠️','Admin']];
 
@@ -329,9 +337,10 @@ function closeModal(){$('ov').classList.remove('on');$('md').innerHTML=''}
 $('ov').addEventListener('mousedown',e=>{if(e.target===$('ov'))closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
-let data={title:'Reseller Learning Class',subtitle:'',closing:'',materials:[],quiz:[],bots:SEED_BOTS,suppliers:SEED_SUPPLIERS};
+let data={title:'Reseller Learning Class',subtitle:'',closing:'',materials:[],quiz:[],bots:SEED_BOTS,suppliers:SEED_SUPPLIERS,lapak:SEED_LAPAK};
 const bots=()=>Array.isArray(data.bots)?data.bots:SEED_BOTS;
 const suppliers=()=>Array.isArray(data.suppliers)?data.suppliers:SEED_SUPPLIERS;
+const lapak=()=>Array.isArray(data.lapak)?data.lapak:SEED_LAPAK;
 const BOT_COLORS=['linear-gradient(135deg,#7C4DFF,#38BDF8)','linear-gradient(135deg,#F59E0B,#EC4899)','linear-gradient(135deg,#34D399,#0EA5E9)','linear-gradient(135deg,#F472B6,#7C4DFF)','linear-gradient(135deg,#38BDF8,#6366F1)'];
 const botInitial=n=>String(n||'?').trim().charAt(0).toUpperCase()||'?';
 const botColor=n=>BOT_COLORS[[...String(n||'')].reduce((a,c)=>a+c.charCodeAt(0),0)%BOT_COLORS.length];
@@ -348,7 +357,7 @@ const matsOf=id=>data.materials.filter(m=>(m.module||'01')===id);
 
 /* ===== Pagination: biar daftar kartu tidak terlalu panjang ke bawah ===== */
 const BOT_PER_PAGE=8, MAT_PER_PAGE=6;
-let botPage=1, matPage=1, supPage=1;
+let botPage=1, matPage=1, supPage=1, lapakPage=1;
 function pageSlice(list,page,per){
   const pages=Math.max(1,Math.ceil(list.length/per));
   const p=Math.min(Math.max(1,page),pages);
@@ -486,6 +495,19 @@ function render(){
         <div class="mod-body"><h3>${name}</h3><p>${d}</p></div></div>`).join('')}</div>
       <div class="sec-head"><h2>Progres & Tujuan Kelas</h2></div>
       ${rightColHTML()}`;
+  }else if(view==='lapak'){
+    const lpg=pageSlice(lapak(),lapakPage,BOT_PER_PAGE);lapakPage=lpg.page;
+    h=`<button class="back" data-go="home">← Kembali</button>
+      <section class="hero" style="background:linear-gradient(135deg,#EC4899,#F59E0B)"><div>
+        <h1>🛍️ Lapak Jualan</h1><p>Grup JB seller buat promosi jualanmu. Ikuti aturan tiap grup, jangan spam, cek pinned dulu ya.</p>
+      </div><div class="books">🛍️</div></section>
+      <div class="sec-head" id="lapakSec"><h2>Grup JB Seller</h2></div>
+      ${lapak().length?`<div class="bot-grid">${lpg.items.map(b=>`<a class="bot-card" href="${esc(b.url)}" target="_blank" rel="noopener">
+        <div class="bot-photo">${b.img?`<img src="${esc(b.img)}" alt="Foto profil ${esc(b.name)}" loading="lazy">`:`<div class="initial" style="background:${esc(b.color||botColor(b.name))}">${esc(b.initial||botInitial(b.name))}</div>`}</div>
+        <div class="bot-body"><h3>${esc(b.name)}</h3><span class="user">${esc(b.user)}</span><p>${esc(b.desc)}</p>
+        <span class="btn small">Buka Lapak</span></div></a>`).join('')}</div>
+      ${pagerHTML('lapak',lapak().length,lpg.page,BOT_PER_PAGE,'lapak jualan')}
+      <p class="hint" style="margin-top:6px">Tekan kartunya, grupnya langsung kebuka ya 🛍️</p>`:'<div class="empty">Lapak jualan menyusul ya 🎀</div>'}`;
   }else if(view.startsWith('mod:')){
     const mod=MODULES.find(x=>x.id===view.slice(4))||MODULES[0];
     const mats=matsOf(mod.id);
@@ -522,15 +544,15 @@ function render(){
 }
 function go(v){
   if(v==='admin'){if(admin){toast('Mode admin sudah aktif');window.scrollTo({top:0,behavior:'smooth'})}else loginForm();return}
-  view=v;botPage=1;matPage=1;supPage=1;$('q').value='';render();window.scrollTo({top:0});
+  view=v;botPage=1;matPage=1;supPage=1;lapakPage=1;$('q').value='';render();window.scrollTo({top:0});
 }
 document.addEventListener('click',e=>{
   const pg=e.target.closest('[data-pager]');
   if(pg&&!pg.disabled){
     const [kind,n]=pg.dataset.pager.split(':');
-    if(kind==='bot')botPage=+n;else if(kind==='sup')supPage=+n;else matPage=+n;
+    if(kind==='bot')botPage=+n;else if(kind==='sup')supPage=+n;else if(kind==='lapak')lapakPage=+n;else matPage=+n;
     render();
-    const sec=$(kind==='bot'?'botSec':kind==='sup'?'supSec':'matSec');
+    const sec=$(kind==='bot'?'botSec':kind==='sup'?'supSec':kind==='lapak'?'lapakSec':'matSec');
     if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
     return;
   }
@@ -634,12 +656,12 @@ function editMaterial(id){
 }
 
 function botManager(kind='bots'){
-  const isSup=kind==='suppliers';
-  const seed=isSup?SEED_SUPPLIERS:SEED_BOTS;
-  const title=isSup?'Supplier Web':'Bot & Supplier';
-  const noun=isSup?'website supplier':'bot & supplier';
-  const modLabel=isSup?'Modul 02':'Modul 03';
-  const addLabel=isSup?'+ Tambah Supplier':'+ Tambah Bot';
+  const isSup=kind==='suppliers', isLapak=kind==='lapak';
+  const seed=isSup?SEED_SUPPLIERS:isLapak?SEED_LAPAK:SEED_BOTS;
+  const title=isSup?'Supplier Web':isLapak?'Lapak Jualan':'Bot & Supplier';
+  const noun=isSup?'website supplier':isLapak?'lapak jualan':'bot & supplier';
+  const modLabel=isSup?'Modul 02':isLapak?'menu Lapak Jualan':'Modul 03';
+  const addLabel=isSup?'+ Tambah Supplier':isLapak?'+ Tambah Lapak':'+ Tambah Bot';
   if(!Array.isArray(data[kind]))data[kind]=[...seed];
   const draw=()=>{
     openModal(`<h2>${title}</h2>
@@ -647,7 +669,7 @@ function botManager(kind='bots'){
     ${data[kind].length?data[kind].map((b,i)=>`<div class="qrow" style="display:flex;gap:10px;align-items:center">
       ${b.img?`<img src="${esc(b.img)}" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:10px;flex:none">`:`<div style="width:48px;height:48px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;background:${esc(b.color||botColor(b.name))}">${esc(b.initial||botInitial(b.name))}</div>`}
       <div style="flex:1;min-width:0"><b>${esc(b.name)}</b><div class="hint">${esc(b.user||'')}</div></div>
-      <div class="admin-row" style="margin:0"><button class="btn small" data-be="${i}">Edit</button><button class="btn small danger" data-bd="${i}">Hapus</button></div></div>`).join(''):'<div class="empty">Belum ada bot. Tambahkan lewat tombol di bawah.</div>'}
+      <div class="admin-row" style="margin:0"><button class="btn small" data-be="${i}">Edit</button><button class="btn small danger" data-bd="${i}">Hapus</button></div></div>`).join(''):'<div class="empty">Belum ada '+noun+'. Tambahkan lewat tombol di bawah.</div>'}
     <div class="actions"><button class="btn" id="bAdd">${addLabel}</button><button class="btn ghost" id="bCl">Tutup</button></div>`);
     $('bCl').onclick=closeModal;$('bAdd').onclick=()=>botForm(-1);
     document.querySelectorAll('[data-be]').forEach(b=>b.onclick=()=>botForm(+b.dataset.be));
@@ -659,9 +681,9 @@ function botManager(kind='bots'){
   };
   const botForm=i=>{
     const b=i>=0?data[kind][i]:{name:'',user:'',url:'',desc:'',img:''};
-    openModal(`<h2>${i>=0?'Edit':'Tambah'} ${isSup?'supplier':'bot'}</h2>
-      <label class="l">Nama ${isSup?'website supplier':'bot'}</label><input class="field" id="bN" value="${esc(b.name)}" placeholder="Nama bot / website supplier">
-      <label class="l">${isSup?'Domain & kategori':'Username'}</label><input class="field" id="bU" value="${esc(b.user)}" placeholder="${isSup?'contoh.com • Kategori':'@username'}">
+    openModal(`<h2>${i>=0?'Edit':'Tambah'} ${isSup?'supplier':isLapak?'lapak':'bot'}</h2>
+      <label class="l">Nama ${isSup?'website supplier':isLapak?'lapak / grup':'bot'}</label><input class="field" id="bN" value="${esc(b.name)}" placeholder="Nama ${isLapak?'lapak / grup JB seller':'bot / website supplier'}">
+      <label class="l">${isSup?'Domain & kategori':isLapak?'Username / platform':'Username'}</label><input class="field" id="bU" value="${esc(b.user)}" placeholder="${isSup?'contoh.com • Kategori':'@username'}">
       <label class="l">Link</label><input class="field" id="bL" value="${esc(b.url)}" placeholder="${isSup?'https://contoh.com':'https://t.me/username'}" autocapitalize="off">
       <label class="l">Keterangan</label><textarea class="field" id="bD" style="min-height:80px">${esc(b.desc)}</textarea>
       <label class="l">Sampul / logo</label>
@@ -768,6 +790,7 @@ $('aAdd').onclick=()=>editMaterial(null);
 $('aQuiz').onclick=quizManager;
 $('aBots').onclick=()=>botManager('bots');
 $('aSuppliers').onclick=()=>botManager('suppliers');
+$('aLapak').onclick=()=>botManager('lapak');
 $('aSet').onclick=settingsForm;
 $('aSave').onclick=saveData;
 $('aOut').onclick=leaveAdmin;
@@ -779,7 +802,7 @@ async function loadData(){
   let j=null;
   try{const r=await fetch('/api/data?v='+Date.now(),{cache:'no-store'});if(r.ok)j=await r.json()}catch(e){}
   if(!j){try{const r=await fetch(DATA_PATH+'?v='+Date.now(),{cache:'no-store'});if(r.ok)j=await r.json()}catch(e){}}
-  if(j)data={title:j.title||'Reseller Learning Class',subtitle:j.subtitle||'',closing:j.closing||'',materials:(j.materials||[]).map(m=>({module:'01',...m})),quiz:j.quiz||[],bots:Array.isArray(j.bots)?j.bots:SEED_BOTS,suppliers:Array.isArray(j.suppliers)?j.suppliers:SEED_SUPPLIERS};
+  if(j)data={title:j.title||'Reseller Learning Class',subtitle:j.subtitle||'',closing:j.closing||'',materials:(j.materials||[]).map(m=>({module:'01',...m})),quiz:j.quiz||[],bots:Array.isArray(j.bots)?j.bots:SEED_BOTS,suppliers:Array.isArray(j.suppliers)?j.suppliers:SEED_SUPPLIERS,lapak:Array.isArray(j.lapak)?j.lapak:SEED_LAPAK};
   render();
 }
 render();
