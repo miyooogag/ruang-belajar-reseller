@@ -540,9 +540,8 @@ function render(){
     const filtered=lapakCat==='Semua'?lapak():lapak().filter(b=>lapakCats(b).includes(lapakCat));
     const lpg=pageSlice(filtered,lapakPage,BOT_PER_PAGE);lapakPage=lpg.page;
     h=`<button class="back" data-go="home">← Kembali</button>
-      <section class="hero" style="background:linear-gradient(135deg,#EC4899,#F59E0B)"><div>
-        <h1>🛍️ Lapak Jualan</h1><p>Grup JB seller buat promosi jualanmu. Ikuti aturan tiap grup, jangan spam, cek pinned dulu ya.</p>
-      </div><div class="books">🛍️</div></section>
+      <section class="hero-banner"><img src="assets/banner-lapak-jualan.webp" alt="Lapak Jualan"></section>
+      <p class="hint" style="text-align:center;margin-top:10px;font-weight:700">🛍️ Lapak Jualan • Grup JB seller buat promosi jualanmu. Ikuti aturan tiap grup, jangan spam, cek pinned dulu ya.</p>
       <div class="sec-head" id="lapakSec"><h2>Grup JB Seller</h2></div>
       <div class="cat-filter">${LAPAK_CATS.map(c=>`<button type="button" data-lapakcat="${c}" class="${lapakCat===c?'on':''}">${c}</button>`).join('')}</div>
       ${filtered.length?`<div class="bot-grid">${lpg.items.map(b=>`<a class="bot-card" href="${esc(b.url)}" target="_blank" rel="noopener">
