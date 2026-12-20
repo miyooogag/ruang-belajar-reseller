@@ -114,6 +114,12 @@ a.topic:hover{transform:translateY(-2px)}
 .pager button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .pager button:disabled{opacity:.4;cursor:default}
 .pager .info{color:var(--mute);font-size:13.5px;width:100%;text-align:center}
+.cat-filter{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.cat-filter button{background:var(--card);border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font:700 13.5px Poppins;cursor:pointer;transition:all .2s}
+.cat-filter button:hover{border-color:var(--accent);color:var(--accent)}
+.cat-filter button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.cat-tags{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 6px}
+.cat-tag{font:700 10.5px Poppins;letter-spacing:.04em;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:2px 8px}
 .empty{text-align:center;padding:40px 20px;color:var(--mute);background:var(--card);border-radius:18px;border:2px dashed var(--line)}
 .back{background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer;padding:6px 0;font-size:15px}
 footer{margin:44px 0 10px;text-align:center;color:var(--mute);font-size:14.5px}
@@ -303,26 +309,26 @@ const SEED_SUPPLIERS=[
  {name:'ZELFIA SHOP',user:'zelfiashop.tokonet.cloud • APK Premium',url:'https://zelfiashop.tokonet.cloud',img:'assets/supplier/zelfia.jpg',desc:'APK premium mulai Rp650, daftar gratis, produk berbayar. Tes order kecil dulu, jangan deposit besar.'}
 ];
 const SEED_LAPAK=[
- {name:'LPM JUALAN (bebas promosi)',user:'@salvatorrei • Grup Telegram JB Seller',url:'https://t.me/salvatorrei',img:'assets/lapak/lpm-jualan.jpg',desc:'Grup promosi jual beli akun premium, sekitar 43.961 member. Ikuti aturan grup, jangan spam, cek pinned dulu sebelum posting.'},
- {name:'LPM JUALAN. CEK PINNED',user:'@lpmjualanv • Grup Telegram JB Seller',url:'https://t.me/lpmjualanv',img:'assets/lapak/lpm-jualan-v.jpg',desc:'Jual beli akun aplikasi premium, sekitar 19.217 member. Wajib cek pinned, ikuti aturan grup, jangan spam.'},
- {name:'Marketplace Skyzz II',user:'@Marketplaceskyzbackup • Grup Telegram JB Seller',url:'https://t.me/Marketplaceskyzbackup',img:'assets/lapak/marketplace-skyzz.jpg',desc:'Jual beli akun digital & akun premium, sekitar 24.051 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'},
- {name:'lpm bebas',user:'@LPMJAGOAN • Grup Telegram JB Seller',url:'https://t.me/LPMJAGOAN',img:'assets/lapak/lpm-bebas.jpg',desc:'Lapak jual beli akun premium & produk digital, sekitar 2.213 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'},
- {name:'ROBLOX LPM (FREE OOT)',user:'@Chellyra_Lpm • Grup Telegram JB Seller',url:'https://t.me/Chellyra_Lpm',img:'assets/lapak/roblox-lpm.jpg',desc:'Jual beli Robux & aplikasi premium, sekitar 8.863 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'},
- {name:'Lpm Jualan online',user:'@lpmjualbelijualan • Grup Telegram Lapak Promosi',url:'https://t.me/lpmjualbelijualan',img:'assets/lapak/lpm-jualan-online.jpg',desc:'Lapak jual beli bebas promosi, sekitar 23.486 member. Ikuti aturan grup, jangan spam, cek pinned dulu sebelum posting.'},
- {name:'LPM BEBAS OOT',user:'@lpmshinz • Grup Telegram Lapak Promosi',url:'https://t.me/lpmshinz',img:'assets/lapak/lpm-bebas-oot.jpg',desc:'Promosi & jual beli aplikasi premium, sekitar 6.396 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'},
- {name:'LPM S.F PROMOTE',user:'@LPMSFTAEHYUNG • Grup Telegram Lapak Promosi',url:'https://t.me/LPMSFTAEHYUNG',img:'assets/lapak/lpm-sf-promote.jpg',desc:'Promosi akun aplikasi premium, sekitar 841 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'},
- {name:'LPM Promosi Jualan',user:'@lpmpromosijualann • Grup Telegram Lapak Promosi',url:'https://t.me/lpmpromosijualann',img:'assets/lapak/lpm-promosi-jualan.jpg',desc:'Lapak promosi jualan. Cek pinned dulu, ikuti aturan grup, jangan spam.'},
- {name:'Base JJB',user:'@basejjb • Grup Telegram Jual Beli',url:'https://t.me/basejjb',img:'assets/lapak/base-jjb.jpg',desc:'Base jual beli. Cek pinned dulu, ikuti aturan grup, jangan spam.'},
- {name:'BISNIS APK PREMIUM',user:'Grup WhatsApp • Bisnis APK Premium',url:'https://chat.whatsapp.com/DKASq2y65i6F5LHHFC4Awz',color:'#25D366',initial:'WA',desc:'Grup WA bisnis APK premium. Link dari daftar publik, kalau tidak bisa join berarti link kedaluwarsa atau grup penuh. Ikuti aturan grup, jangan spam.'},
- {name:'Bebas Promosi/Share',user:'Grup WhatsApp • Bebas Promosi',url:'https://chat.whatsapp.com/LGNBO3ETV1fCMJ3FWciTUj',color:'#25D366',initial:'WA',desc:'Grup WA bebas promosi/share. Link dari daftar publik, kalau tidak bisa join berarti link kedaluwarsa atau grup penuh. Ikuti aturan grup, jangan spam.'},
- {name:'LPM FEMALE',user:'@lpmfemale2nd • Grup Telegram Lapak Promosi',url:'https://t.me/lpmfemale2nd',img:'assets/lapak/lpm-female.jpg',desc:'Promosi jualan aplikasi premium, sekitar 8.154 member. Ikuti aturan grup, jangan spam, cek pinned dulu sebelum posting.'},
- {name:'LPM bebas oot',user:'@LPMBERJAYA • Grup Telegram Lapak Promosi',url:'https://t.me/LPMBERJAYA',img:'assets/lapak/lpm-berjaya.jpg',desc:'Promosi aplikasi premium & jasa online, sekitar 873 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'},
- {name:'LPM MLBB | LORA',user:'@lpmloraw • Grup Telegram Lapak Promosi',url:'https://t.me/lpmloraw',img:'assets/lapak/lpm-mlbb-lora.jpg',desc:'Jual beli akun MLBB & aplikasi premium, bebas promote, sekitar 684 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'},
- {name:'LPM Symphony',user:'@Lpmsimfoni • Grup Telegram Lapak Promosi',url:'https://t.me/Lpmsimfoni',img:'assets/lapak/lpm-symphony.jpg',desc:'LPM promosi jual beli akun/gift, sekitar 257 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'},
- {name:'Frog Gallery (LPM)',user:'@froggallery • Channel Telegram Lapak Promosi',url:'https://t.me/froggallery',img:'assets/lapak/frog-gallery.jpg',desc:'Lapak promosi. Cek pinned dulu, ikuti aturan grup, jangan spam.'},
- {name:'AskGift (Base)',user:'@AskGift • Channel Telegram Base Jual Beli',url:'https://t.me/AskGift',img:'assets/lapak/askgift.jpg',desc:'Base jual beli. Cek pinned dan rules dulu, ikuti aturan grup, jangan spam.'},
- {name:'JUAL BELI SEMUA BARANG DAN AKUN',user:'@jbapaaja • Grup Telegram Jual Beli',url:'https://t.me/jbapaaja',desc:'Grup jual beli barang & akun, sekitar 1.785 member. Gunakan rekber saat transaksi, ikuti aturan grup, jangan spam, cek pinned dulu.'},
- {name:'Jualan Online Gratis',user:'Grup WhatsApp • Jualan Online',url:'https://chat.whatsapp.com/JBgftzf8vBo2zL90ZsfZFq',color:'#25D366',initial:'WA',desc:'Grup WA jualan online gratis. Link dari daftar publik, kalau tidak bisa join berarti link kedaluwarsa atau grup penuh. Ikuti aturan grup, jangan spam.'}
+ {cats:['Telegram','APK Premium'],name:'LPM JUALAN (bebas promosi)',user:'@salvatorrei • Grup Telegram JB Seller',url:'https://t.me/salvatorrei',img:'assets/lapak/lpm-jualan.jpg',desc:'Grup promosi jual beli akun premium, sekitar 43.961 member. Ikuti aturan grup, jangan spam, cek pinned dulu sebelum posting.'},
+ {cats:['Telegram','APK Premium'],name:'LPM JUALAN. CEK PINNED',user:'@lpmjualanv • Grup Telegram JB Seller',url:'https://t.me/lpmjualanv',img:'assets/lapak/lpm-jualan-v.jpg',desc:'Jual beli akun aplikasi premium, sekitar 19.217 member. Wajib cek pinned, ikuti aturan grup, jangan spam.'},
+ {cats:['Telegram','APK Premium'],name:'Marketplace Skyzz II',user:'@Marketplaceskyzbackup • Grup Telegram JB Seller',url:'https://t.me/Marketplaceskyzbackup',img:'assets/lapak/marketplace-skyzz.jpg',desc:'Jual beli akun digital & akun premium, sekitar 24.051 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'},
+ {cats:['Telegram','APK Premium'],name:'lpm bebas',user:'@LPMJAGOAN • Grup Telegram JB Seller',url:'https://t.me/LPMJAGOAN',img:'assets/lapak/lpm-bebas.jpg',desc:'Lapak jual beli akun premium & produk digital, sekitar 2.213 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'},
+ {cats:['Telegram','Game/Robux','APK Premium'],name:'ROBLOX LPM (FREE OOT)',user:'@Chellyra_Lpm • Grup Telegram JB Seller',url:'https://t.me/Chellyra_Lpm',img:'assets/lapak/roblox-lpm.jpg',desc:'Jual beli Robux & aplikasi premium, sekitar 8.863 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'},
+ {cats:['Telegram'],name:'Lpm Jualan online',user:'@lpmjualbelijualan • Grup Telegram Lapak Promosi',url:'https://t.me/lpmjualbelijualan',img:'assets/lapak/lpm-jualan-online.jpg',desc:'Lapak jual beli bebas promosi, sekitar 23.486 member. Ikuti aturan grup, jangan spam, cek pinned dulu sebelum posting.'},
+ {cats:['Telegram','APK Premium'],name:'LPM BEBAS OOT',user:'@lpmshinz • Grup Telegram Lapak Promosi',url:'https://t.me/lpmshinz',img:'assets/lapak/lpm-bebas-oot.jpg',desc:'Promosi & jual beli aplikasi premium, sekitar 6.396 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'},
+ {cats:['Telegram','APK Premium'],name:'LPM S.F PROMOTE',user:'@LPMSFTAEHYUNG • Grup Telegram Lapak Promosi',url:'https://t.me/LPMSFTAEHYUNG',img:'assets/lapak/lpm-sf-promote.jpg',desc:'Promosi akun aplikasi premium, sekitar 841 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'},
+ {cats:['Telegram'],name:'LPM Promosi Jualan',user:'@lpmpromosijualann • Grup Telegram Lapak Promosi',url:'https://t.me/lpmpromosijualann',img:'assets/lapak/lpm-promosi-jualan.jpg',desc:'Lapak promosi jualan. Cek pinned dulu, ikuti aturan grup, jangan spam.'},
+ {cats:['Telegram'],name:'Base JJB',user:'@basejjb • Grup Telegram Jual Beli',url:'https://t.me/basejjb',img:'assets/lapak/base-jjb.jpg',desc:'Base jual beli. Cek pinned dulu, ikuti aturan grup, jangan spam.'},
+ {cats:['WhatsApp','APK Premium'],name:'BISNIS APK PREMIUM',user:'Grup WhatsApp • Bisnis APK Premium',url:'https://chat.whatsapp.com/DKASq2y65i6F5LHHFC4Awz',color:'#25D366',initial:'WA',desc:'Grup WA bisnis APK premium. Link dari daftar publik, kalau tidak bisa join berarti link kedaluwarsa atau grup penuh. Ikuti aturan grup, jangan spam.'},
+ {cats:['WhatsApp'],name:'Bebas Promosi/Share',user:'Grup WhatsApp • Bebas Promosi',url:'https://chat.whatsapp.com/LGNBO3ETV1fCMJ3FWciTUj',color:'#25D366',initial:'WA',desc:'Grup WA bebas promosi/share. Link dari daftar publik, kalau tidak bisa join berarti link kedaluwarsa atau grup penuh. Ikuti aturan grup, jangan spam.'},
+ {cats:['Telegram','APK Premium'],name:'LPM FEMALE',user:'@lpmfemale2nd • Grup Telegram Lapak Promosi',url:'https://t.me/lpmfemale2nd',img:'assets/lapak/lpm-female.jpg',desc:'Promosi jualan aplikasi premium, sekitar 8.154 member. Ikuti aturan grup, jangan spam, cek pinned dulu sebelum posting.'},
+ {cats:['Telegram','APK Premium'],name:'LPM bebas oot',user:'@LPMBERJAYA • Grup Telegram Lapak Promosi',url:'https://t.me/LPMBERJAYA',img:'assets/lapak/lpm-berjaya.jpg',desc:'Promosi aplikasi premium & jasa online, sekitar 873 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'},
+ {cats:['Telegram','Game/Robux','APK Premium'],name:'LPM MLBB | LORA',user:'@lpmloraw • Grup Telegram Lapak Promosi',url:'https://t.me/lpmloraw',img:'assets/lapak/lpm-mlbb-lora.jpg',desc:'Jual beli akun MLBB & aplikasi premium, bebas promote, sekitar 684 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'},
+ {cats:['Telegram'],name:'LPM Symphony',user:'@Lpmsimfoni • Grup Telegram Lapak Promosi',url:'https://t.me/Lpmsimfoni',img:'assets/lapak/lpm-symphony.jpg',desc:'LPM promosi jual beli akun/gift, sekitar 257 member. Ikuti aturan grup, jangan spam, cek pinned dulu.'},
+ {cats:['Telegram'],name:'Frog Gallery (LPM)',user:'@froggallery • Channel Telegram Lapak Promosi',url:'https://t.me/froggallery',img:'assets/lapak/frog-gallery.jpg',desc:'Lapak promosi. Cek pinned dulu, ikuti aturan grup, jangan spam.'},
+ {cats:['Telegram'],name:'AskGift (Base)',user:'@AskGift • Channel Telegram Base Jual Beli',url:'https://t.me/AskGift',img:'assets/lapak/askgift.jpg',desc:'Base jual beli. Cek pinned dan rules dulu, ikuti aturan grup, jangan spam.'},
+ {cats:['Telegram'],name:'JUAL BELI SEMUA BARANG DAN AKUN',user:'@jbapaaja • Grup Telegram Jual Beli',url:'https://t.me/jbapaaja',desc:'Grup jual beli barang & akun, sekitar 1.785 member. Gunakan rekber saat transaksi, ikuti aturan grup, jangan spam, cek pinned dulu.'},
+ {cats:['WhatsApp'],name:'Jualan Online Gratis',user:'Grup WhatsApp • Jualan Online',url:'https://chat.whatsapp.com/JBgftzf8vBo2zL90ZsfZFq',color:'#25D366',initial:'WA',desc:'Grup WA jualan online gratis. Link dari daftar publik, kalau tidak bisa join berarti link kedaluwarsa atau grup penuh. Ikuti aturan grup, jangan spam.'}
 ];
 const COVERS={
  'app-premium-istilah':'assets/sampul/sampul-01-app-premium.jpg',
@@ -356,6 +362,18 @@ let data={title:'Reseller Learning Class',subtitle:'',closing:'',materials:[],qu
 const bots=()=>Array.isArray(data.bots)?data.bots:SEED_BOTS;
 const suppliers=()=>Array.isArray(data.suppliers)?data.suppliers:SEED_SUPPLIERS;
 const lapak=()=>Array.isArray(data.lapak)?data.lapak:SEED_LAPAK;
+const LAPAK_CATS=['Semua','Telegram','WhatsApp','Facebook','APK Premium','Game/Robux'];
+function lapakCats(b){
+  if(Array.isArray(b.cats)&&b.cats.length)return b.cats;
+  const cats=[],url=String(b.url||''),text=(String(b.name||'')+' '+String(b.user||'')+' '+String(b.desc||'')).toLowerCase();
+  if(url.includes('t.me')||text.includes('telegram'))cats.push('Telegram');
+  else if(url.includes('whatsapp')||text.includes('whatsapp'))cats.push('WhatsApp');
+  else if(url.includes('facebook')||text.includes('facebook'))cats.push('Facebook');
+  if(/robux|roblox|mlbb/.test(text))cats.push('Game/Robux');
+  if(text.includes('premium'))cats.push('APK Premium');
+  return cats;
+}
+let lapakCat='Semua';
 const BOT_COLORS=['linear-gradient(135deg,#7C4DFF,#38BDF8)','linear-gradient(135deg,#F59E0B,#EC4899)','linear-gradient(135deg,#34D399,#0EA5E9)','linear-gradient(135deg,#F472B6,#7C4DFF)','linear-gradient(135deg,#38BDF8,#6366F1)'];
 const botInitial=n=>String(n||'?').trim().charAt(0).toUpperCase()||'?';
 const botColor=n=>BOT_COLORS[[...String(n||'')].reduce((a,c)=>a+c.charCodeAt(0),0)%BOT_COLORS.length];
@@ -517,18 +535,22 @@ function render(){
       <div class="sec-head"><h2>Progres & Tujuan Kelas</h2></div>
       ${rightColHTML()}`;
   }else if(view==='lapak'){
-    const lpg=pageSlice(lapak(),lapakPage,BOT_PER_PAGE);lapakPage=lpg.page;
+    const filtered=lapakCat==='Semua'?lapak():lapak().filter(b=>lapakCats(b).includes(lapakCat));
+    const lpg=pageSlice(filtered,lapakPage,BOT_PER_PAGE);lapakPage=lpg.page;
     h=`<button class="back" data-go="home">← Kembali</button>
       <section class="hero" style="background:linear-gradient(135deg,#EC4899,#F59E0B)"><div>
         <h1>🛍️ Lapak Jualan</h1><p>Grup JB seller buat promosi jualanmu. Ikuti aturan tiap grup, jangan spam, cek pinned dulu ya.</p>
       </div><div class="books">🛍️</div></section>
       <div class="sec-head" id="lapakSec"><h2>Grup JB Seller</h2></div>
-      ${lapak().length?`<div class="bot-grid">${lpg.items.map(b=>`<a class="bot-card" href="${esc(b.url)}" target="_blank" rel="noopener">
+      <div class="cat-filter">${LAPAK_CATS.map(c=>`<button type="button" data-lapakcat="${c}" class="${lapakCat===c?'on':''}">${c}</button>`).join('')}</div>
+      ${filtered.length?`<div class="bot-grid">${lpg.items.map(b=>`<a class="bot-card" href="${esc(b.url)}" target="_blank" rel="noopener">
         <div class="bot-photo">${b.img?`<img src="${esc(b.img)}" alt="Foto profil ${esc(b.name)}" loading="lazy">`:`<div class="initial" style="background:${esc(b.color||botColor(b.name))}">${esc(b.initial||botInitial(b.name))}</div>`}</div>
-        <div class="bot-body"><h3>${esc(b.name)}</h3><span class="user">${esc(b.user)}</span><p>${esc(b.desc)}</p>
+        <div class="bot-body"><h3>${esc(b.name)}</h3><span class="user">${esc(b.user)}</span>
+        <span class="cat-tags">${lapakCats(b).map(c=>`<span class="cat-tag">${esc(c)}</span>`).join('')}</span>
+        <p>${esc(b.desc)}</p>
         <span class="btn small">Buka Lapak</span></div></a>`).join('')}</div>
-      ${pagerHTML('lapak',lapak().length,lpg.page,BOT_PER_PAGE,'lapak jualan')}
-      <p class="hint" style="margin-top:6px">Tekan kartunya, grupnya langsung kebuka ya 🛍️</p>`:'<div class="empty">Lapak jualan menyusul ya 🎀</div>'}`;
+      ${pagerHTML('lapak',filtered.length,lpg.page,BOT_PER_PAGE,'lapak jualan')}
+      <p class="hint" style="margin-top:6px">Tekan kartunya, grupnya langsung kebuka ya 🛍️</p>`:`<div class="empty">${lapakCat==='Facebook'?'Lapak Facebook menyusul ya 🎀':'Lapak kategori ini menyusul ya 🎀'}</div>`}`;
   }else if(view.startsWith('mod:')){
     const mod=MODULES.find(x=>x.id===view.slice(4))||MODULES[0];
     const mats=matsOf(mod.id);
@@ -565,9 +587,11 @@ function render(){
 }
 function go(v){
   if(v==='admin'){if(admin){toast('Mode admin sudah aktif');window.scrollTo({top:0,behavior:'smooth'})}else loginForm();return}
-  view=v;botPage=1;matPage=1;supPage=1;lapakPage=1;$('q').value='';render();window.scrollTo({top:0});
+  view=v;botPage=1;matPage=1;supPage=1;lapakPage=1;lapakCat='Semua';$('q').value='';render();window.scrollTo({top:0});
 }
 document.addEventListener('click',e=>{
+  const cf=e.target.closest('[data-lapakcat]');
+  if(cf){lapakCat=cf.dataset.lapakcat;lapakPage=1;render();const sec=$('lapakSec');if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});return}
   const pg=e.target.closest('[data-pager]');
   if(pg&&!pg.disabled){
     const [kind,n]=pg.dataset.pager.split(':');
@@ -705,6 +729,8 @@ function botManager(kind='bots'){
     openModal(`<h2>${i>=0?'Edit':'Tambah'} ${isSup?'supplier':isLapak?'lapak':'bot'}</h2>
       <label class="l">Nama ${isSup?'website supplier':isLapak?'lapak / grup':'bot'}</label><input class="field" id="bN" value="${esc(b.name)}" placeholder="Nama ${isLapak?'lapak / grup JB seller':'bot / website supplier'}">
       <label class="l">${isSup?'Domain & kategori':isLapak?'Username / platform':'Username'}</label><input class="field" id="bU" value="${esc(b.user)}" placeholder="${isSup?'contoh.com • Kategori':'@username'}">
+      ${isLapak?`<label class="l">Kategori platform</label><select class="field" id="bCatP">${['Telegram','WhatsApp','Facebook','Lainnya'].map(c=>`<option value="${c}" ${lapakCats(b).includes(c)?'selected':''}>${c}</option>`).join('')}</select>
+      <label class="l">Kategori topik</label>${['APK Premium','Game/Robux'].map(c=>`<label class="hint" style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="checkbox" class="bCatT" value="${c}" ${lapakCats(b).includes(c)?'checked':''}> ${c}</label>`).join('')}`:''}
       <label class="l">Link</label><input class="field" id="bL" value="${esc(b.url)}" placeholder="${isSup?'https://contoh.com':'https://t.me/username'}" autocapitalize="off">
       <label class="l">Keterangan</label><textarea class="field" id="bD" style="min-height:80px">${esc(b.desc)}</textarea>
       <label class="l">Sampul / logo</label>
@@ -725,6 +751,7 @@ function botManager(kind='bots'){
       if(f&&!/^image\//.test(f.type)){toast('File sampul harus gambar ya');return}
       const o={...(i>=0?data[kind][i]:{}),name,user:$('bU').value.trim(),url,desc:$('bD').value.trim(),
         img:($('bDelImg')&&$('bDelImg').checked)?'':(b.img||'')};
+      if(isLapak)o.cats=[$('bCatP').value,...[...document.querySelectorAll('.bCatT:checked')].map(x=>x.value)].filter(c=>c&&c!=='Lainnya');
       if(!o.img){o.initial=botInitial(name);o.color=o.color||botColor(name)}
       $('bOk').disabled=true;
       try{
