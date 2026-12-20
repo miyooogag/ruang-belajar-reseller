@@ -286,6 +286,26 @@ const COVERS={
  'penjelasan-apk-premium-kebsos-canva-gift-card-imess-icloud':'assets/sampul/sampul-05-apk-prem-kebsos-canva.jpg'
 };
 const MODULE_COVERS={'01':'assets/sampul/sampul-06-dasar-reseller.jpg'};
+const TEXT_MATERIALS=[
+ {id:'muse-ai-token-cara-resmi',module:'04',title:'Cara Dapat Token Muse dengan Cara Resmi',video:'',image:'',example:'',summary:'',body:`Token Muse dipakai saat kamu chat dan minta bantuan ke Muse. Cara resmi menambah token adalah mengundang pengguna baru yang asli memakai kode referral kamu sendiri.
+
+CARA MENGUNDANG TEMAN
+1. Buka Muse, tekan tombol Invite / hadiah di kanan atas chat utama.
+2. Salin kode referral dan link undanganmu dari sana.
+3. Bagikan ke orang asli yang memang mau coba Muse, misalnya lewat status atau grup kamu sendiri. Jangan spam.
+4. Temanmu daftar Muse, lalu dalam 48 jam pertama dia masuk ke Settings > Redeem referral code dan memasukkan kode kamu.
+5. Jumlah token hadiah mengikuti tulisan di layar undanganmu, jadi cek di sana ya, jangan janji angka ke orang lain.
+
+YANG HARUS DIHINDARI
+- Bot token gratis, bot referral, atau jasa nambah token otomatis.
+- Membuat banyak akun palsu untuk memasukkan kode sendiri.
+- Janji token miliaran dari bot atau orang tidak dikenal.
+
+Cara-cara itu bisa membuat kode referral dibatalkan dan akun dibatasi. Lebih aman pelan-pelan: undang orang asli, satu-satu, pakai kode kamu sendiri.
+
+CONTOH TEKS BAGIKAN
+Halo kak, aku pakai Muse buat bantu jualan dan bikin web toko dari HP. Kalau mau coba, daftar Muse lalu masukkan kode referralku di Settings > Redeem referral code dalam 48 jam pertama ya. Kodeku: [tulis kode referral kamu di sini]`}
+];
 const coverOf=m=>COVERS[m.id]||m.image||'';
 const NAV=[
  ['home','🏠','Beranda'],['modules','📚','Modul'],['videos','🎬','Materi Video'],
@@ -384,17 +404,17 @@ function fasilitasCardHTML(){
     <p style="color:var(--accent);font-weight:600">Lihat fasilitas →</p></div></div>`;
 }
 function modCardHTML(mod){
-  const n=matsOf(mod.id).length,cover=MODULE_COVERS[mod.id];
+  const mats=matsOf(mod.id),n=mats.length,v=mats.filter(m=>m.video).length,cover=MODULE_COVERS[mod.id];
   return `<div class="mod-card" data-go="mod:${mod.id}">
     <div class="mod-art${cover?' has-cover':''}" style="background:${mod.grad}"><span class="num">${mod.id}</span>${cover?`<img class="cover" src="${cover}" alt="Sampul ${esc(mod.name)}" loading="lazy">`:mod.icon}</div>
     <div class="mod-body"><h3>${esc(mod.name)}</h3><p>${esc(mod.desc)}</p>
-    <p style="color:var(--accent);font-weight:600">${mod.id==='03'?BOTS.length+' bot & supplier':n?n+' materi video':'Materi menyusul'}</p></div></div>`;
+    <p style="color:var(--accent);font-weight:600">${mod.id==='03'?BOTS.length+' bot & supplier':v?v+' materi video':n?n+' materi teks':'Materi menyusul'}</p></div></div>`;
 }
 function matCardHTML(m){
   const i=data.materials.indexOf(m),mod=modOf(m),cover=coverOf(m);
   return `<div class="card" data-id="${esc(m.id)}">
     ${progress.includes(m.id)?'<span class="done">Selesai ✓</span>':''}
-    <div class="thumb${cover?' has-cover':''}" style="background:${mod.grad}">${cover?`<img class="cover" src="${esc(cover)}" alt="Sampul ${esc(m.title)}" loading="lazy">`:''}<span class="play">▶</span></div>
+    <div class="thumb${cover?' has-cover':''}" style="background:${mod.grad}">${cover?`<img class="cover" src="${esc(cover)}" alt="Sampul ${esc(m.title)}" loading="lazy">`:''}<span class="play">${m.video?'▶':'📖'}</span></div>
     <div class="card-body"><span class="no">MODUL ${mod.id} • MATERI ${String(i+1).padStart(2,'0')}</span>
     <h3>${esc(m.title)}</h3><p>${esc(m.body)}</p>
     ${admin?`<div class="admin-row">
@@ -434,9 +454,10 @@ function render(){
     h=`<div class="sec-head" style="margin-top:4px"><h2>📚 Semua Modul Pembelajaran</h2></div>
        <div class="mod-grid">${MODULES.map(modCardHTML).join('')}${fasilitasCardHTML()}</div>`;
   }else if(view==='videos'){
-    const pg=pageSlice(data.materials,matPage,MAT_PER_PAGE);matPage=pg.page;
+    const vids=data.materials.filter(m=>m.video);
+    const pg=pageSlice(vids,matPage,MAT_PER_PAGE);matPage=pg.page;
     h=`<div class="sec-head" id="matSec" style="margin-top:4px"><h2>🎬 Materi Video</h2></div>
-       ${data.materials.length?`<div class="vid-grid">${pg.items.map(matCardHTML).join('')}</div>${pagerHTML('mat',data.materials.length,pg.page,MAT_PER_PAGE,'materi')}`:'<div class="empty">Belum ada materi video.</div>'}
+       ${vids.length?`<div class="vid-grid">${pg.items.map(matCardHTML).join('')}</div>${pagerHTML('mat',vids.length,pg.page,MAT_PER_PAGE,'materi')}`:'<div class="empty">Belum ada materi video.</div>'}
        ${quizHTML()}`;
   }else if(view==='fasilitas'){
     const fas=[
@@ -478,7 +499,7 @@ function render(){
         <span class="btn small">Buka</span></div></a>`).join('')}</div>
       ${pagerHTML('bot',BOTS.length,bpg.page,BOT_PER_PAGE,'bot & supplier')}
       <p class="hint" style="margin-top:6px">Tekan kartunya, bot atau websitenya langsung kebuka ya 🤖</p>`:''}
-      ${mats.length?`<div class="sec-head" id="matSec"><h2>Materi Video</h2></div><div class="vid-grid">${mpg.items.map(matCardHTML).join('')}</div>${pagerHTML('mat',mats.length,mpg.page,MAT_PER_PAGE,'materi')}`:(mod.id==='03'?'':'<div class="empty">Materi modul ini menyusul ya 🎀</div>')}`;
+      ${mats.length?`<div class="sec-head" id="matSec"><h2>${mats.some(m=>m.video)?'Materi Video':'Materi'}</h2></div><div class="vid-grid">${mpg.items.map(matCardHTML).join('')}</div>${pagerHTML('mat',mats.length,mpg.page,MAT_PER_PAGE,'materi')}`:(mod.id==='03'?'':'<div class="empty">Materi modul ini menyusul ya 🎀</div>')}`;
   }
   $('view').innerHTML=h;
   const qs=$('quizStart');if(qs)qs.onclick=startQuiz;
@@ -674,6 +695,7 @@ async function loadData(){
   try{const r=await fetch('/api/data?v='+Date.now(),{cache:'no-store'});if(r.ok)j=await r.json()}catch(e){}
   if(!j){try{const r=await fetch(DATA_PATH+'?v='+Date.now(),{cache:'no-store'});if(r.ok)j=await r.json()}catch(e){}}
   if(j)data={title:j.title||'Reseller Learning Class',subtitle:j.subtitle||'',closing:j.closing||'',materials:(j.materials||[]).map(m=>({module:'01',...m})),quiz:j.quiz||[]};
+  TEXT_MATERIALS.forEach(tm=>{if(!data.materials.some(m=>m.id===tm.id))data.materials.push(tm)});
   render();
 }
 render();
