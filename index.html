@@ -233,6 +233,7 @@ label.l{display:block;margin-top:14px;font-weight:600;color:var(--ink);font-size
 const DATA_PATH='materials.json';
 const LS={prog:'wb_progress',theme:'wb_theme',admin:'wb_admin'};
 
+const MOD_BANNERS={'01':'assets/banner-materi-video.webp','02':'assets/banner-supplier-website.webp','03':'assets/banner-bot-dan-tools.webp','04':'assets/banner-muse-ai.webp','05':'assets/banner-praktik-jualan.webp'};
 const MODULES=[
  {id:'01',name:'Dasar Reseller',icon:'🎀',grad:'linear-gradient(135deg,#A78BFA,#7C4DFF)',desc:'Pengenalan dunia reseller digital',topics:[
    ['Pengenalan dunia reseller digital','Apa itu reseller dan peluang bisnis digital'],
@@ -559,9 +560,11 @@ function render(){
     const spg=pageSlice(suppliers(),supPage,BOT_PER_PAGE);supPage=spg.page;
     const mpg=pageSlice(mats,matPage,MAT_PER_PAGE);matPage=mpg.page;
     h=`<button class="back" data-go="modules">← Kembali ke Modul</button>
-      <section class="hero" style="background:${mod.grad}"><div>
+      ${MOD_BANNERS[mod.id]?`<section class="hero-banner"><img src="${MOD_BANNERS[mod.id]}" alt="${esc(mod.name)} — Modul ${mod.id}"></section>
+      <p class="hint" style="text-align:center;margin-top:10px;font-weight:700">${mod.icon} Modul ${mod.id} — ${esc(mod.name)} • ${esc(mod.desc)}</p>`
+      :`<section class="hero" style="background:${mod.grad}"><div>
         <h1>${mod.icon} Modul ${mod.id} — ${esc(mod.name)}</h1><p>${esc(mod.desc)}</p>
-      </div><div class="books">${mod.icon}</div></section>
+      </div><div class="books">${mod.icon}</div></section>`}
       ${mod.id==='03'?`<div class="sec-head" id="botSec"><h2>Bot & Supplier</h2></div>
       <div class="gold-card"><span class="badge-promo">PROMO</span><div class="lock">🔒</div>
         <h3>Bot Maker AM Premium</h3><p>Bisa create 500+ akun AM Pro 1 tahun</p>
