@@ -97,6 +97,17 @@ a.topic:hover{transform:translateY(-2px)}
 .bot-body p{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
 .bot-body .btn{align-self:flex-start;margin-top:auto;padding-top:7px}
 @media(max-width:640px){.bot-grid{grid-template-columns:repeat(2,1fr);gap:12px}.bot-body{padding:11px 12px 13px}.bot-body h3{font-size:14px}}
+.gold-card{position:relative;overflow:hidden;border-radius:22px;padding:22px;margin-bottom:18px;color:#4A2E00;background:linear-gradient(135deg,#FFF3C4 0%,#F6C453 28%,#D99A16 52%,#FFE9A8 76%,#B97E0A 100%);box-shadow:0 14px 34px rgba(217,154,22,.45),inset 0 1px 0 rgba(255,255,255,.8);border:2px solid #FFE9A8}
+.gold-card::before{content:"";position:absolute;inset:-40% -10%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);transform:rotate(8deg);pointer-events:none}
+.gold-card .badge-promo{position:absolute;top:16px;right:16px;background:#B91C1C;color:#fff;font:800 12px Poppins;letter-spacing:1px;padding:6px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(185,28,28,.4)}
+.gold-card .lock{font-size:44px;line-height:1;filter:drop-shadow(0 4px 8px rgba(74,46,0,.35))}
+.gold-card h3{font-size:24px;margin:8px 0 4px;color:#3D2600}
+.gold-card p{font-size:15px;font-weight:600;color:#5C3D00}
+.gold-card .price{margin:12px 0 4px;font:800 30px Poppins;color:#3D2600}
+.gold-card .price s{font-size:18px;font-weight:600;color:#8A6408;margin-right:10px}
+.gold-card .buy{display:inline-block;margin-top:10px;background:linear-gradient(135deg,#3D2600,#6B4A00);color:#FFE9A8;font:800 16px Poppins;padding:13px 26px;border-radius:14px;text-decoration:none;box-shadow:0 8px 20px rgba(61,38,0,.4)}
+.gold-card .buy:hover{filter:brightness(1.15)}
+.gold-card .note{margin-top:12px;font-size:13px;font-weight:600;color:#5C3D00}
 .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:20px 0 6px}
 .pager button{background:var(--card);border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 16px;font:700 14px Poppins;cursor:pointer;transition:all .2s}
 .pager button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
@@ -456,6 +467,11 @@ function render(){
         <h1>${mod.icon} Modul ${mod.id} — ${esc(mod.name)}</h1><p>${esc(mod.desc)}</p>
       </div><div class="books">${mod.icon}</div></section>
       ${mod.id==='03'?`<div class="sec-head" id="botSec"><h2>Bot & Supplier</h2></div>
+      <div class="gold-card"><span class="badge-promo">PROMO</span><div class="lock">🔒</div>
+        <h3>Bot Maker AM Premium</h3><p>Bisa create 500+ akun AM Pro 1 tahun</p>
+        <div class="price"><s>Rp10.000</s>Rp5.000</div>
+        <a class="buy" href="https://wa.me/6285196874677?text=Halo%20kak%2C%20mau%20beli%20akses%20Bot%20Maker%20AM%20Premium%20Rp5.000.%20Setelah%20bayar%2C%20nama%20bot%20%2B%20tutorial%20cara%20pakai%20dikirim%20owner." target="_blank" rel="noopener">Beli Rp5.000</a>
+        <p class="note">Bayar QRIS/DANA, kirim bukti ke owner, nama bot + tutorial langsung dikirim.</p></div>
       <div class="bot-grid">${bpg.items.map(b=>`<a class="bot-card" href="${b.url}" target="_blank" rel="noopener">
         <div class="bot-photo">${b.img?`<img src="${b.img}" alt="Foto profil ${esc(b.name)}" loading="lazy">`:`<div class="initial" style="background:${b.color}">${b.initial}</div>`}</div>
         <div class="bot-body"><h3>${esc(b.name)}</h3><span class="user">${esc(b.user)}</span><p>${esc(b.desc)}</p>
