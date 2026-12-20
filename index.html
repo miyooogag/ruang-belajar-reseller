@@ -85,6 +85,18 @@ a.topic:hover{transform:translateY(-2px)}
 .topic b{color:var(--ink)}
 .topic span{display:block;font-size:13.5px;color:var(--mute)}
 .topic .btn{margin-left:auto;flex:0 0 auto}
+.bot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.bot-card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);text-decoration:none;color:inherit;border:2px solid transparent;transition:transform .2s,border-color .2s;display:flex;flex-direction:column}
+.bot-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.bot-photo{aspect-ratio:1/1;background:var(--soft);display:grid;place-items:center;overflow:hidden}
+.bot-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.bot-photo .initial{width:100%;height:100%;display:grid;place-items:center;color:#fff;font:800 64px Poppins}
+.bot-body{padding:13px 15px 16px;display:flex;flex-direction:column;gap:3px;flex:1}
+.bot-body h3{font-size:15.5px;overflow-wrap:anywhere}
+.bot-body .user{color:var(--accent);font-weight:600;font-size:13px;overflow-wrap:anywhere}
+.bot-body p{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.bot-body .btn{align-self:flex-start;margin-top:auto;padding-top:7px}
+@media(max-width:640px){.bot-grid{grid-template-columns:repeat(2,1fr);gap:12px}.bot-body{padding:11px 12px 13px}.bot-body h3{font-size:14px}}
 .empty{text-align:center;padding:40px 20px;color:var(--mute);background:var(--card);border-radius:18px;border:2px dashed var(--line)}
 .back{background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer;padding:6px 0;font-size:15px}
 footer{margin:44px 0 10px;text-align:center;color:var(--mute);font-size:14.5px}
@@ -231,15 +243,15 @@ const MODULES=[
    ['Membangun pelanggan tetap','Biar pembeli balik lagi']]}
 ];
 const BOTS=[
- {name:'BOT TELE AUTO ORDER',user:'@orderdrs_bot',url:'https://t.me/orderdrs_bot',icon:'🛒',desc:'Bot Telegram auto order'},
- {name:'BOT CAPCUT AUTO CREATE & JOIN TIM',user:'@SupplyLsmApk_Bot',url:'https://t.me/SupplyLsmApk_Bot',icon:'🎬',desc:'Bot CapCut auto create & join tim'},
- {name:'SupplyApk',user:'@SupplyApkBot',url:'https://t.me/SupplyApkBot',icon:'📱',desc:'Berbayar di dalam bot • Wajib join channel https://t.me/layananso'},
- {name:'SEWA TMAIL MURAH',user:'@sewtmailmurahapk_bot',url:'https://t.me/sewtmailmurahapk_bot',icon:'✉️',desc:'Bot sewa TMail murah'},
- {name:'Generate email',user:'@Email_tqmu_bot',url:'https://t.me/Email_tqmu_bot',icon:'📧',desc:'Bot create email gratis • Buatan owner'},
- {name:'YonkouNoHamm',user:'@yonkounoham_bot',url:'https://t.me/yonkounoham_bot',icon:'🏴‍☠️',desc:'Bot APK premium Indo, 30+ aplikasi, order otomatis QRIS • Produk berbayar di dalam bot'},
- {name:'Erzet Store',user:'@erzetstorebot',url:'https://t.me/erzetstorebot',icon:'🛍️',desc:'Bot auto order Indo: YouTube, Gemini, Canva Head • Produk berbayar di dalam bot'},
- {name:'HEAVENPREM Reseller',user:'heavenprem.com',url:'https://heavenprem.com/reseller',icon:'☁️',desc:'Ada level Reseller Gratis, daftar gratis • Produk berbayar'},
- {name:'ZELFIA SHOP',user:'zelfiashop.tokonet.cloud',url:'https://zelfiashop.tokonet.cloud/',icon:'🌸',desc:'Daftar gratis, APK premium mulai Rp650 • Produk berbayar'}
+ {name:'BOT TELE AUTO ORDER',user:'@orderdrs_bot',url:'https://t.me/orderdrs_bot',icon:'🛒',initial:'B',color:'linear-gradient(135deg,#7C4DFF,#38BDF8)',desc:'Bot Telegram auto order'},
+ {name:'BOT CAPCUT AUTO CREATE & JOIN TIM',user:'@SupplyLsmApk_Bot',url:'https://t.me/SupplyLsmApk_Bot',icon:'🎬',img:'assets/bot/supplylsm.jpg',desc:'Bot CapCut auto create & join tim'},
+ {name:'SupplyApk',user:'@SupplyApkBot',url:'https://t.me/SupplyApkBot',icon:'📱',img:'assets/bot/supplyapk.jpg',desc:'Berbayar di dalam bot • Wajib join channel https://t.me/layananso'},
+ {name:'SEWA TMAIL MURAH',user:'@sewtmailmurahapk_bot',url:'https://t.me/sewtmailmurahapk_bot',icon:'✉️',initial:'S',color:'linear-gradient(135deg,#F59E0B,#EC4899)',desc:'Bot sewa TMail murah'},
+ {name:'Generate email',user:'@Email_tqmu_bot',url:'https://t.me/Email_tqmu_bot',icon:'📧',img:'assets/bot/email-tqmu.jpg',desc:'Bot create email gratis • Buatan owner'},
+ {name:'YonkouNoHamm',user:'@yonkounoham_bot',url:'https://t.me/yonkounoham_bot',icon:'🏴‍☠️',img:'assets/bot/yonkou.jpg',desc:'Bot APK premium Indo, 30+ aplikasi, order otomatis QRIS • Produk berbayar di dalam bot'},
+ {name:'Erzet Store',user:'@erzetstorebot',url:'https://t.me/erzetstorebot',icon:'🛍️',img:'assets/bot/erzet.jpg',desc:'Bot auto order Indo: YouTube, Gemini, Canva Head • Produk berbayar di dalam bot'},
+ {name:'HEAVENPREM Reseller',user:'heavenprem.com',url:'https://heavenprem.com/reseller',icon:'☁️',img:'assets/bot/heavenprem.jpg',desc:'Ada level Reseller Gratis, daftar gratis • Produk berbayar'},
+ {name:'ZELFIA SHOP',user:'zelfiashop.tokonet.cloud',url:'https://zelfiashop.tokonet.cloud/',icon:'🌸',img:'assets/bot/zelfia.jpg',desc:'Daftar gratis, APK premium mulai Rp650 • Produk berbayar'}
 ];
 const COVERS={
  'app-premium-istilah':'assets/sampul/sampul-01-app-premium.jpg',
@@ -408,10 +420,10 @@ function render(){
         <h1>${mod.icon} Modul ${mod.id} — ${esc(mod.name)}</h1><p>${esc(mod.desc)}</p>
       </div><div class="books">${mod.icon}</div></section>
       ${mod.id==='03'?`<div class="sec-head"><h2>Bot & Supplier</h2></div>
-      ${BOTS.map(b=>`<a class="topic" href="${b.url}" target="_blank" rel="noopener">
-        <div class="dot">${b.icon}</div>
-        <div><b>${esc(b.name)}</b><span>${esc(b.user)} — ${esc(b.desc)}</span></div>
-        <span class="btn small">Buka</span></a>`).join('')}
+      <div class="bot-grid">${BOTS.map(b=>`<a class="bot-card" href="${b.url}" target="_blank" rel="noopener">
+        <div class="bot-photo">${b.img?`<img src="${b.img}" alt="Foto profil ${esc(b.name)}" loading="lazy">`:`<div class="initial" style="background:${b.color}">${b.initial}</div>`}</div>
+        <div class="bot-body"><h3>${esc(b.name)}</h3><span class="user">${esc(b.user)}</span><p>${esc(b.desc)}</p>
+        <span class="btn small">Buka</span></div></a>`).join('')}</div>
       <p class="hint" style="margin-top:6px">Tekan kartunya, bot atau websitenya langsung kebuka ya 🤖</p>`:''}
       ${mats.length?`<div class="sec-head"><h2>Materi Video</h2></div><div class="vid-grid">${mats.map(matCardHTML).join('')}</div>`:(mod.id==='03'?'':'<div class="empty">Materi modul ini menyusul ya 🎀</div>')}`;
   }
