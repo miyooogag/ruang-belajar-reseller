@@ -74,6 +74,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 .track{height:10px;border-radius:6px;background:var(--line);margin-top:9px;overflow:hidden}
 .fill{height:100%;width:0;background:linear-gradient(90deg,#7C4DFF,#C39BFF);border-radius:6px;transition:width .5s}
 .topic{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:14px 17px;margin-bottom:11px;display:flex;gap:12px;align-items:center}
+a.topic{text-decoration:none;color:inherit;cursor:pointer;transition:transform .2s}
+a.topic:hover{transform:translateY(-2px)}
 .topic .dot{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:18px}
 .topic b{color:var(--ink)}
 .topic span{display:block;font-size:13.5px;color:var(--mute)}
@@ -223,6 +225,12 @@ const MODULES=[
    ['Mengelola pesanan pelanggan','Catat order, pembayaran, dan pengiriman'],
    ['Membangun pelanggan tetap','Biar pembeli balik lagi']]}
 ];
+const BOTS=[
+ {name:'BOT TELE AUTO ORDER',user:'@orderdrs_bot',url:'https://t.me/orderdrs_bot',icon:'🛒',desc:'Bot Telegram auto order'},
+ {name:'BOT CAPCUT AUTO CREATE & JOIN TIM',user:'@SupplyLsmApk_Bot',url:'https://t.me/SupplyLsmApk_Bot',icon:'🎬',desc:'Bot CapCut auto create & join tim'},
+ {name:'SupplyApk',user:'@SupplyApkBot',url:'https://t.me/SupplyApkBot',icon:'📱',desc:'Wajib join channel https://t.me/layananso'},
+ {name:'SEWA TMAIL MURAH',user:'@sewtmailmurahapk_bot',url:'https://t.me/sewtmailmurahapk_bot',icon:'✉️',desc:'Bot sewa TMail murah'}
+];
 const NAV=[
  ['home','🏠','Beranda'],['modules','📚','Modul'],['videos','🎬','Materi Video'],
  ['mod:02','🌐','Supplier & Website'],['mod:03','🤖','Bot & Tools'],['mod:04','🔑','Muse AI'],
@@ -304,7 +312,7 @@ function modCardHTML(mod){
   return `<div class="mod-card" data-go="mod:${mod.id}">
     <div class="mod-art" style="background:${mod.grad}"><span class="num">${mod.id}</span>${mod.icon}</div>
     <div class="mod-body"><h3>${esc(mod.name)}</h3><p>${esc(mod.desc)}</p>
-    <p style="color:var(--accent);font-weight:600">${n?n+' materi video':'Materi menyusul'}</p></div></div>`;
+    <p style="color:var(--accent);font-weight:600">${mod.id==='03'?BOTS.length+' bot Telegram':n?n+' materi video':'Materi menyusul'}</p></div></div>`;
 }
 function matCardHTML(m){
   const i=data.materials.indexOf(m),mod=modOf(m);
@@ -379,7 +387,13 @@ function render(){
       <section class="hero" style="background:${mod.grad}"><div>
         <h1>${mod.icon} Modul ${mod.id} — ${esc(mod.name)}</h1><p>${esc(mod.desc)}</p>
       </div><div class="books">${mod.icon}</div></section>
-      ${mats.length?`<div class="sec-head"><h2>Materi Video</h2></div><div class="vid-grid">${mats.map(matCardHTML).join('')}</div>`:'<div class="empty">Materi modul ini menyusul ya 🎀</div>'}`;
+      ${mod.id==='03'?`<div class="sec-head"><h2>Bot Telegram</h2></div>
+      ${BOTS.map(b=>`<a class="topic" href="${b.url}" target="_blank" rel="noopener">
+        <div class="dot">${b.icon}</div>
+        <div><b>${esc(b.name)}</b><span>${esc(b.user)} — ${esc(b.desc)}</span></div>
+        <span class="btn small">Buka Bot</span></a>`).join('')}
+      <p class="hint" style="margin-top:6px">Tekan kartunya, botnya langsung kebuka di Telegram ya 🤖</p>`:''}
+      ${mats.length?`<div class="sec-head"><h2>Materi Video</h2></div><div class="vid-grid">${mats.map(matCardHTML).join('')}</div>`:(mod.id==='03'?'':'<div class="empty">Materi modul ini menyusul ya 🎀</div>')}`;
   }
   $('view').innerHTML=h;
   const qs=$('quizStart');if(qs)qs.onclick=startQuiz;
