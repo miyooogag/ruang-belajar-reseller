@@ -331,7 +331,7 @@ const NAV=[
  ['mod:02','🌐','Supplier & Website'],['mod:03','🤖','Bot & Tools'],['mod:04','🔑','Muse AI'],
  ['mod:05','💸','Praktik Jualan'],['lapak','🛍️','Lapak Jualan'],['admin','🛠️','Admin']
 ];
-const BNAV=[['home','🏠','Beranda'],['modules','📚','Modul'],['videos','🎬','Video'],['admin','🛠️','Admin']];
+const BNAV=[['home','🏠','Beranda'],['modules','📚','Modul'],['videos','🎬','Video'],['lapak','🛍️','Lapak'],['admin','🛠️','Admin']];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -428,6 +428,12 @@ function fasilitasCardHTML(){
     <div class="mod-body"><h3>Fasilitas Member</h3><p>Materi bertahap, bot, tools & referensi supplier</p>
     <p style="color:var(--accent);font-weight:600">Lihat fasilitas →</p></div></div>`;
 }
+function lapakCardHTML(){
+  return `<div class="mod-card" data-go="lapak">
+    <div class="mod-art" style="background:linear-gradient(135deg,#F472B6,#A855F7)"><span class="num">🛍️</span>🛍️</div>
+    <div class="mod-body"><h3>Lapak Jualan</h3><p>Grup JB seller buat promosi jualanmu</p>
+    <p style="color:var(--accent);font-weight:600">${lapak().length} lapak promosi</p></div></div>`;
+}
 function modCardHTML(mod){
   const n=matsOf(mod.id).length,cover=MODULE_COVERS[mod.id];
   return `<div class="mod-card" data-go="mod:${mod.id}">
@@ -473,11 +479,11 @@ function render(){
     // Beranda ringkas: banner + tombol modul saja. Isi muncul setelah ditekan.
     h=`<section class="hero-banner"><img src="assets/banner-bimbingan-kumo.webp" alt="Bimbingan Kumo — Reseller Learning Class"></section>
       <div class="sec-head"><h2>Modul Populer</h2><a data-go="modules">LIHAT SEMUA</a></div>
-      <div class="mod-grid">${MODULES.map(modCardHTML).join('')}${fasilitasCardHTML()}</div>
+      <div class="mod-grid">${MODULES.map(modCardHTML).join('')}${fasilitasCardHTML()}${lapakCardHTML()}</div>
       <p class="hint" style="margin-top:16px;text-align:center">Tekan kartu modul untuk membuka isinya ya 🎀</p>`;
   }else if(view==='modules'){
     h=`<div class="sec-head" style="margin-top:4px"><h2>📚 Semua Modul Pembelajaran</h2></div>
-       <div class="mod-grid">${MODULES.map(modCardHTML).join('')}${fasilitasCardHTML()}</div>`;
+       <div class="mod-grid">${MODULES.map(modCardHTML).join('')}${fasilitasCardHTML()}${lapakCardHTML()}</div>`;
   }else if(view==='videos'){
     const pg=pageSlice(data.materials,matPage,MAT_PER_PAGE);matPage=pg.page;
     h=`<div class="sec-head" id="matSec" style="margin-top:4px"><h2>🎬 Materi Video</h2></div>
