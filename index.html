@@ -230,7 +230,11 @@ const BOTS=[
  {name:'BOT CAPCUT AUTO CREATE & JOIN TIM',user:'@SupplyLsmApk_Bot',url:'https://t.me/SupplyLsmApk_Bot',icon:'🎬',desc:'Bot CapCut auto create & join tim'},
  {name:'SupplyApk',user:'@SupplyApkBot',url:'https://t.me/SupplyApkBot',icon:'📱',desc:'Berbayar di dalam bot • Wajib join channel https://t.me/layananso'},
  {name:'SEWA TMAIL MURAH',user:'@sewtmailmurahapk_bot',url:'https://t.me/sewtmailmurahapk_bot',icon:'✉️',desc:'Bot sewa TMail murah'},
- {name:'Generate email',user:'@Email_tqmu_bot',url:'https://t.me/Email_tqmu_bot',icon:'📧',desc:'Bot create email gratis • Buatan owner'}
+ {name:'Generate email',user:'@Email_tqmu_bot',url:'https://t.me/Email_tqmu_bot',icon:'📧',desc:'Bot create email gratis • Buatan owner'},
+ {name:'YonkouNoHamm',user:'@yonkounoham_bot',url:'https://t.me/yonkounoham_bot',icon:'🏴‍☠️',desc:'Bot APK premium Indo, 30+ aplikasi, order otomatis QRIS • Produk berbayar di dalam bot'},
+ {name:'Erzet Store',user:'@erzetstorebot',url:'https://t.me/erzetstorebot',icon:'🛍️',desc:'Bot auto order Indo: YouTube, Gemini, Canva Head • Produk berbayar di dalam bot'},
+ {name:'HEAVENPREM Reseller',user:'heavenprem.com',url:'https://heavenprem.com/reseller',icon:'☁️',desc:'Ada level Reseller Gratis, daftar gratis • Produk berbayar'},
+ {name:'ZELFIA SHOP',user:'zelfiashop.tokonet.cloud',url:'https://zelfiashop.tokonet.cloud/',icon:'🌸',desc:'Daftar gratis, APK premium mulai Rp650 • Produk berbayar'}
 ];
 const NAV=[
  ['home','🏠','Beranda'],['modules','📚','Modul'],['videos','🎬','Materi Video'],
@@ -313,7 +317,7 @@ function modCardHTML(mod){
   return `<div class="mod-card" data-go="mod:${mod.id}">
     <div class="mod-art" style="background:${mod.grad}"><span class="num">${mod.id}</span>${mod.icon}</div>
     <div class="mod-body"><h3>${esc(mod.name)}</h3><p>${esc(mod.desc)}</p>
-    <p style="color:var(--accent);font-weight:600">${mod.id==='03'?BOTS.length+' bot Telegram':n?n+' materi video':'Materi menyusul'}</p></div></div>`;
+    <p style="color:var(--accent);font-weight:600">${mod.id==='03'?BOTS.length+' bot & supplier':n?n+' materi video':'Materi menyusul'}</p></div></div>`;
 }
 function matCardHTML(m){
   const i=data.materials.indexOf(m),mod=modOf(m);
@@ -388,12 +392,12 @@ function render(){
       <section class="hero" style="background:${mod.grad}"><div>
         <h1>${mod.icon} Modul ${mod.id} — ${esc(mod.name)}</h1><p>${esc(mod.desc)}</p>
       </div><div class="books">${mod.icon}</div></section>
-      ${mod.id==='03'?`<div class="sec-head"><h2>Bot Telegram</h2></div>
+      ${mod.id==='03'?`<div class="sec-head"><h2>Bot & Supplier</h2></div>
       ${BOTS.map(b=>`<a class="topic" href="${b.url}" target="_blank" rel="noopener">
         <div class="dot">${b.icon}</div>
         <div><b>${esc(b.name)}</b><span>${esc(b.user)} — ${esc(b.desc)}</span></div>
-        <span class="btn small">Buka Bot</span></a>`).join('')}
-      <p class="hint" style="margin-top:6px">Tekan kartunya, botnya langsung kebuka di Telegram ya 🤖</p>`:''}
+        <span class="btn small">Buka</span></a>`).join('')}
+      <p class="hint" style="margin-top:6px">Tekan kartunya, bot atau websitenya langsung kebuka ya 🤖</p>`:''}
       ${mats.length?`<div class="sec-head"><h2>Materi Video</h2></div><div class="vid-grid">${mats.map(matCardHTML).join('')}</div>`:(mod.id==='03'?'':'<div class="empty">Materi modul ini menyusul ya 🎀</div>')}`;
   }
   $('view').innerHTML=h;
