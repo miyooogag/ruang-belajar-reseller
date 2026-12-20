@@ -42,6 +42,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 .hero p{color:#E9E0FF;margin-top:8px;max-width:520px}
 .hero .btn{margin-top:18px;background:transparent;border:2px solid rgba(255,255,255,.75)}
 .books{font-size:86px;line-height:1;filter:drop-shadow(0 14px 18px rgba(40,10,110,.35));margin-left:auto}
+.hero-banner{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);line-height:0}
+.hero-banner img{width:100%;height:auto;display:block;object-fit:contain}
 .sec-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 14px}
 .sec-head h2{font-size:21px}
 .sec-head a{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.06em;cursor:pointer;text-decoration:none}
@@ -286,11 +288,6 @@ function rightColHTML(){
         <span class="pct">${n}/${t}</span></div>
       <p class="hint" style="margin-top:10px">${t&&n===t?'Semua materi selesai, hebat! 🎉':'Tandai materi yang sudah dipelajari ya.'}</p>
     </div>
-    <div class="panel">
-      <div class="ach-head"><h3 style="margin:0">⭐ Fasilitas Member</h3><a data-go="fasilitas" style="color:var(--accent);font-weight:600;font-size:12px;cursor:pointer">LIHAT SEMUA</a></div>
-      ${fas.map(([ic,g,name,d])=>`<div class="sale-row"><div class="sale-ic" style="background:${g}">${ic}</div>
-        <div class="who"><b>${name}</b><span>${d}</span></div></div>`).join('')}
-    </div>
     <div class="panel"><h3>💗 Tujuan Kelas</h3>
       <p style="font-size:14.5px">Membantu member memahami dunia reseller, mengenal supplier, menggunakan berbagai tools, hingga mampu memulai usaha digital sendiri.</p>
       <p class="hint" style="margin-top:8px">Catatan: ketersediaan akses, bot, token, dan fitur mengikuti ketentuan masing-masing layanan.</p></div>
@@ -336,7 +333,7 @@ function filteredMats(){
 function render(){
   renderNav();
   document.title=data.title||'Reseller Learning Class';
-  $('closing').innerHTML=data.closing?`<strong>${esc(data.closing)}</strong>`:'';
+  $('closing').innerHTML=(view!=='home'&&data.closing)?`<strong>${esc(data.closing)}</strong>`:'';
   const q=$('q').value.trim();
   let h='';
   if(q){
@@ -344,18 +341,11 @@ function render(){
     h=`<div class="sec-head"><h2>Hasil pencarian</h2><a data-go="home">LIHAT SEMUA</a></div>
        ${list.length?`<div class="vid-grid">${list.map(matCardHTML).join('')}</div>`:'<div class="empty">Tidak ada materi yang cocok dengan pencarian.</div>'}`;
   }else if(view==='home'){
-    h=`<div class="cols"><div>
-      <section class="hero"><div>
-        <h1>🎀 Reseller Learning Class</h1>
-        <p><b>Learn • Practice • Grow</b><br>${esc(data.subtitle||'Tempat belajar, berbagi ilmu, dan mengenal berbagai peluang bisnis digital. Cocok untuk kamu yang ingin memulai jualan dari nol maupun mengembangkan usaha yang sudah berjalan.')}</p>
-        <button class="btn" data-go="modules">Lihat Modul</button>
-      </div><div class="books">📚</div></section>
+    // Beranda ringkas: banner + tombol modul saja. Isi muncul setelah ditekan.
+    h=`<section class="hero-banner"><img src="assets/banner-bimbingan-kumo.webp" alt="Bimbingan Kumo — Reseller Learning Class"></section>
       <div class="sec-head"><h2>Modul Populer</h2><a data-go="modules">LIHAT SEMUA</a></div>
       <div class="mod-grid">${MODULES.map(modCardHTML).join('')}${fasilitasCardHTML()}</div>
-      <div class="sec-head"><h2>Materi Terbaru</h2><a data-go="videos">LIHAT SEMUA</a></div>
-      ${data.materials.length?`<div class="vid-grid">${data.materials.slice(-6).reverse().map(matCardHTML).join('')}</div>`:'<div class="empty">Belum ada materi.</div>'}
-      ${quizHTML()}
-    </div>${rightColHTML()}</div>`;
+      <p class="hint" style="margin-top:16px;text-align:center">Tekan kartu modul untuk membuka isinya ya 🎀</p>`;
   }else if(view==='modules'){
     h=`<div class="sec-head" style="margin-top:4px"><h2>📚 Semua Modul Pembelajaran</h2></div>
        <div class="mod-grid">${MODULES.map(modCardHTML).join('')}${fasilitasCardHTML()}</div>`;
@@ -380,7 +370,8 @@ function render(){
       <div class="mod-grid">${fas.map(([ic,g,name,d])=>`<div class="mod-card">
         <div class="mod-art" style="background:${g}">${ic}</div>
         <div class="mod-body"><h3>${name}</h3><p>${d}</p></div></div>`).join('')}</div>
-      <p class="hint" style="margin-top:16px">Catatan: ketersediaan akses, bot, token, dan fitur mengikuti ketentuan masing-masing layanan.</p>`;
+      <div class="sec-head"><h2>Progres & Tujuan Kelas</h2></div>
+      ${rightColHTML()}`;
   }else if(view.startsWith('mod:')){
     const mod=MODULES.find(x=>x.id===view.slice(4))||MODULES[0];
     const mats=matsOf(mod.id);
