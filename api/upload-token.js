@@ -18,9 +18,12 @@ export default async function handler(req, res) {
         if (cred.user !== (process.env.ADMIN_USER||'miyoo') || cred.pass !== (process.env.ADMIN_PASS||'987654')) {
           throw new Error('Nama atau password admin salah');
         }
+        const isBotImage = cred.kind === 'bot-image';
         return {
-          allowedContentTypes: ['video/mp4', 'video/webm', 'video/quicktime', 'video/x-matroska', 'video/*'],
-          maximumSizeInBytes: 20 * 1024 * 1024,
+          allowedContentTypes: isBotImage
+            ? ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/*']
+            : ['video/mp4', 'video/webm', 'video/quicktime', 'video/x-matroska', 'video/*'],
+          maximumSizeInBytes: isBotImage ? 2 * 1024 * 1024 : 20 * 1024 * 1024,
           addRandomSuffix: true,
           tokenPayload: JSON.stringify({ pathname }),
         };

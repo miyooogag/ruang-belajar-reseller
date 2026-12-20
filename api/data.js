@@ -30,6 +30,12 @@ export default async function handler(req, res) {
       for (const m of data.materials) {
         if (m.video && String(m.video).startsWith('data:')) m.video = '';
       }
+      if (data.bots !== undefined) {
+        if (!Array.isArray(data.bots)) return res.status(400).json({ error: 'Data bot tidak valid' });
+        for (const b of data.bots) {
+          if (b.img && String(b.img).startsWith('data:')) b.img = '';
+        }
+      }
       const blob = await put(PATH, JSON.stringify(data, null, 2), {
         access: 'public',
         addRandomSuffix: false,

@@ -186,6 +186,7 @@ label.l{display:block;margin-top:14px;font-weight:600;color:var(--ink);font-size
 <div id="adminbar" class="adminbar" hidden>
   <div class="in">
     <button class="btn small" id="aAdd">+ Materi</button>
+    <button class="btn small" id="aBots">Bot &amp; Supplier</button>
     <button class="btn small" id="aQuiz">Kelola kuis</button>
     <button class="btn small" id="aSet">Pengaturan web</button>
     <button class="btn small" id="aDl">Unduh JSON</button>
@@ -259,7 +260,7 @@ const MODULES=[
    ['Mengelola pesanan pelanggan','Catat order, pembayaran, dan pengiriman'],
    ['Membangun pelanggan tetap','Biar pembeli balik lagi']]}
 ];
-const BOTS=[
+const SEED_BOTS=[
  {name:'BOT TELE AUTO ORDER',user:'@orderdrs_bot',url:'https://t.me/orderdrs_bot',icon:'🛒',initial:'B',color:'linear-gradient(135deg,#7C4DFF,#38BDF8)',desc:'Bot Telegram auto order'},
  {name:'BOT CAPCUT AUTO CREATE & JOIN TIM',user:'@SupplyLsmApk_Bot',url:'https://t.me/SupplyLsmApk_Bot',icon:'🎬',img:'assets/bot/supplylsm.jpg',desc:'Bot CapCut auto create & join tim'},
  {name:'SupplyApk',user:'@SupplyApkBot',url:'https://t.me/SupplyApkBot',icon:'📱',img:'assets/bot/supplyapk.jpg',desc:'Berbayar di dalam bot • Wajib join channel https://t.me/layananso'},
@@ -305,7 +306,11 @@ function closeModal(){$('ov').classList.remove('on');$('md').innerHTML=''}
 $('ov').addEventListener('mousedown',e=>{if(e.target===$('ov'))closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
-let data={title:'Reseller Learning Class',subtitle:'',closing:'',materials:[],quiz:[]};
+let data={title:'Reseller Learning Class',subtitle:'',closing:'',materials:[],quiz:[],bots:SEED_BOTS};
+const bots=()=>Array.isArray(data.bots)?data.bots:SEED_BOTS;
+const BOT_COLORS=['linear-gradient(135deg,#7C4DFF,#38BDF8)','linear-gradient(135deg,#F59E0B,#EC4899)','linear-gradient(135deg,#34D399,#0EA5E9)','linear-gradient(135deg,#F472B6,#7C4DFF)','linear-gradient(135deg,#38BDF8,#6366F1)'];
+const botInitial=n=>String(n||'?').trim().charAt(0).toUpperCase()||'?';
+const botColor=n=>BOT_COLORS[[...String(n||'')].reduce((a,c)=>a+c.charCodeAt(0),0)%BOT_COLORS.length];
 let dirty=false, admin=null;
 let progress=lsGet(LS.prog,[]);
 let view='home';
@@ -388,7 +393,7 @@ function modCardHTML(mod){
   return `<div class="mod-card" data-go="mod:${mod.id}">
     <div class="mod-art${cover?' has-cover':''}" style="background:${mod.grad}"><span class="num">${mod.id}</span>${cover?`<img class="cover" src="${cover}" alt="Sampul ${esc(mod.name)}" loading="lazy">`:mod.icon}</div>
     <div class="mod-body"><h3>${esc(mod.name)}</h3><p>${esc(mod.desc)}</p>
-    <p style="color:var(--accent);font-weight:600">${mod.id==='03'?BOTS.length+' bot & supplier':n?n+' materi video':'Materi menyusul'}</p></div></div>`;
+    <p style="color:var(--accent);font-weight:600">${mod.id==='03'?bots().length+' bot & supplier':n?n+' materi video':'Materi menyusul'}</p></div></div>`;
 }
 function matCardHTML(m){
   const i=data.materials.indexOf(m),mod=modOf(m),cover=coverOf(m);
@@ -460,7 +465,7 @@ function render(){
   }else if(view.startsWith('mod:')){
     const mod=MODULES.find(x=>x.id===view.slice(4))||MODULES[0];
     const mats=matsOf(mod.id);
-    const bpg=pageSlice(BOTS,botPage,BOT_PER_PAGE);botPage=bpg.page;
+    const bpg=pageSlice(bots(),botPage,BOT_PER_PAGE);botPage=bpg.page;
     const mpg=pageSlice(mats,matPage,MAT_PER_PAGE);matPage=mpg.page;
     h=`<button class="back" data-go="modules">← Kembali ke Modul</button>
       <section class="hero" style="background:${mod.grad}"><div>
@@ -472,11 +477,11 @@ function render(){
         <div class="price"><s>Rp10.000</s>Rp5.000</div>
         <a class="buy" href="https://wa.me/6285196874677?text=Halo%20kak%2C%20mau%20beli%20akses%20Bot%20Maker%20AM%20Premium%20Rp5.000.%20Setelah%20bayar%2C%20nama%20bot%20%2B%20tutorial%20cara%20pakai%20dikirim%20owner." target="_blank" rel="noopener">Beli Rp5.000</a>
         <p class="note">Bayar QRIS/DANA, kirim bukti ke owner, nama bot + tutorial langsung dikirim.</p></div>
-      <div class="bot-grid">${bpg.items.map(b=>`<a class="bot-card" href="${b.url}" target="_blank" rel="noopener">
-        <div class="bot-photo">${b.img?`<img src="${b.img}" alt="Foto profil ${esc(b.name)}" loading="lazy">`:`<div class="initial" style="background:${b.color}">${b.initial}</div>`}</div>
+      <div class="bot-grid">${bpg.items.map(b=>`<a class="bot-card" href="${esc(b.url)}" target="_blank" rel="noopener">
+        <div class="bot-photo">${b.img?`<img src="${esc(b.img)}" alt="Foto profil ${esc(b.name)}" loading="lazy">`:`<div class="initial" style="background:${esc(b.color||botColor(b.name))}">${esc(b.initial||botInitial(b.name))}</div>`}</div>
         <div class="bot-body"><h3>${esc(b.name)}</h3><span class="user">${esc(b.user)}</span><p>${esc(b.desc)}</p>
         <span class="btn small">Buka</span></div></a>`).join('')}</div>
-      ${pagerHTML('bot',BOTS.length,bpg.page,BOT_PER_PAGE,'bot & supplier')}
+      ${pagerHTML('bot',bots().length,bpg.page,BOT_PER_PAGE,'bot & supplier')}
       <p class="hint" style="margin-top:6px">Tekan kartunya, bot atau websitenya langsung kebuka ya 🤖</p>`:''}
       ${mats.length?`<div class="sec-head" id="matSec"><h2>Materi Video</h2></div><div class="vid-grid">${mpg.items.map(matCardHTML).join('')}</div>${pagerHTML('mat',mats.length,mpg.page,MAT_PER_PAGE,'materi')}`:(mod.id==='03'?'':'<div class="empty">Materi modul ini menyusul ya 🎀</div>')}`;
   }
@@ -595,6 +600,67 @@ function editMaterial(id){
     }catch(e){toast('Gagal: '+(e.message||e));$('fOk').disabled=false;$('fOk').textContent='Simpan'}
   };
 }
+
+function botManager(){
+  if(!Array.isArray(data.bots))data.bots=[...SEED_BOTS];
+  const draw=()=>{
+    openModal(`<h2>Bot & Supplier</h2>
+    <p class="hint">${data.bots.length} bot & supplier tayang di Modul 03. Perubahan langsung disimpan & ditayangkan untuk semua pengunjung.</p>
+    ${data.bots.length?data.bots.map((b,i)=>`<div class="qrow" style="display:flex;gap:10px;align-items:center">
+      ${b.img?`<img src="${esc(b.img)}" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:10px;flex:none">`:`<div style="width:48px;height:48px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;background:${esc(b.color||botColor(b.name))}">${esc(b.initial||botInitial(b.name))}</div>`}
+      <div style="flex:1;min-width:0"><b>${esc(b.name)}</b><div class="hint">${esc(b.user||'')}</div></div>
+      <div class="admin-row" style="margin:0"><button class="btn small" data-be="${i}">Edit</button><button class="btn small danger" data-bd="${i}">Hapus</button></div></div>`).join(''):'<div class="empty">Belum ada bot. Tambahkan lewat tombol di bawah.</div>'}
+    <div class="actions"><button class="btn" id="bAdd">+ Tambah Bot</button><button class="btn ghost" id="bCl">Tutup</button></div>`);
+    $('bCl').onclick=closeModal;$('bAdd').onclick=()=>botForm(-1);
+    document.querySelectorAll('[data-be]').forEach(b=>b.onclick=()=>botForm(+b.dataset.be));
+    document.querySelectorAll('[data-bd]').forEach(b=>b.onclick=async()=>{
+      const i=+b.dataset.bd;
+      if(!confirm('Hapus bot "'+data.bots[i].name+'" dari Modul 03?'))return;
+      data.bots.splice(i,1);changed();render();draw();await saveData();
+    });
+  };
+  const botForm=i=>{
+    const b=i>=0?data.bots[i]:{name:'',user:'',url:'',desc:'',img:''};
+    openModal(`<h2>${i>=0?'Edit bot':'Tambah bot'}</h2>
+      <label class="l">Nama bot</label><input class="field" id="bN" value="${esc(b.name)}" placeholder="Nama bot / supplier">
+      <label class="l">Username</label><input class="field" id="bU" value="${esc(b.user)}" placeholder="@username">
+      <label class="l">Link</label><input class="field" id="bL" value="${esc(b.url)}" placeholder="https://t.me/username" autocapitalize="off">
+      <label class="l">Keterangan</label><textarea class="field" id="bD" style="min-height:80px">${esc(b.desc)}</textarea>
+      <label class="l">Sampul / foto bot</label>
+      ${b.img?`<img src="${esc(b.img)}" alt="Sampul bot saat ini" style="width:96px;height:96px;object-fit:cover;border-radius:14px;display:block;margin:4px 0">
+      <label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="bDelImg"> Hapus sampul/foto ini</label>`:''}
+      <input class="field" id="bF" type="file" accept="image/*">
+      <div class="hint">Upload gambar sampul kartu maksimal 2MB. Kosongkan kalau tidak ada foto, kartunya pakai inisial berwarna. Saat edit, upload gambar baru untuk mengganti sampul.</div>
+      <div class="actions"><button class="btn" id="bOk">Simpan & Tayangkan</button><button class="btn ghost" id="bNo">Batal</button></div>`);
+    $('bNo').onclick=draw;
+    $('bOk').onclick=async()=>{
+      const name=$('bN').value.trim();
+      let url=$('bL').value.trim();
+      if(!name){toast('Nama bot wajib diisi');return}
+      if(!url){toast('Link bot wajib diisi');return}
+      if(!/^https?:\/\//i.test(url))url='https://'+url;
+      const f=$('bF').files[0];
+      if(f&&f.size>2*1024*1024){toast('Gambar sampul maksimal 2MB ya');return}
+      if(f&&!/^image\//.test(f.type)){toast('File sampul harus gambar ya');return}
+      const o={...(i>=0?data.bots[i]:{}),name,user:$('bU').value.trim(),url,desc:$('bD').value.trim(),
+        img:($('bDelImg')&&$('bDelImg').checked)?'':(b.img||'')};
+      if(!o.img){o.initial=botInitial(name);o.color=o.color||botColor(name)}
+      $('bOk').disabled=true;
+      try{
+        if(f){
+          $('bOk').textContent='Mengupload sampul...';
+          const {upload}=await import('https://esm.sh/@vercel/blob@0.27.0/client');
+          const blob=await upload('bot/'+Date.now()+'-'+f.name,f,{access:'public',handleUploadUrl:'/api/upload-token',clientPayload:JSON.stringify({user:admin.user,pass:admin.pass,kind:'bot-image'})});
+          o.img=blob.url;
+        }
+        if(i>=0)data.bots[i]=o;else data.bots.push(o);
+        changed();render();draw();
+        await saveData();
+      }catch(e){toast('Gagal: '+(e.message||e));$('bOk').disabled=false;$('bOk').textContent='Simpan & Tayangkan'}
+    };
+  };
+  draw();
+}
 function quizManager(){
   const draw=()=>{
     openModal(`<h2>Kelola kuis</h2>
@@ -662,6 +728,7 @@ async function saveData(){
 }
 $('aAdd').onclick=()=>editMaterial(null);
 $('aQuiz').onclick=quizManager;
+$('aBots').onclick=botManager;
 $('aSet').onclick=settingsForm;
 $('aSave').onclick=saveData;
 $('aOut').onclick=leaveAdmin;
@@ -673,7 +740,7 @@ async function loadData(){
   let j=null;
   try{const r=await fetch('/api/data?v='+Date.now(),{cache:'no-store'});if(r.ok)j=await r.json()}catch(e){}
   if(!j){try{const r=await fetch(DATA_PATH+'?v='+Date.now(),{cache:'no-store'});if(r.ok)j=await r.json()}catch(e){}}
-  if(j)data={title:j.title||'Reseller Learning Class',subtitle:j.subtitle||'',closing:j.closing||'',materials:(j.materials||[]).map(m=>({module:'01',...m})),quiz:j.quiz||[]};
+  if(j)data={title:j.title||'Reseller Learning Class',subtitle:j.subtitle||'',closing:j.closing||'',materials:(j.materials||[]).map(m=>({module:'01',...m})),quiz:j.quiz||[],bots:Array.isArray(j.bots)?j.bots:SEED_BOTS};
   render();
 }
 render();
