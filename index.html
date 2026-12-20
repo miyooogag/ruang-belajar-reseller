@@ -274,7 +274,7 @@ const SEED_BOTS=[
  {name:'BOT CAPCUT AUTO CREATE & JOIN TIM',user:'@SupplyLsmApk_Bot',url:'https://t.me/SupplyLsmApk_Bot',icon:'🎬',img:'assets/bot/supplylsm.jpg',desc:'Bot CapCut auto create & join tim'},
  {name:'SupplyApk',user:'@SupplyApkBot',url:'https://t.me/SupplyApkBot',icon:'📱',img:'assets/bot/supplyapk.jpg',desc:'Berbayar di dalam bot • Wajib join channel https://t.me/layananso'},
  {name:'SEWA TMAIL MURAH',user:'@sewtmailmurahapk_bot',url:'https://t.me/sewtmailmurahapk_bot',icon:'✉️',initial:'S',color:'linear-gradient(135deg,#F59E0B,#EC4899)',desc:'Bot sewa TMail murah'},
- {name:'Generate email',user:'@Email_tqmu_bot',url:'https://t.me/Email_tqmu_bot',icon:'📧',img:'assets/bot/email-tqmu.jpg',desc:'Bot create email gratis • Buatan owner'},
+ {name:'Generate email',user:'@Email_tqmu_bot',url:'https://t.me/Email_tqmu_bot',icon:'📧',img:'assets/bot/email-tqmu-v2.jpg',desc:'Bot create email gratis • Buatan owner'},
  {name:'YonkouNoHamm',user:'@yonkounoham_bot',url:'https://t.me/yonkounoham_bot',icon:'🏴‍☠️',img:'assets/bot/yonkou.jpg',desc:'Bot APK premium Indo, 30+ aplikasi, order otomatis QRIS • Produk berbayar di dalam bot'},
  {name:'Erzet Store',user:'@erzetstorebot',url:'https://t.me/erzetstorebot',icon:'🛍️',img:'assets/bot/erzet.jpg',desc:'Bot auto order Indo: YouTube, Gemini, Canva Head • Produk berbayar di dalam bot'},
  {name:'HEAVENPREM Reseller',user:'heavenprem.com',url:'https://heavenprem.com/reseller',icon:'☁️',img:'assets/bot/heavenprem.jpg',desc:'Ada level Reseller Gratis, daftar gratis • Produk berbayar'},
@@ -361,7 +361,7 @@ $('ov').addEventListener('mousedown',e=>{if(e.target===$('ov'))closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
 let data={title:'Reseller Learning Class',subtitle:'',closing:'',materials:[],quiz:[],bots:SEED_BOTS,suppliers:SEED_SUPPLIERS,lapak:SEED_LAPAK};
-const bots=()=>Array.isArray(data.bots)?data.bots:SEED_BOTS;
+const bots=()=>(Array.isArray(data.bots)?data.bots:SEED_BOTS).map(b=>b.user==='@Email_tqmu_bot'?{...b,img:'assets/bot/email-tqmu-v2.jpg'}:b);
 const suppliers=()=>Array.isArray(data.suppliers)?data.suppliers:SEED_SUPPLIERS;
 const lapak=()=>Array.isArray(data.lapak)?data.lapak:SEED_LAPAK;
 const LAPAK_CATS=['Semua','Telegram','WhatsApp','Facebook','APK Premium','Game/Robux'];
