@@ -97,6 +97,12 @@ a.topic:hover{transform:translateY(-2px)}
 .bot-body p{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
 .bot-body .btn{align-self:flex-start;margin-top:auto;padding-top:7px}
 @media(max-width:640px){.bot-grid{grid-template-columns:repeat(2,1fr);gap:12px}.bot-body{padding:11px 12px 13px}.bot-body h3{font-size:14px}}
+.pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:20px 0 6px}
+.pager button{background:var(--card);border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 16px;font:700 14px Poppins;cursor:pointer;transition:all .2s}
+.pager button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.pager button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager .info{color:var(--mute);font-size:13.5px;width:100%;text-align:center}
 .empty{text-align:center;padding:40px 20px;color:var(--mute);background:var(--card);border-radius:18px;border:2px dashed var(--line)}
 .back{background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer;padding:6px 0;font-size:15px}
 footer{margin:44px 0 10px;text-align:center;color:var(--mute);font-size:14.5px}
@@ -300,6 +306,26 @@ $('theme').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark
 const modOf=m=>MODULES.find(x=>x.id===(m.module||'01'))||MODULES[0];
 const matsOf=id=>data.materials.filter(m=>(m.module||'01')===id);
 
+/* ===== Pagination: biar daftar kartu tidak terlalu panjang ke bawah ===== */
+const BOT_PER_PAGE=8, MAT_PER_PAGE=6;
+let botPage=1, matPage=1;
+function pageSlice(list,page,per){
+  const pages=Math.max(1,Math.ceil(list.length/per));
+  const p=Math.min(Math.max(1,page),pages);
+  return {items:list.slice((p-1)*per,p*per),page:p,pages};
+}
+function pagerHTML(kind,total,page,per,label){
+  const pages=Math.ceil(total/per);
+  if(pages<=1)return '';
+  const nums=Array.from({length:pages},(_,i)=>i+1)
+    .map(n=>`<button type="button" data-pager="${kind}:${n}" class="${n===page?'on':''}" aria-label="Halaman ${n}">${n}</button>`).join('');
+  return `<nav class="pager" aria-label="Halaman ${label}">
+    <button type="button" data-pager="${kind}:${page-1}" ${page<=1?'disabled':''}>← Sebelumnya</button>
+    ${nums}
+    <button type="button" data-pager="${kind}:${page+1}" ${page>=pages?'disabled':''}>Berikutnya →</button>
+    <span class="info">Halaman ${page} dari ${pages} • ${total} ${label}</span></nav>`;
+}
+
 function renderNav(){
   $('sideNav').innerHTML=NAV.map(([v,ic,n])=>`<a data-go="${v}" class="${view===v?'on':''}"><span class="ic">${ic}</span>${n}</a>`).join('');
   $('bottomNav').innerHTML=BNAV.map(([v,ic,n])=>`<a data-go="${v}" class="${view===v||(v==='modules'&&view.startsWith('mod:'))?'on':''}"><span class="ic">${ic}</span>${n}</a>`).join('');
@@ -397,8 +423,9 @@ function render(){
     h=`<div class="sec-head" style="margin-top:4px"><h2>📚 Semua Modul Pembelajaran</h2></div>
        <div class="mod-grid">${MODULES.map(modCardHTML).join('')}${fasilitasCardHTML()}</div>`;
   }else if(view==='videos'){
-    h=`<div class="sec-head" style="margin-top:4px"><h2>🎬 Materi Video</h2></div>
-       ${data.materials.length?`<div class="vid-grid">${data.materials.map(matCardHTML).join('')}</div>`:'<div class="empty">Belum ada materi video.</div>'}
+    const pg=pageSlice(data.materials,matPage,MAT_PER_PAGE);matPage=pg.page;
+    h=`<div class="sec-head" id="matSec" style="margin-top:4px"><h2>🎬 Materi Video</h2></div>
+       ${data.materials.length?`<div class="vid-grid">${pg.items.map(matCardHTML).join('')}</div>${pagerHTML('mat',data.materials.length,pg.page,MAT_PER_PAGE,'materi')}`:'<div class="empty">Belum ada materi video.</div>'}
        ${quizHTML()}`;
   }else if(view==='fasilitas'){
     const fas=[
@@ -422,26 +449,38 @@ function render(){
   }else if(view.startsWith('mod:')){
     const mod=MODULES.find(x=>x.id===view.slice(4))||MODULES[0];
     const mats=matsOf(mod.id);
+    const bpg=pageSlice(BOTS,botPage,BOT_PER_PAGE);botPage=bpg.page;
+    const mpg=pageSlice(mats,matPage,MAT_PER_PAGE);matPage=mpg.page;
     h=`<button class="back" data-go="modules">← Kembali ke Modul</button>
       <section class="hero" style="background:${mod.grad}"><div>
         <h1>${mod.icon} Modul ${mod.id} — ${esc(mod.name)}</h1><p>${esc(mod.desc)}</p>
       </div><div class="books">${mod.icon}</div></section>
-      ${mod.id==='03'?`<div class="sec-head"><h2>Bot & Supplier</h2></div>
-      <div class="bot-grid">${BOTS.map(b=>`<a class="bot-card" href="${b.url}" target="_blank" rel="noopener">
+      ${mod.id==='03'?`<div class="sec-head" id="botSec"><h2>Bot & Supplier</h2></div>
+      <div class="bot-grid">${bpg.items.map(b=>`<a class="bot-card" href="${b.url}" target="_blank" rel="noopener">
         <div class="bot-photo">${b.img?`<img src="${b.img}" alt="Foto profil ${esc(b.name)}" loading="lazy">`:`<div class="initial" style="background:${b.color}">${b.initial}</div>`}</div>
         <div class="bot-body"><h3>${esc(b.name)}</h3><span class="user">${esc(b.user)}</span><p>${esc(b.desc)}</p>
         <span class="btn small">Buka</span></div></a>`).join('')}</div>
+      ${pagerHTML('bot',BOTS.length,bpg.page,BOT_PER_PAGE,'bot & supplier')}
       <p class="hint" style="margin-top:6px">Tekan kartunya, bot atau websitenya langsung kebuka ya 🤖</p>`:''}
-      ${mats.length?`<div class="sec-head"><h2>Materi Video</h2></div><div class="vid-grid">${mats.map(matCardHTML).join('')}</div>`:(mod.id==='03'?'':'<div class="empty">Materi modul ini menyusul ya 🎀</div>')}`;
+      ${mats.length?`<div class="sec-head" id="matSec"><h2>Materi Video</h2></div><div class="vid-grid">${mpg.items.map(matCardHTML).join('')}</div>${pagerHTML('mat',mats.length,mpg.page,MAT_PER_PAGE,'materi')}`:(mod.id==='03'?'':'<div class="empty">Materi modul ini menyusul ya 🎀</div>')}`;
   }
   $('view').innerHTML=h;
   const qs=$('quizStart');if(qs)qs.onclick=startQuiz;
 }
 function go(v){
   if(v==='admin'){if(admin){toast('Mode admin sudah aktif');window.scrollTo({top:0,behavior:'smooth'})}else loginForm();return}
-  view=v;$('q').value='';render();window.scrollTo({top:0});
+  view=v;botPage=1;matPage=1;$('q').value='';render();window.scrollTo({top:0});
 }
 document.addEventListener('click',e=>{
+  const pg=e.target.closest('[data-pager]');
+  if(pg&&!pg.disabled){
+    const [kind,n]=pg.dataset.pager.split(':');
+    if(kind==='bot')botPage=+n;else matPage=+n;
+    render();
+    const sec=$(kind==='bot'?'botSec':'matSec');
+    if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+    return;
+  }
   const g=e.target.closest('[data-go]');
   if(g){go(g.dataset.go);return}
   const b=e.target.closest('button[data-act]');
