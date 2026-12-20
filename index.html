@@ -187,6 +187,7 @@ label.l{display:block;margin-top:14px;font-weight:600;color:var(--ink);font-size
   <div class="in">
     <button class="btn small" id="aAdd">+ Materi</button>
     <button class="btn small" id="aBots">Bot &amp; Supplier</button>
+    <button class="btn small" id="aSuppliers">Supplier Web</button>
     <button class="btn small" id="aQuiz">Kelola kuis</button>
     <button class="btn small" id="aSet">Pengaturan web</button>
     <button class="btn small" id="aDl">Unduh JSON</button>
@@ -278,6 +279,18 @@ const SEED_BOTS=[
  {name:'MARLEYY STORE - INFO',user:'@marleystoreinfo',url:'https://t.me/marleystoreinfo',icon:'📢',img:'assets/bot/marleyyinfo.jpg',desc:'Channel info Marleyy Store'},
  {name:'VERO DIGITAL [AUTO ORDER]',user:'@veroorder_bot',url:'https://t.me/veroorder_bot',icon:'💎',img:'assets/bot/vero.jpg',desc:'Bot auto order 24/7 • Produk berbayar di dalam bot'}
 ];
+const SEED_SUPPLIERS=[
+ {name:'Itemku',user:'itemku.com • Marketplace Item Game & Robux',url:'https://www.itemku.com',img:'assets/supplier/itemku.jpg',desc:'Marketplace item game, top up & Robux. Pilih seller rating tinggi, cek garansi, tes order kecil dulu, jangan deposit besar.'},
+ {name:'Codashop',user:'codashop.com/id • Top Up Game',url:'https://www.codashop.com/id',img:'assets/supplier/codashop.jpg',desc:'Top up game mitra publisher, tanpa login akun game. Tes nominal kecil dulu sebelum order besar.'},
+ {name:'UniPin',user:'unipin.com/id • Top Up & Voucher Game',url:'https://www.unipin.com/id',img:'assets/supplier/unipin.jpg',desc:'Top up game & voucher digital. Cek nominal dan ID tujuan sebelum bayar, tes kecil dulu.'},
+ {name:'Dunia Games',user:'duniagames.co.id • Top Up Game Telkomsel',url:'https://duniagames.co.id',img:'assets/supplier/duniagames.jpg',desc:'Top up game milik Telkomsel, bisa bayar pulsa Telkomsel. Cek harga akhir sebelum bayar.'},
+ {name:'VCGamers',user:'vcgamers.com • Top Up & Item Digital',url:'https://www.vcgamers.com',img:'assets/supplier/vcgamers.jpg',desc:'Top up game & marketplace item digital. Di marketplace cek rating seller, tes order kecil dulu.'},
+ {name:'Lapakgaming',user:'lapakgaming.com • Top Up Game',url:'https://www.lapakgaming.com',img:'assets/supplier/lapakgaming.jpg',desc:'Top up game. Pastikan ID dan server benar, tes nominal kecil dulu sebelum order besar.'},
+ {name:'KiosGamer',user:'kiosgamer.co.id • Top Up Resmi Garena',url:'https://kiosgamer.co.id',img:'assets/supplier/kiosgamer.jpg',desc:'Top up resmi Garena Indonesia, termasuk Free Fire. Cek ID tujuan sebelum bayar.'},
+ {name:'DITOPUP',user:'ditopup.com/id • APK Premium, Pulsa & Kuota',url:'https://ditopup.com/id',img:'assets/supplier/ditopup.jpg',desc:'APK premium, pulsa, kuota & top up game. Member gratis, reseller berbayar mulai Rp5.000/hari. Tes kecil dulu, jangan deposit besar.'},
+ {name:'SEAGM',user:'seagm.com • Item & Gift Card Game',url:'https://www.seagm.com',img:'assets/supplier/seagm.jpg',desc:'Item game, gift card & Robux gift card. Marketplace: cek rating seller, tes order kecil dulu.'},
+ {name:'Razer Gold',user:'gold.razer.com • Voucher & Top Up Game',url:'https://gold.razer.com',img:'assets/supplier/razergold.jpg',desc:'Voucher & top up game resmi Razer. Cek region dan nominal sebelum bayar.'}
+];
 const COVERS={
  'app-premium-istilah':'assets/sampul/sampul-01-app-premium.jpg',
  'penjelasan-02-ketentuan-pembelian-app-premium':'assets/sampul/sampul-02-ketentuan-pembelian.jpg',
@@ -306,8 +319,9 @@ function closeModal(){$('ov').classList.remove('on');$('md').innerHTML=''}
 $('ov').addEventListener('mousedown',e=>{if(e.target===$('ov'))closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
-let data={title:'Reseller Learning Class',subtitle:'',closing:'',materials:[],quiz:[],bots:SEED_BOTS};
+let data={title:'Reseller Learning Class',subtitle:'',closing:'',materials:[],quiz:[],bots:SEED_BOTS,suppliers:SEED_SUPPLIERS};
 const bots=()=>Array.isArray(data.bots)?data.bots:SEED_BOTS;
+const suppliers=()=>Array.isArray(data.suppliers)?data.suppliers:SEED_SUPPLIERS;
 const BOT_COLORS=['linear-gradient(135deg,#7C4DFF,#38BDF8)','linear-gradient(135deg,#F59E0B,#EC4899)','linear-gradient(135deg,#34D399,#0EA5E9)','linear-gradient(135deg,#F472B6,#7C4DFF)','linear-gradient(135deg,#38BDF8,#6366F1)'];
 const botInitial=n=>String(n||'?').trim().charAt(0).toUpperCase()||'?';
 const botColor=n=>BOT_COLORS[[...String(n||'')].reduce((a,c)=>a+c.charCodeAt(0),0)%BOT_COLORS.length];
@@ -324,7 +338,7 @@ const matsOf=id=>data.materials.filter(m=>(m.module||'01')===id);
 
 /* ===== Pagination: biar daftar kartu tidak terlalu panjang ke bawah ===== */
 const BOT_PER_PAGE=8, MAT_PER_PAGE=6;
-let botPage=1, matPage=1;
+let botPage=1, matPage=1, supPage=1;
 function pageSlice(list,page,per){
   const pages=Math.max(1,Math.ceil(list.length/per));
   const p=Math.min(Math.max(1,page),pages);
@@ -393,7 +407,7 @@ function modCardHTML(mod){
   return `<div class="mod-card" data-go="mod:${mod.id}">
     <div class="mod-art${cover?' has-cover':''}" style="background:${mod.grad}"><span class="num">${mod.id}</span>${cover?`<img class="cover" src="${cover}" alt="Sampul ${esc(mod.name)}" loading="lazy">`:mod.icon}</div>
     <div class="mod-body"><h3>${esc(mod.name)}</h3><p>${esc(mod.desc)}</p>
-    <p style="color:var(--accent);font-weight:600">${mod.id==='03'?bots().length+' bot & supplier':n?n+' materi video':'Materi menyusul'}</p></div></div>`;
+    <p style="color:var(--accent);font-weight:600">${mod.id==='03'?bots().length+' bot & supplier':mod.id==='02'?suppliers().length+' website supplier':n?n+' materi video':'Materi menyusul'}</p></div></div>`;
 }
 function matCardHTML(m){
   const i=data.materials.indexOf(m),mod=modOf(m),cover=coverOf(m);
@@ -466,6 +480,7 @@ function render(){
     const mod=MODULES.find(x=>x.id===view.slice(4))||MODULES[0];
     const mats=matsOf(mod.id);
     const bpg=pageSlice(bots(),botPage,BOT_PER_PAGE);botPage=bpg.page;
+    const spg=pageSlice(suppliers(),supPage,BOT_PER_PAGE);supPage=spg.page;
     const mpg=pageSlice(mats,matPage,MAT_PER_PAGE);matPage=mpg.page;
     h=`<button class="back" data-go="modules">← Kembali ke Modul</button>
       <section class="hero" style="background:${mod.grad}"><div>
@@ -483,22 +498,29 @@ function render(){
         <span class="btn small">Buka</span></div></a>`).join('')}</div>
       ${pagerHTML('bot',bots().length,bpg.page,BOT_PER_PAGE,'bot & supplier')}
       <p class="hint" style="margin-top:6px">Tekan kartunya, bot atau websitenya langsung kebuka ya 🤖</p>`:''}
-      ${mats.length?`<div class="sec-head" id="matSec"><h2>Materi Video</h2></div><div class="vid-grid">${mpg.items.map(matCardHTML).join('')}</div>${pagerHTML('mat',mats.length,mpg.page,MAT_PER_PAGE,'materi')}`:(mod.id==='03'?'':'<div class="empty">Materi modul ini menyusul ya 🎀</div>')}`;
+      ${mod.id==='02'?`<div class="sec-head" id="supSec"><h2>Website Supplier</h2></div>
+      <div class="bot-grid">${spg.items.map(b=>`<a class="bot-card" href="${esc(b.url)}" target="_blank" rel="noopener">
+        <div class="bot-photo">${b.img?`<img src="${esc(b.img)}" alt="Logo ${esc(b.name)}" loading="lazy">`:`<div class="initial" style="background:${esc(b.color||botColor(b.name))}">${esc(b.initial||botInitial(b.name))}</div>`}</div>
+        <div class="bot-body"><h3>${esc(b.name)}</h3><span class="user">${esc(b.user)}</span><p>${esc(b.desc)}</p>
+        <span class="btn small">Buka Website</span></div></a>`).join('')}</div>
+      ${pagerHTML('sup',suppliers().length,spg.page,BOT_PER_PAGE,'website supplier')}
+      <p class="hint" style="margin-top:6px">Hati-hati ya: cek rating seller di marketplace, tes order nominal kecil dulu, jangan deposit besar. Tekan kartunya, websitenya langsung kebuka 🌐</p>`:''}
+      ${mats.length?`<div class="sec-head" id="matSec"><h2>Materi Video</h2></div><div class="vid-grid">${mpg.items.map(matCardHTML).join('')}</div>${pagerHTML('mat',mats.length,mpg.page,MAT_PER_PAGE,'materi')}`:((mod.id==='03'||mod.id==='02')?'':'<div class="empty">Materi modul ini menyusul ya 🎀</div>')}`;
   }
   $('view').innerHTML=h;
   const qs=$('quizStart');if(qs)qs.onclick=startQuiz;
 }
 function go(v){
   if(v==='admin'){if(admin){toast('Mode admin sudah aktif');window.scrollTo({top:0,behavior:'smooth'})}else loginForm();return}
-  view=v;botPage=1;matPage=1;$('q').value='';render();window.scrollTo({top:0});
+  view=v;botPage=1;matPage=1;supPage=1;$('q').value='';render();window.scrollTo({top:0});
 }
 document.addEventListener('click',e=>{
   const pg=e.target.closest('[data-pager]');
   if(pg&&!pg.disabled){
     const [kind,n]=pg.dataset.pager.split(':');
-    if(kind==='bot')botPage=+n;else matPage=+n;
+    if(kind==='bot')botPage=+n;else if(kind==='sup')supPage=+n;else matPage=+n;
     render();
-    const sec=$(kind==='bot'?'botSec':'matSec');
+    const sec=$(kind==='bot'?'botSec':kind==='sup'?'supSec':'matSec');
     if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
     return;
   }
@@ -601,33 +623,39 @@ function editMaterial(id){
   };
 }
 
-function botManager(){
-  if(!Array.isArray(data.bots))data.bots=[...SEED_BOTS];
+function botManager(kind='bots'){
+  const isSup=kind==='suppliers';
+  const seed=isSup?SEED_SUPPLIERS:SEED_BOTS;
+  const title=isSup?'Supplier Web':'Bot & Supplier';
+  const noun=isSup?'website supplier':'bot & supplier';
+  const modLabel=isSup?'Modul 02':'Modul 03';
+  const addLabel=isSup?'+ Tambah Supplier':'+ Tambah Bot';
+  if(!Array.isArray(data[kind]))data[kind]=[...seed];
   const draw=()=>{
-    openModal(`<h2>Bot & Supplier</h2>
-    <p class="hint">${data.bots.length} bot & supplier tayang di Modul 03. Perubahan langsung disimpan & ditayangkan untuk semua pengunjung.</p>
-    ${data.bots.length?data.bots.map((b,i)=>`<div class="qrow" style="display:flex;gap:10px;align-items:center">
+    openModal(`<h2>${title}</h2>
+    <p class="hint">${data[kind].length} ${noun} tayang di ${modLabel}. Perubahan langsung disimpan & ditayangkan untuk semua pengunjung.</p>
+    ${data[kind].length?data[kind].map((b,i)=>`<div class="qrow" style="display:flex;gap:10px;align-items:center">
       ${b.img?`<img src="${esc(b.img)}" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:10px;flex:none">`:`<div style="width:48px;height:48px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;background:${esc(b.color||botColor(b.name))}">${esc(b.initial||botInitial(b.name))}</div>`}
       <div style="flex:1;min-width:0"><b>${esc(b.name)}</b><div class="hint">${esc(b.user||'')}</div></div>
       <div class="admin-row" style="margin:0"><button class="btn small" data-be="${i}">Edit</button><button class="btn small danger" data-bd="${i}">Hapus</button></div></div>`).join(''):'<div class="empty">Belum ada bot. Tambahkan lewat tombol di bawah.</div>'}
-    <div class="actions"><button class="btn" id="bAdd">+ Tambah Bot</button><button class="btn ghost" id="bCl">Tutup</button></div>`);
+    <div class="actions"><button class="btn" id="bAdd">${addLabel}</button><button class="btn ghost" id="bCl">Tutup</button></div>`);
     $('bCl').onclick=closeModal;$('bAdd').onclick=()=>botForm(-1);
     document.querySelectorAll('[data-be]').forEach(b=>b.onclick=()=>botForm(+b.dataset.be));
     document.querySelectorAll('[data-bd]').forEach(b=>b.onclick=async()=>{
       const i=+b.dataset.bd;
-      if(!confirm('Hapus bot "'+data.bots[i].name+'" dari Modul 03?'))return;
-      data.bots.splice(i,1);changed();render();draw();await saveData();
+      if(!confirm('Hapus "'+data[kind][i].name+'" dari '+modLabel+'?'))return;
+      data[kind].splice(i,1);changed();render();draw();await saveData();
     });
   };
   const botForm=i=>{
-    const b=i>=0?data.bots[i]:{name:'',user:'',url:'',desc:'',img:''};
-    openModal(`<h2>${i>=0?'Edit bot':'Tambah bot'}</h2>
-      <label class="l">Nama bot</label><input class="field" id="bN" value="${esc(b.name)}" placeholder="Nama bot / supplier">
-      <label class="l">Username</label><input class="field" id="bU" value="${esc(b.user)}" placeholder="@username">
-      <label class="l">Link</label><input class="field" id="bL" value="${esc(b.url)}" placeholder="https://t.me/username" autocapitalize="off">
+    const b=i>=0?data[kind][i]:{name:'',user:'',url:'',desc:'',img:''};
+    openModal(`<h2>${i>=0?'Edit':'Tambah'} ${isSup?'supplier':'bot'}</h2>
+      <label class="l">Nama ${isSup?'website supplier':'bot'}</label><input class="field" id="bN" value="${esc(b.name)}" placeholder="Nama bot / website supplier">
+      <label class="l">${isSup?'Domain & kategori':'Username'}</label><input class="field" id="bU" value="${esc(b.user)}" placeholder="${isSup?'contoh.com • Kategori':'@username'}">
+      <label class="l">Link</label><input class="field" id="bL" value="${esc(b.url)}" placeholder="${isSup?'https://contoh.com':'https://t.me/username'}" autocapitalize="off">
       <label class="l">Keterangan</label><textarea class="field" id="bD" style="min-height:80px">${esc(b.desc)}</textarea>
-      <label class="l">Sampul / foto bot</label>
-      ${b.img?`<img src="${esc(b.img)}" alt="Sampul bot saat ini" style="width:96px;height:96px;object-fit:cover;border-radius:14px;display:block;margin:4px 0">
+      <label class="l">Sampul / logo</label>
+      ${b.img?`<img src="${esc(b.img)}" alt="Sampul saat ini" style="width:96px;height:96px;object-fit:cover;border-radius:14px;display:block;margin:4px 0">
       <label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="bDelImg"> Hapus sampul/foto ini</label>`:''}
       <input class="field" id="bF" type="file" accept="image/*">
       <div class="hint">Upload gambar sampul kartu maksimal 2MB. Kosongkan kalau tidak ada foto, kartunya pakai inisial berwarna. Saat edit, upload gambar baru untuk mengganti sampul.</div>
@@ -636,13 +664,13 @@ function botManager(){
     $('bOk').onclick=async()=>{
       const name=$('bN').value.trim();
       let url=$('bL').value.trim();
-      if(!name){toast('Nama bot wajib diisi');return}
-      if(!url){toast('Link bot wajib diisi');return}
+      if(!name){toast('Nama wajib diisi');return}
+      if(!url){toast('Link wajib diisi');return}
       if(!/^https?:\/\//i.test(url))url='https://'+url;
       const f=$('bF').files[0];
       if(f&&f.size>2*1024*1024){toast('Gambar sampul maksimal 2MB ya');return}
       if(f&&!/^image\//.test(f.type)){toast('File sampul harus gambar ya');return}
-      const o={...(i>=0?data.bots[i]:{}),name,user:$('bU').value.trim(),url,desc:$('bD').value.trim(),
+      const o={...(i>=0?data[kind][i]:{}),name,user:$('bU').value.trim(),url,desc:$('bD').value.trim(),
         img:($('bDelImg')&&$('bDelImg').checked)?'':(b.img||'')};
       if(!o.img){o.initial=botInitial(name);o.color=o.color||botColor(name)}
       $('bOk').disabled=true;
@@ -653,7 +681,7 @@ function botManager(){
           const blob=await upload('bot/'+Date.now()+'-'+f.name,f,{access:'public',handleUploadUrl:'/api/upload-token',clientPayload:JSON.stringify({user:admin.user,pass:admin.pass,kind:'bot-image'})});
           o.img=blob.url;
         }
-        if(i>=0)data.bots[i]=o;else data.bots.push(o);
+        if(i>=0)data[kind][i]=o;else data[kind].push(o);
         changed();render();draw();
         await saveData();
       }catch(e){toast('Gagal: '+(e.message||e));$('bOk').disabled=false;$('bOk').textContent='Simpan & Tayangkan'}
@@ -728,7 +756,8 @@ async function saveData(){
 }
 $('aAdd').onclick=()=>editMaterial(null);
 $('aQuiz').onclick=quizManager;
-$('aBots').onclick=botManager;
+$('aBots').onclick=()=>botManager('bots');
+$('aSuppliers').onclick=()=>botManager('suppliers');
 $('aSet').onclick=settingsForm;
 $('aSave').onclick=saveData;
 $('aOut').onclick=leaveAdmin;
@@ -740,7 +769,7 @@ async function loadData(){
   let j=null;
   try{const r=await fetch('/api/data?v='+Date.now(),{cache:'no-store'});if(r.ok)j=await r.json()}catch(e){}
   if(!j){try{const r=await fetch(DATA_PATH+'?v='+Date.now(),{cache:'no-store'});if(r.ok)j=await r.json()}catch(e){}}
-  if(j)data={title:j.title||'Reseller Learning Class',subtitle:j.subtitle||'',closing:j.closing||'',materials:(j.materials||[]).map(m=>({module:'01',...m})),quiz:j.quiz||[],bots:Array.isArray(j.bots)?j.bots:SEED_BOTS};
+  if(j)data={title:j.title||'Reseller Learning Class',subtitle:j.subtitle||'',closing:j.closing||'',materials:(j.materials||[]).map(m=>({module:'01',...m})),quiz:j.quiz||[],bots:Array.isArray(j.bots)?j.bots:SEED_BOTS,suppliers:Array.isArray(j.suppliers)?j.suppliers:SEED_SUPPLIERS};
   render();
 }
 render();

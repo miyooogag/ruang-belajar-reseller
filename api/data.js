@@ -36,6 +36,12 @@ export default async function handler(req, res) {
           if (b.img && String(b.img).startsWith('data:')) b.img = '';
         }
       }
+      if (data.suppliers !== undefined) {
+        if (!Array.isArray(data.suppliers)) return res.status(400).json({ error: 'Data supplier tidak valid' });
+        for (const b of data.suppliers) {
+          if (b.img && String(b.img).startsWith('data:')) b.img = '';
+        }
+      }
       const blob = await put(PATH, JSON.stringify(data, null, 2), {
         access: 'public',
         addRandomSuffix: false,
