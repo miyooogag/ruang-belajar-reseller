@@ -3,88 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Web Belajar</title>
+<title>Reseller Learning Class</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F4F6FB;--card:#fff;--ink:#0B1F4B;--text:#33436B;--mute:#6B7899;--line:#DDE3F0;--accent:#7C4DFF;--accent-soft:#EFE9FF;--navy:#0B1F4B;--ok:#1FA37A;--bad:#D64550;--shadow:0 10px 30px rgba(11,31,75,.08)}
-:root[data-theme="dark"]{--bg:#0A1330;--card:#122049;--ink:#F2F5FF;--text:#C5CEEA;--mute:#8E9BC4;--line:#223165;--accent:#9B7BFF;--accent-soft:#241C55;--navy:#050B20;--shadow:0 10px 30px rgba(0,0,0,.35)}
+:root{--bg:#EFEBFB;--card:#fff;--ink:#2B1B5E;--text:#4A4370;--mute:#8A82AD;--line:#E3DCF7;--accent:#7C4DFF;--accent2:#9B6BFF;--soft:#F1EBFF;--ok:#1FA37A;--bad:#D64550;--shadow:0 8px 24px rgba(76,45,160,.09)}
+:root[data-theme="dark"]{--bg:#17102E;--card:#221845;--ink:#F2EEFF;--text:#CFC6F2;--mute:#9A8FC7;--line:#372A66;--accent:#9B7BFF;--soft:#2C2060;--shadow:0 8px 24px rgba(0,0,0,.35)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-text-size-adjust:100%}
 h1,h2,h3{font-family:Poppins,Inter,sans-serif;color:var(--ink);line-height:1.2}
 button,input,textarea,select{font:inherit;color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header.top{background:linear-gradient(135deg,var(--navy),#2A1F7A);color:#fff;padding:20px 0 64px}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font:700 18px Poppins;letter-spacing:.14em;display:flex;gap:10px;align-items:center}
-.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#7C4DFF,#B39DFF);display:inline-block}
-.icon-btn{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:500}
-.hero{padding-top:48px}
-.hero h1{color:#fff;font-size:clamp(30px,6vw,52px);font-weight:800;max-width:760px}
-.hero p{margin-top:14px;color:#D5DBF5;font-size:clamp(16px,2.4vw,20px);max-width:620px}
-.btn{display:inline-block;border:0;border-radius:12px;padding:12px 22px;font-weight:600;cursor:pointer;background:var(--accent);color:#fff;text-decoration:none}
+.btn{display:inline-block;border:0;border-radius:12px;padding:11px 20px;font-weight:600;cursor:pointer;background:var(--accent);color:#fff;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
 .btn.small{padding:7px 13px;font-size:14px;border-radius:10px}
 .btn.danger{background:var(--bad)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.hero .btn{margin-top:26px;background:#fff;color:var(--navy)}
-.panel{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:20px}
-.tools{margin-top:-36px;display:grid;grid-template-columns:1fr;gap:14px;position:relative}
-@media(min-width:760px){.tools{grid-template-columns:1.4fr 1fr}}
-.search{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 16px;outline:none}
+/* ===== Layout dashboard ===== */
+.layout{display:flex;min-height:100vh}
+.sidebar{width:238px;flex:0 0 238px;background:var(--card);border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;gap:10px;align-items:center;font:800 19px Poppins;color:var(--ink);padding:2px 8px 20px}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#7C4DFF,#C39BFF);display:grid;place-items:center;font-style:normal;font-size:18px}
+.nav a{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:12px;color:var(--text);text-decoration:none;font-weight:500;cursor:pointer;margin-bottom:2px}
+.nav a:hover{background:var(--soft)}
+.nav a.on{background:var(--soft);color:var(--accent);font-weight:700;box-shadow:inset 3px 0 0 var(--accent)}
+.nav .ic{width:22px;text-align:center}
+.side-cta{margin-top:26px;background:var(--soft);border-radius:16px;padding:16px;text-align:center;font-size:14px}
+.side-cta .btn{margin-top:10px;width:100%}
+.main{flex:1;min-width:0;padding:20px 26px 90px}
+.topbar{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.search{flex:1;max-width:420px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 16px;outline:none}
 .search:focus,.field:focus{border-color:var(--accent)}
-.prog-label{display:flex;justify-content:space-between;font-weight:600;color:var(--ink);font-size:15px}
-.track{height:10px;border-radius:6px;background:var(--line);margin-top:10px;overflow:hidden}
-.fill{height:100%;width:0;background:linear-gradient(90deg,var(--navy),var(--accent));border-radius:6px;transition:width .5s}
-.sec-title{margin:40px 0 16px;font-size:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.card{background:var(--card);border-radius:18px;padding:20px;box-shadow:var(--shadow);cursor:pointer;border:2px solid transparent;transition:transform .2s,border-color .2s;display:flex;flex-direction:column;gap:8px;position:relative}
+.icon-btn{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:500}
+.live{background:#FF3B5C;color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:700;cursor:pointer}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:22px;align-items:start}
+.hero{background:linear-gradient(120deg,#6D3DF5,#9B6BFF 60%,#B98CFF);border-radius:22px;color:#fff;padding:34px 30px;display:flex;gap:18px;align-items:center;overflow:hidden;position:relative}
+.hero h1{color:#fff;font-size:clamp(24px,3.4vw,38px);font-weight:800}
+.hero p{color:#E9E0FF;margin-top:8px;max-width:520px}
+.hero .btn{margin-top:18px;background:transparent;border:2px solid rgba(255,255,255,.75)}
+.books{font-size:86px;line-height:1;filter:drop-shadow(0 14px 18px rgba(40,10,110,.35));margin-left:auto}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 14px}
+.sec-head h2{font-size:21px}
+.sec-head a{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.06em;cursor:pointer;text-decoration:none}
+.mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
+.mod-card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;border:2px solid transparent;transition:transform .2s,border-color .2s}
+.mod-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.mod-art{height:118px;display:grid;place-items:center;font-size:52px;position:relative}
+.mod-art .num{position:absolute;top:10px;left:12px;background:rgba(255,255,255,.9);color:#2B1B5E;font:800 13px Poppins;border-radius:8px;padding:2px 9px}
+.mod-body{padding:13px 15px 16px}
+.mod-body h3{font-size:16px}
+.mod-body p{font-size:13px;color:var(--mute);margin-top:3px}
+.vid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;border:2px solid transparent;transition:transform .2s,border-color .2s;position:relative}
 .card:hover{transform:translateY(-4px);border-color:var(--accent)}
-.card .no{font:600 13px Poppins;letter-spacing:.16em;color:var(--accent)}
-.card h3{font-size:20px}
-.card p{font-size:15px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.done{position:absolute;top:14px;right:14px;background:var(--ok);color:#fff;border-radius:999px;font-size:12px;padding:3px 10px;font-weight:600}
-.admin-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.empty{text-align:center;padding:48px 20px;color:var(--mute);background:var(--card);border-radius:18px;border:2px dashed var(--line)}
-.overlay{position:fixed;inset:0;background:rgba(5,11,32,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 16px;z-index:50}
+.thumb{height:118px;display:grid;place-items:center;font-size:44px;color:#fff;position:relative}
+.thumb .play{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);color:#7C4DFF;display:grid;place-items:center;font-size:20px}
+.card-body{padding:14px 16px 16px}
+.card .no{font:600 12px Poppins;letter-spacing:.14em;color:var(--accent)}
+.card h3{font-size:16px;margin-top:3px}
+.card p{font-size:13.5px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}
+.done{position:absolute;top:10px;right:10px;background:var(--ok);color:#fff;border-radius:999px;font-size:12px;padding:3px 10px;font-weight:600;z-index:2}
+.admin-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.panel{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:18px;margin-bottom:18px}
+.panel h3{font-size:16px;margin-bottom:10px}
+.panel li{list-style:none;padding:5px 0;font-size:14.5px}
+.panel li::before{content:"♡ ";color:var(--accent);font-weight:700}
+.prog-label{display:flex;justify-content:space-between;font-weight:600;color:var(--ink);font-size:14.5px}
+.track{height:10px;border-radius:6px;background:var(--line);margin-top:9px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#7C4DFF,#C39BFF);border-radius:6px;transition:width .5s}
+.topic{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:14px 17px;margin-bottom:11px;display:flex;gap:12px;align-items:center}
+.topic .dot{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:18px}
+.topic b{color:var(--ink)}
+.topic span{display:block;font-size:13.5px;color:var(--mute)}
+.topic .btn{margin-left:auto;flex:0 0 auto}
+.empty{text-align:center;padding:40px 20px;color:var(--mute);background:var(--card);border-radius:18px;border:2px dashed var(--line)}
+.back{background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer;padding:6px 0;font-size:15px}
+footer{margin:44px 0 10px;text-align:center;color:var(--mute);font-size:14.5px}
+footer strong{color:var(--ink)}
+/* modal + form */
+.overlay{position:fixed;inset:0;background:rgba(24,10,60,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 16px;z-index:60}
 .overlay.on{display:flex}
 .modal{background:var(--card);border-radius:22px;max-width:720px;width:100%;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:pop .25s ease}
 @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
-.modal h2{font-size:26px;margin:4px 0 14px}
+.modal h2{font-size:25px;margin:4px 0 14px}
 .modal .tag{font:600 12px Poppins;letter-spacing:.18em;color:var(--accent)}
 .modal img{max-width:100%;border-radius:14px;margin:10px 0}
-.body{white-space:pre-wrap;font-size:17px}
-.box{border-radius:14px;padding:14px 16px;margin-top:16px}
-.box.ex{background:var(--accent-soft)}
-.box.sm{background:var(--navy);color:#fff}
-.box.sm b{color:#B39DFF;font:600 12px Poppins;letter-spacing:.2em;display:block;margin-bottom:4px}
+.body{white-space:pre-wrap;font-size:16.5px;margin-top:12px}
+.box{border-radius:14px;padding:14px 16px;margin-top:16px;white-space:pre-wrap}
+.box.ex{background:var(--soft)}
+.box.sm{background:#2B1B5E;color:#fff}
+.box.sm b{color:#C39BFF;font:600 12px Poppins;letter-spacing:.2em;display:block;margin-bottom:4px}
 .box.ex b{color:var(--accent);font:600 12px Poppins;letter-spacing:.2em;display:block;margin-bottom:4px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .field{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;outline:none;margin-top:6px}
 textarea.field{min-height:110px;resize:vertical}
 label.l{display:block;margin-top:14px;font-weight:600;color:var(--ink);font-size:14px}
 .hint{font-size:13px;color:var(--mute);margin-top:4px}
-.adminbar{position:sticky;top:0;z-index:40;background:var(--accent);color:#fff;padding:10px 0}
-.adminbar .wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.adminbar .btn{background:#fff;color:var(--navy)}
+.adminbar{position:sticky;top:0;z-index:50;background:var(--accent);color:#fff;padding:10px 16px}
+.adminbar .in{display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:1400px;margin:0 auto}
+.adminbar .btn{background:#fff;color:#2B1B5E}
 .adminbar .btn.save{background:var(--ok);color:#fff}
 .adminbar .st{margin-left:auto;font-size:14px;font-weight:600}
-.fab{position:fixed;right:16px;bottom:16px;z-index:30;border:0;border-radius:999px;background:var(--navy);color:#fff;padding:10px 18px;font-weight:600;cursor:pointer;opacity:.85;box-shadow:var(--shadow)}
 .opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px;cursor:pointer}
 .opt:hover{border-color:var(--accent)}
 .opt.right{border-color:var(--ok);background:rgba(31,163,122,.14)}
 .opt.wrong{border-color:var(--bad);background:rgba(214,69,80,.12)}
 .score{font:800 56px Poppins;color:var(--accent);text-align:center;margin:10px 0}
-footer{margin:60px 0 40px;text-align:center;color:var(--mute);font-size:15px}
-footer strong{color:var(--ink)}
 .qrow{border:2px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;z-index:90;display:none;max-width:90vw}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#2B1B5E;color:#fff;padding:12px 20px;border-radius:12px;z-index:90;display:none;max-width:90vw;text-align:center}
+.bottomnav{display:none}
+@media(max-width:1080px){.cols{grid-template-columns:1fr}.rightcol{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.panel{margin-bottom:0}}
+@media(max-width:820px){
+  .sidebar{display:none}
+  .main{padding:16px 16px 96px}
+  .books{font-size:56px}
+  .hero{padding:24px 20px}
+  .mod-grid{grid-template-columns:1fr 1fr}
+  .vid-grid{grid-template-columns:1fr 1fr}
+  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:55;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+  .bottomnav a{flex:1;text-align:center;text-decoration:none;color:var(--mute);font-size:12px;font-weight:600;cursor:pointer;padding:4px 0}
+  .bottomnav a .ic{display:block;font-size:21px}
+  .bottomnav a.on{color:var(--accent)}
+}
+@media(max-width:460px){.vid-grid{grid-template-columns:1fr}.mod-grid{grid-template-columns:1fr 1fr}.books{display:none}}
 </style>
 </head>
 <body>
 <div id="adminbar" class="adminbar" hidden>
-  <div class="wrap">
+  <div class="in">
     <button class="btn small" id="aAdd">+ Materi</button>
     <button class="btn small" id="aQuiz">Kelola kuis</button>
     <button class="btn small" id="aSet">Pengaturan web</button>
@@ -95,51 +141,77 @@ footer strong{color:var(--ink)}
   </div>
 </div>
 
-<header class="top">
-  <div class="wrap">
-    <div class="bar">
-      <div class="logo"><i></i><span id="logoText">WEB BELAJAR</span></div>
-      <button class="icon-btn" id="theme" aria-label="Ganti tema">Tema</button>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo"><i>🎀</i> Reseller Class</div>
+    <nav class="nav" id="sideNav"></nav>
+    <div class="side-cta">Belajar sedikit demi sedikit, mulai dari nol, dan berkembang bersama!
+      <button class="btn" data-go="mod:01">Mulai Belajar →</button>
     </div>
-    <div class="hero">
-      <h1 id="hTitle">Web Belajar</h1>
-      <p id="hSub"></p>
-      <a href="#materi" class="btn">Mulai Belajar</a>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <input class="search" id="q" type="search" placeholder="🔍  Cari materi..." aria-label="Cari materi">
+      <span style="flex:1"></span>
+      <button class="live" data-go="videos">▶ Video</button>
+      <button class="icon-btn" id="theme" aria-label="Ganti tema">🌙</button>
     </div>
-  </div>
-</header>
+    <div id="view"></div>
+    <footer id="closing"></footer>
+  </main>
+</div>
 
-<main class="wrap">
-  <div class="tools">
-    <div class="panel"><input class="search" id="q" type="search" placeholder="Cari materi..." aria-label="Cari materi"></div>
-    <div class="panel">
-      <div class="prog-label"><span>Progres belajar</span><span id="pTxt">0 dari 0</span></div>
-      <div class="track"><div class="fill" id="pFill"></div></div>
-    </div>
-  </div>
-
-  <h2 class="sec-title" id="materi">Materi</h2>
-  <div class="grid" id="grid"></div>
-
-  <div id="quizSec" hidden>
-    <h2 class="sec-title">Kuis</h2>
-    <div class="panel"><p id="quizInfo"></p><div class="actions"><button class="btn" id="quizStart">Mulai Kuis</button></div></div>
-  </div>
-
-  <footer id="closing"></footer>
-</main>
-
-<button class="fab" id="fab">Admin</button>
-
+<nav class="bottomnav" id="bottomNav"></nav>
 <div class="overlay" id="ov"><div class="modal" id="md"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
-/* ============ KONFIGURASI ============ */
 const DATA_PATH='materials.json';
 const LS={prog:'wb_progress',theme:'wb_theme',admin:'wb_admin'};
 
-/* ============ UTIL ============ */
+const MODULES=[
+ {id:'01',name:'Dasar Reseller',icon:'🎀',grad:'linear-gradient(135deg,#A78BFA,#7C4DFF)',desc:'Pengenalan dunia reseller digital',topics:[
+   ['Pengenalan dunia reseller digital','Apa itu reseller dan peluang bisnis digital'],
+   ['Cara kerja reseller dan supplier','Alur order dari pembeli sampai barang terkirim'],
+   ['Cara mencari produk untuk dijual','Memilih produk yang laris dan aman dijual'],
+   ['Menentukan harga jual dan keuntungan','Markup tipis yang tetap untung'],
+   ['Strategi mendapatkan pelanggan','Promosi di grup, status, dan media sosial'],
+   ['Cara melayani pembeli','Fast respon, ramah, dan jelas soal garansi']]},
+ {id:'02',name:'Supplier & Website',icon:'🌐',grad:'linear-gradient(135deg,#FBBF24,#F97316)',desc:'Website supplier dan cara membandingkan harga',topics:[
+   ['Website top up game murah','Referensi website top up game'],
+   ['Website pulsa dan paket kuota','Referensi website pulsa & kuota'],
+   ['Website Roblox murah','Referensi website Robux'],
+   ['Cara mencari supplier terpercaya','Ciri supplier aman dan tidak penipu'],
+   ['Cara membandingkan harga supplier','Bandingkan modal sebelum menentukan harga jual'],
+   ['Cara menghitung keuntungan penjualan','Modal, harga jual, dan untung bersih']]},
+ {id:'03',name:'Bot & Tools',icon:'🤖',grad:'linear-gradient(135deg,#F472B6,#EC4899)',desc:'Bot dan tools pendukung jualan',topics:[
+   ['Bot Create AM gratis','Bot pembuat akun Alight Motion'],
+   ['Bot jasa sebar gratis','Bot untuk menyebar promosi'],
+   ['Akses bot maker tertentu','Akses membuat bot sendiri'],
+   ['Key gratis untuk bot maker','Key untuk bot maker yang tersedia'],
+   ['Tutorial penggunaan bot','Cara memakai bot langkah demi langkah'],
+   ['Pengenalan tools pendukung jualan','Tools lain yang membantu jualan']]},
+ {id:'04',name:'Muse AI & Token',icon:'🔑',grad:'linear-gradient(135deg,#38BDF8,#6366F1)',desc:'Pengenalan Muse AI dan token',topics:[
+   ['Pengenalan Muse AI','Apa itu Muse dan bisa bantu apa saja'],
+   ['Tutorial mendapatkan token gratis','Melalui metode yang tersedia dan resmi'],
+   ['Cara menggunakan token Muse','Token dipakai untuk apa dan bagaimana'],
+   ['Tips memanfaatkan AI','Untuk kebutuhan digital dan jualan']]},
+ {id:'05',name:'Praktik Jualan',icon:'💸',grad:'linear-gradient(135deg,#34D399,#0EA5E9)',desc:'Praktik langsung berjualan',topics:[
+   ['Cara membuat katalog produk','Katalog rapi yang enak dilihat pembeli'],
+   ['Cara menyusun pricelist','Pricelist jelas, harga tidak membingungkan'],
+   ['Membuat promosi yang menarik','Caption dan poster promo'],
+   ['Teknik menawarkan produk','Cara menawarkan tanpa terkesan spam'],
+   ['Mengelola pesanan pelanggan','Catat order, pembayaran, dan pengiriman'],
+   ['Membangun pelanggan tetap','Biar pembeli balik lagi']]}
+];
+const NAV=[
+ ['home','🏠','Beranda'],['modules','📚','Modul'],['videos','🎬','Materi Video'],
+ ['mod:02','🌐','Supplier & Website'],['mod:03','🤖','Bot & Tools'],['mod:04','🔑','Muse AI'],
+ ['mod:05','💸','Praktik Jualan'],['admin','🛠️','Admin']
+];
+const BNAV=[['home','🏠','Beranda'],['modules','📚','Modul'],['videos','🎬','Video'],['admin','🛠️','Admin']];
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -151,88 +223,164 @@ function closeModal(){$('ov').classList.remove('on');$('md').innerHTML=''}
 $('ov').addEventListener('mousedown',e=>{if(e.target===$('ov'))closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
-/* ============ STATE ============ */
-let data={title:'Web Belajar',subtitle:'',closing:'',materials:[],quiz:[]};
-let dirty=false, admin=null; // admin={repo,branch,token}
+let data={title:'Reseller Learning Class',subtitle:'',closing:'',materials:[],quiz:[]};
+let dirty=false, admin=null;
 let progress=lsGet(LS.prog,[]);
+let view='home';
 
-/* ============ TEMA ============ */
-function applyTheme(t){document.documentElement.dataset.theme=t;lsSet(LS.theme,t)}
+function applyTheme(t){document.documentElement.dataset.theme=t;lsSet(LS.theme,t);$('theme').textContent=t==='dark'?'☀️':'🌙'}
 applyTheme(lsGet(LS.theme,matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 $('theme').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 
-/* ============ RENDER PUBLIK ============ */
-function renderHead(){
-  document.title=data.title||'Web Belajar';
-  $('hTitle').textContent=data.title||'Web Belajar';
-  $('logoText').textContent=(data.title||'WEB BELAJAR').toUpperCase().slice(0,22);
-  $('hSub').textContent=data.subtitle||'';
-  $('closing').innerHTML=data.closing?`<strong>${esc(data.closing)}</strong>`:'';
+const modOf=m=>MODULES.find(x=>x.id===(m.module||'01'))||MODULES[0];
+const matsOf=id=>data.materials.filter(m=>(m.module||'01')===id);
+
+function renderNav(){
+  $('sideNav').innerHTML=NAV.map(([v,ic,n])=>`<a data-go="${v}" class="${view===v?'on':''}"><span class="ic">${ic}</span>${n}</a>`).join('');
+  $('bottomNav').innerHTML=BNAV.map(([v,ic,n])=>`<a data-go="${v}" class="${view===v||(v==='modules'&&view.startsWith('mod:'))?'on':''}"><span class="ic">${ic}</span>${n}</a>`).join('');
 }
-function renderProgress(){
+function progressHTML(){
   const ids=data.materials.map(m=>m.id);
   const n=progress.filter(p=>ids.includes(p)).length,t=ids.length;
-  $('pTxt').textContent=`${n} dari ${t}`;
-  $('pFill').style.width=(t?n/t*100:0)+'%';
+  return `<div class="panel"><h3>🏆 Progres Belajar</h3>
+    <div class="prog-label"><span>Materi selesai</span><span>${n} dari ${t}</span></div>
+    <div class="track"><div class="fill" style="width:${t?n/t*100:0}%"></div></div>
+    <p class="hint" style="margin-top:8px">${t&&n===t?'Semua materi selesai, hebat! 🎉':'Selesaikan materi satu per satu ya.'}</p></div>`;
 }
-function renderGrid(){
+function rightColHTML(){
+  return `<div class="rightcol">
+    ${progressHTML()}
+    <div class="panel"><h3>🎁 Fasilitas Member</h3><ul>
+      <li>Materi reseller bertahap</li><li>Akses bot dan tools yang disediakan</li>
+      <li>Referensi website supplier</li><li>Tutorial penggunaan bot</li>
+      <li>Panduan memulai bisnis digital</li><li>Tempat diskusi dan bertanya</li></ul></div>
+    <div class="panel"><h3>💗 Tujuan Kelas</h3>
+      <p style="font-size:14.5px">Membantu member memahami dunia reseller, mengenal supplier, menggunakan berbagai tools, hingga mampu memulai usaha digital sendiri.</p>
+      <p class="hint" style="margin-top:8px">Catatan: ketersediaan akses, bot, token, dan fitur mengikuti ketentuan masing-masing layanan.</p></div>
+  </div>`;
+}
+function modCardHTML(mod){
+  const n=matsOf(mod.id).length;
+  return `<div class="mod-card" data-go="mod:${mod.id}">
+    <div class="mod-art" style="background:${mod.grad}"><span class="num">${mod.id}</span>${mod.icon}</div>
+    <div class="mod-body"><h3>${esc(mod.name)}</h3><p>${esc(mod.desc)}</p>
+    <p style="color:var(--accent);font-weight:600">${n?n+' materi video':'Lihat topiknya →'}</p></div></div>`;
+}
+function matCardHTML(m){
+  const i=data.materials.indexOf(m),mod=modOf(m);
+  return `<div class="card" data-id="${esc(m.id)}">
+    ${progress.includes(m.id)?'<span class="done">Selesai ✓</span>':''}
+    <div class="thumb" style="background:${mod.grad}"><span class="play">▶</span></div>
+    <div class="card-body"><span class="no">MODUL ${mod.id} • MATERI ${String(i+1).padStart(2,'0')}</span>
+    <h3>${esc(m.title)}</h3><p>${esc(m.body)}</p>
+    ${admin?`<div class="admin-row">
+      <button class="btn small ghost" data-act="up" data-id="${esc(m.id)}">↑</button>
+      <button class="btn small ghost" data-act="down" data-id="${esc(m.id)}">↓</button>
+      <button class="btn small" data-act="edit" data-id="${esc(m.id)}">Edit</button>
+      <button class="btn small danger" data-act="del" data-id="${esc(m.id)}">Hapus</button></div>`:''}
+    </div></div>`;
+}
+function quizHTML(){
+  if(!data.quiz.length&&!admin)return'';
+  return `<div class="sec-head"><h2>Kuis</h2></div>
+   <div class="panel"><p>${data.quiz.length?data.quiz.length+' soal pilihan ganda. Uji pemahamanmu dari materi di atas.':'Belum ada soal kuis. Tambahkan lewat "Kelola kuis".'}</p>
+   <div class="actions"><button class="btn" id="quizStart" ${data.quiz.length?'':'disabled'}>Mulai Kuis</button></div></div>`;
+}
+function filteredMats(){
   const q=$('q').value.trim().toLowerCase();
-  const list=data.materials.map((m,i)=>({m,i})).filter(({m})=>!q||(m.title+' '+m.body).toLowerCase().includes(q));
-  if(!data.materials.length){
-    $('grid').innerHTML=`<div class="empty" style="grid-column:1/-1">Belum ada materi.${admin?' Klik "+ Materi" di bar atas untuk menambahkan.':''}</div>`;return;
+  return data.materials.filter(m=>!q||(m.title+' '+m.body).toLowerCase().includes(q));
+}
+function render(){
+  renderNav();
+  document.title=data.title||'Reseller Learning Class';
+  $('closing').innerHTML=data.closing?`<strong>${esc(data.closing)}</strong>`:'';
+  const q=$('q').value.trim();
+  let h='';
+  if(q){
+    const list=filteredMats();
+    h=`<div class="sec-head"><h2>Hasil pencarian</h2><a data-go="home">LIHAT SEMUA</a></div>
+       ${list.length?`<div class="vid-grid">${list.map(matCardHTML).join('')}</div>`:'<div class="empty">Tidak ada materi yang cocok dengan pencarian.</div>'}`;
+  }else if(view==='home'){
+    h=`<div class="cols"><div>
+      <section class="hero"><div>
+        <h1>🎀 Reseller Learning Class</h1>
+        <p><b>Learn • Practice • Grow</b><br>${esc(data.subtitle||'Tempat belajar, berbagi ilmu, dan mengenal berbagai peluang bisnis digital. Cocok untuk kamu yang ingin memulai jualan dari nol maupun mengembangkan usaha yang sudah berjalan.')}</p>
+        <button class="btn" data-go="modules">Lihat Modul</button>
+      </div><div class="books">📚</div></section>
+      <div class="sec-head"><h2>Modul Populer</h2><a data-go="modules">LIHAT SEMUA</a></div>
+      <div class="mod-grid">${MODULES.map(modCardHTML).join('')}</div>
+      <div class="sec-head"><h2>Materi Terbaru</h2><a data-go="videos">LIHAT SEMUA</a></div>
+      ${data.materials.length?`<div class="vid-grid">${data.materials.slice(-6).reverse().map(matCardHTML).join('')}</div>`:'<div class="empty">Belum ada materi.</div>'}
+      ${quizHTML()}
+    </div>${rightColHTML()}</div>`;
+  }else if(view==='modules'){
+    h=`<div class="sec-head" style="margin-top:4px"><h2>📚 Semua Modul Pembelajaran</h2></div>
+       <div class="mod-grid">${MODULES.map(modCardHTML).join('')}</div>`;
+  }else if(view==='videos'){
+    h=`<div class="sec-head" style="margin-top:4px"><h2>🎬 Materi Video</h2></div>
+       ${data.materials.length?`<div class="vid-grid">${data.materials.map(matCardHTML).join('')}</div>`:'<div class="empty">Belum ada materi video.</div>'}
+       ${quizHTML()}`;
+  }else if(view.startsWith('mod:')){
+    const mod=MODULES.find(x=>x.id===view.slice(4))||MODULES[0];
+    const mats=matsOf(mod.id);
+    h=`<button class="back" data-go="modules">← Kembali ke Modul</button>
+      <section class="hero" style="background:${mod.grad}"><div>
+        <h1>${mod.icon} Modul ${mod.id} — ${esc(mod.name)}</h1><p>${esc(mod.desc)}</p>
+      </div><div class="books">${mod.icon}</div></section>
+      ${mats.length?`<div class="sec-head"><h2>Materi Video</h2></div><div class="vid-grid">${mats.map(matCardHTML).join('')}</div>`:''}
+      <div class="sec-head"><h2>Topik Modul Ini</h2></div>
+      ${mod.topics.map(([t,d])=>`<div class="topic"><div class="dot">${mod.icon}</div>
+        <div><b>${esc(t)}</b><span>${esc(d)}</span></div>
+        <button class="btn small ghost" disabled>Link menyusul</button></div>`).join('')}
+      <p class="hint">Materi dan link modul ini ditambahkan bertahap ya. Ketersediaan akses, bot, token, dan fitur mengikuti ketentuan masing-masing layanan.</p>`;
   }
-  if(!list.length){$('grid').innerHTML=`<div class="empty" style="grid-column:1/-1">Tidak ada materi yang cocok dengan pencarian.</div>`;return}
-  $('grid').innerHTML=list.map(({m,i})=>`
-   <div class="card" data-id="${esc(m.id)}">
-     ${progress.includes(m.id)?'<span class="done">Selesai</span>':''}
-     <span class="no">MATERI ${String(i+1).padStart(2,'0')}</span>
-     <h3>${esc(m.title)}</h3>
-     <p>${esc(m.body)}</p>
-     ${admin?`<div class="admin-row">
-        <button class="btn small ghost" data-act="up" data-id="${esc(m.id)}">↑</button>
-        <button class="btn small ghost" data-act="down" data-id="${esc(m.id)}">↓</button>
-        <button class="btn small" data-act="edit" data-id="${esc(m.id)}">Edit</button>
-        <button class="btn small danger" data-act="del" data-id="${esc(m.id)}">Hapus</button></div>`:''}
-   </div>`).join('');
+  $('view').innerHTML=h;
+  const qs=$('quizStart');if(qs)qs.onclick=startQuiz;
 }
-function renderQuiz(){
-  const has=data.quiz.length>0;$('quizSec').hidden=!has&&!admin;
-  $('quizInfo').textContent=has?`${data.quiz.length} soal pilihan ganda. Uji pemahamanmu dari materi di atas.`:'Belum ada soal kuis. Tambahkan lewat "Kelola kuis".';
-  $('quizStart').disabled=!has;
+function go(v){
+  if(v==='admin'){if(admin){toast('Mode admin sudah aktif');window.scrollTo({top:0,behavior:'smooth'})}else loginForm();return}
+  view=v;$('q').value='';render();window.scrollTo({top:0});
 }
-function renderAll(){renderHead();renderGrid();renderProgress();renderQuiz()}
-$('q').addEventListener('input',renderGrid);
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');
+  if(g){go(g.dataset.go);return}
+  const b=e.target.closest('button[data-act]');
+  if(b){e.stopPropagation();const id=b.dataset.id,a=b.dataset.act;
+    if(a==='edit')editMaterial(id);
+    else if(a==='del'){if(confirm('Hapus materi ini?')){data.materials=data.materials.filter(m=>m.id!==id);changed();render()}}
+    else{const i=data.materials.findIndex(m=>m.id===id),j=a==='up'?i-1:i+1;if(j>=0&&j<data.materials.length){[data.materials[i],data.materials[j]]=[data.materials[j],data.materials[i]];changed();render()}}
+    return}
+  const c=e.target.closest('.card[data-id]');if(c)openMaterial(c.dataset.id);
+});
+$('q').addEventListener('input',render);
 
-/* ============ DETAIL MATERI ============ */
+/* ===== Detail materi ===== */
 function openMaterial(id){
-  const i=data.materials.findIndex(m=>m.id===id);if(i<0)return;const m=data.materials[i];
+  const i=data.materials.findIndex(m=>m.id===id);if(i<0)return;const m=data.materials[i],mod=modOf(m);
   const done=progress.includes(id);
-  openModal(`<span class="tag">MATERI ${String(i+1).padStart(2,'0')} / ${String(data.materials.length).padStart(2,'0')}</span>
+  openModal(`<span class="tag">MODUL ${mod.id} ${esc(mod.name.toUpperCase())} • MATERI ${String(i+1).padStart(2,'0')} / ${String(data.materials.length).padStart(2,'0')}</span>
    <h2>${esc(m.title)}</h2>
-   ${m.image?`<img src="${esc(m.image)}" alt="">`:''}${m.video?`<video controls style="width:100%;border-radius:12px;margin-top:8px" src="${esc(m.video)}"></video>`:''}
+   ${m.image?`<img src="${esc(m.image)}" alt="">`:''}${m.video?`<video controls playsinline style="width:100%;border-radius:12px;margin-top:8px" src="${esc(m.video)}"></video>`:''}
    <div class="body">${esc(m.body)}</div>
    ${m.example?`<div class="box ex"><b>CONTOH</b>${esc(m.example)}</div>`:''}
    ${m.summary?`<div class="box sm"><b>RINGKASAN</b>${esc(m.summary)}</div>`:''}
    <div class="actions">
-     <button class="btn" id="markBtn">${done?'Batalkan tanda selesai':'Tandai sudah dipelajari'}</button>
+     <button class="btn" id="markBtn">${done?'Batalkan tanda selesai':'Tandai sudah dipelajari ✓'}</button>
+     <button class="btn ghost" id="copyBtn">Salin Materi</button>
      ${i<data.materials.length-1?`<button class="btn ghost" id="nextBtn">Materi berikutnya</button>`:''}
      <button class="btn ghost" id="closeBtn">Tutup</button>
    </div>`);
-  $('markBtn').onclick=()=>{progress=done?progress.filter(p=>p!==id):[...progress,id];lsSet(LS.prog,progress);renderGrid();renderProgress();openMaterial(id)};
+  $('markBtn').onclick=()=>{progress=done?progress.filter(p=>p!==id):[...progress,id];lsSet(LS.prog,progress);render();openMaterial(id)};
+  $('copyBtn').onclick=async()=>{
+    const txt=[m.title,'',m.body,m.example?'\nContoh:\n'+m.example:'',m.summary?'\nRingkasan:\n'+m.summary:''].join('\n');
+    try{await navigator.clipboard.writeText(txt);toast('Materi tersalin ✓')}
+    catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Materi tersalin ✓')}
+  };
   if($('nextBtn'))$('nextBtn').onclick=()=>openMaterial(data.materials[i+1].id);
   $('closeBtn').onclick=closeModal;
 }
-$('grid').addEventListener('click',e=>{
-  const b=e.target.closest('button[data-act]');
-  if(b){e.stopPropagation();const id=b.dataset.id,a=b.dataset.act;
-    if(a==='edit')editMaterial(id);
-    else if(a==='del'){if(confirm('Hapus materi ini?')){data.materials=data.materials.filter(m=>m.id!==id);changed();renderAll()}}
-    else{const i=data.materials.findIndex(m=>m.id===id),j=a==='up'?i-1:i+1;if(j>=0&&j<data.materials.length){[data.materials[i],data.materials[j]]=[data.materials[j],data.materials[i]];changed();renderAll()}}
-    return}
-  const c=e.target.closest('.card');if(c)openMaterial(c.dataset.id);
-});
 
-/* ============ KUIS ============ */
+/* ===== Kuis ===== */
 function startQuiz(){
   const qs=data.quiz;let i=0,score=0;
   function show(){
@@ -254,18 +402,20 @@ function startQuiz(){
   }
   show();
 }
-$('quizStart').onclick=startQuiz;
 
-/* ============ ADMIN: FORM ============ */
+/* ===== Admin ===== */
 function changed(){dirty=true;$('aSave').disabled=false;$('aSt').textContent='Ada perubahan yang belum disimpan'}
 function matForm(m){
+  const cur=m?.module||'01';
   return `<h2>${m?'Edit materi':'Tambah materi'}</h2>
    <label class="l">Judul</label><input class="field" id="fT" value="${esc(m?.title)}">
+   <label class="l">Modul</label><select class="field" id="fM">${MODULES.map(x=>`<option value="${x.id}" ${cur===x.id?'selected':''}>${x.id} — ${esc(x.name)}</option>`).join('')}</select>
    <label class="l">Penjelasan</label><textarea class="field" id="fB" style="min-height:160px">${esc(m?.body)}</textarea>
    <label class="l">Contoh (opsional)</label><textarea class="field" id="fE">${esc(m?.example)}</textarea>
    <label class="l">Ringkasan singkat (opsional)</label><input class="field" id="fS" value="${esc(m?.summary)}">
-   <label class="l">Link gambar (opsional)</label><input class="field" id="fI" value="${esc(m?.image)}" placeholder="https://... atau images/foto.png"><label class="l">Upload video (opsional)</label><input class="field" id="fV" type="file" accept="video/*"><div class="hint">Video maksimal 20MB. Video langsung terupload ke server dan tayang untuk semua pengunjung.</div>
-   <div class="hint">Untuk gambar sendiri, upload ke folder images/ di repo GitHub lalu tulis images/namafile.png</div>
+   <label class="l">Link gambar (opsional)</label><input class="field" id="fI" value="${esc(m?.image)}" placeholder="https://...">
+   <label class="l">Upload video (opsional)</label><input class="field" id="fV" type="file" accept="video/*">
+   <div class="hint">Video maksimal 20MB. Video langsung terupload ke server dan tayang untuk semua pengunjung.</div>
    <div class="actions"><button class="btn" id="fOk">Simpan</button><button class="btn ghost" id="fNo">Batal</button></div>`;
 }
 function editMaterial(id){
@@ -273,7 +423,7 @@ function editMaterial(id){
   $('fNo').onclick=closeModal;
   $('fOk').onclick=async()=>{
     const t=$('fT').value.trim();if(!t){toast('Judul wajib diisi');return}
-    const o={id:m?.id||uid(),title:t,body:$('fB').value.trim(),example:$('fE').value.trim(),summary:$('fS').value.trim(),image:$('fI').value.trim(),video:(m?.video&&!String(m.video).startsWith('data:'))?m.video:''};
+    const o={id:m?.id||uid(),title:t,module:$('fM').value,body:$('fB').value.trim(),example:$('fE').value.trim(),summary:$('fS').value.trim(),image:$('fI').value.trim(),video:(m?.video&&!String(m.video).startsWith('data:'))?m.video:''};
     const vf=$('fV').files[0];
     if(vf&&vf.size>20*1024*1024){toast('Video maksimal 20MB ya');return}
     $('fOk').disabled=true;
@@ -285,7 +435,7 @@ function editMaterial(id){
         o.video=blob.url;
       }
       if(m)Object.assign(m,o);else data.materials.push(o);
-      changed();renderAll();closeModal();
+      changed();render();closeModal();
       await saveData();
     }catch(e){toast('Gagal: '+(e.message||e));$('fOk').disabled=false;$('fOk').textContent='Simpan'}
   };
@@ -298,7 +448,7 @@ function quizManager(){
     <div class="actions"><button class="btn" id="qAdd">+ Tambah soal</button><button class="btn ghost" id="qCl">Tutup</button></div>`);
     $('qCl').onclick=closeModal;$('qAdd').onclick=()=>qForm(-1);
     document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>qForm(+b.dataset.e));
-    document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(confirm('Hapus soal ini?')){data.quiz.splice(+b.dataset.d,1);changed();renderQuiz();draw()}});
+    document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(confirm('Hapus soal ini?')){data.quiz.splice(+b.dataset.d,1);changed();render();draw()}});
   };
   const qForm=i=>{
     const q=i>=0?data.quiz[i]:{q:'',options:['','','',''],answer:0};
@@ -313,7 +463,7 @@ function quizManager(){
       if(!$('qq').value.trim()||o.some(x=>!x)){toast('Pertanyaan dan 4 pilihan wajib diisi');return}
       const n={q:$('qq').value.trim(),options:o,answer:+$('qa').value};
       if(i>=0)data.quiz[i]=n;else data.quiz.push(n);
-      changed();renderQuiz();draw();
+      changed();render();draw();
     };
   };
   draw();
@@ -325,21 +475,14 @@ function settingsForm(){
    <label class="l">Pesan penutup (bawah halaman)</label><input class="field" id="sC" value="${esc(data.closing)}">
    <div class="actions"><button class="btn" id="sOk">Simpan</button><button class="btn ghost" id="sNo">Batal</button></div>`);
   $('sNo').onclick=closeModal;
-  $('sOk').onclick=()=>{data.title=$('sT').value.trim()||'Web Belajar';data.subtitle=$('sS').value.trim();data.closing=$('sC').value.trim();changed();renderAll();closeModal()};
-}
-
-/* ============ ADMIN: LOGIN & GITHUB ============ */
-const b64=s=>btoa(unescape(encodeURIComponent(s)));
-async function gh(path,opt={}){
-  const r=await fetch('https://api.github.com'+path,{...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+admin.token,...(opt.headers||{})}});
-  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||('HTTP '+r.status));return j;
+  $('sOk').onclick=()=>{data.title=$('sT').value.trim()||'Reseller Learning Class';data.subtitle=$('sS').value.trim();data.closing=$('sC').value.trim();changed();render();closeModal()};
 }
 function enterAdmin(){
-  $('adminbar').hidden=false;$('fab').hidden=true;$('aSt').textContent=dirty?'Ada perubahan yang belum disimpan':'Mode admin aktif';renderAll();
+  $('adminbar').hidden=false;$('aSt').textContent=dirty?'Ada perubahan yang belum disimpan':'Mode admin aktif';render();
 }
 function leaveAdmin(){
   if(dirty&&!confirm('Ada perubahan yang belum disimpan. Tetap keluar?'))return;
-  admin=null;sessionStorage.removeItem(LS.admin);$('adminbar').hidden=true;$('fab').hidden=false;dirty=false;loadData();
+  admin=null;sessionStorage.removeItem(LS.admin);$('adminbar').hidden=true;dirty=false;loadData();
 }
 function loginForm(){
   openModal(`<h2>Masuk admin</h2>
@@ -348,7 +491,7 @@ function loginForm(){
    <div class="actions"><button class="btn" id="lOk">Masuk</button><button class="btn ghost" id="lNo">Batal</button></div>`);
   $('lNo').onclick=closeModal;
   $('lOk').onclick=()=>{
-    if($('lU').value.trim()==='miyoo'&&$('lP').value==='987654'){admin={user:'miyoo',pass:$('lP').value};closeModal();enterAdmin();toast('Berhasil masuk sebagai admin')}
+    if($('lU').value.trim()==='miyoo'&&$('lP').value==='987654'){admin={user:$('lU').value.trim(),pass:$('lP').value};closeModal();enterAdmin();toast('Berhasil masuk sebagai admin')}
     else toast('Nama atau password salah');
   };
 }
@@ -362,7 +505,6 @@ async function saveData(){
     dirty=false;$('aSt').textContent='Sudah tayang untuk semua pengunjung';toast('Tersimpan & tayang');
   }catch(e){$('aSave').disabled=false;$('aSt').textContent='Gagal menyimpan';toast('Gagal menyimpan: '+e.message)}
 }
-$('fab').onclick=loginForm;
 $('aAdd').onclick=()=>editMaterial(null);
 $('aQuiz').onclick=quizManager;
 $('aSet').onclick=settingsForm;
@@ -371,17 +513,16 @@ $('aOut').onclick=leaveAdmin;
 $('aDl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='materials.json';a.click()};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 
-/* ============ MUAT DATA ============ */
+/* ===== Muat data ===== */
 async function loadData(){
   let j=null;
   try{const r=await fetch('/api/data?v='+Date.now(),{cache:'no-store'});if(r.ok)j=await r.json()}catch(e){}
   if(!j){try{const r=await fetch(DATA_PATH+'?v='+Date.now(),{cache:'no-store'});if(r.ok)j=await r.json()}catch(e){}}
-  if(j)data={title:j.title||'Web Belajar',subtitle:j.subtitle||'',closing:j.closing||'',materials:j.materials||[],quiz:j.quiz||[]};
-  renderAll();
+  if(j)data={title:j.title||'Reseller Learning Class',subtitle:j.subtitle||'',closing:j.closing||'',materials:(j.materials||[]).map(m=>({module:'01',...m})),quiz:j.quiz||[]};
+  render();
 }
-(async()=>{
-  await loadData();
-})();
+render();
+loadData();
 </script>
 </body>
 </html>
