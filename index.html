@@ -304,7 +304,7 @@ function modCardHTML(mod){
   return `<div class="mod-card" data-go="mod:${mod.id}">
     <div class="mod-art" style="background:${mod.grad}"><span class="num">${mod.id}</span>${mod.icon}</div>
     <div class="mod-body"><h3>${esc(mod.name)}</h3><p>${esc(mod.desc)}</p>
-    <p style="color:var(--accent);font-weight:600">${n?n+' materi video':'Lihat topiknya →'}</p></div></div>`;
+    <p style="color:var(--accent);font-weight:600">${n?n+' materi video':'Materi menyusul'}</p></div></div>`;
 }
 function matCardHTML(m){
   const i=data.materials.indexOf(m),mod=modOf(m);
@@ -379,12 +379,7 @@ function render(){
       <section class="hero" style="background:${mod.grad}"><div>
         <h1>${mod.icon} Modul ${mod.id} — ${esc(mod.name)}</h1><p>${esc(mod.desc)}</p>
       </div><div class="books">${mod.icon}</div></section>
-      ${mats.length?`<div class="sec-head"><h2>Materi Video</h2></div><div class="vid-grid">${mats.map(matCardHTML).join('')}</div>`:''}
-      <div class="sec-head"><h2>Topik Modul Ini</h2></div>
-      ${mod.topics.map(([t,d])=>`<div class="topic"><div class="dot">${mod.icon}</div>
-        <div><b>${esc(t)}</b><span>${esc(d)}</span></div>
-        <button class="btn small ghost" disabled>Link menyusul</button></div>`).join('')}
-      <p class="hint">Materi dan link modul ini ditambahkan bertahap ya. Ketersediaan akses, bot, token, dan fitur mengikuti ketentuan masing-masing layanan.</p>`;
+      ${mats.length?`<div class="sec-head"><h2>Materi Video</h2></div><div class="vid-grid">${mats.map(matCardHTML).join('')}</div>`:'<div class="empty">Materi modul ini menyusul ya 🎀</div>'}`;
   }
   $('view').innerHTML=h;
   const qs=$('quizStart');if(qs)qs.onclick=startQuiz;
