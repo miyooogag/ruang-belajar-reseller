@@ -19,11 +19,11 @@ function wrap(text, per) {
 
 function bubbleSvg(W, H, cx, name, shownText) {
   const lines = wrap(shownText, 18);
-  const bw = Math.max(84, Math.min(138, Math.max(...lines.map(l => l.length), String(name).length, 8) * 6.2 + 16));
-  const bh = 22 + Math.max(1, lines.length) * 13;
+  const bw = Math.max(64, Math.min(104, Math.max(...lines.map(l => l.length), String(name).length, 8) * 4.8 + 12));
+  const bh = 18 + Math.max(1, lines.length) * 11;
   const bx = Math.max(4, Math.min(W - bw - 4, cx - bw / 2));
   const by = 14;
-  const tspans = lines.map((l, i) => `<text x="${bx + bw / 2}" y="${by + 35 + i * 13}" text-anchor="middle" font-family="monospace" font-weight="700" font-size="10.5" fill="#3a2a5e">${esc(l)}</text>`).join('');
+  const tspans = lines.map((l, i) => `<text x="${bx + bw / 2}" y="${by + 29 + i * 11}" text-anchor="middle" font-family="monospace" font-weight="700" font-size="8.5" fill="#3a2a5e">${esc(l)}</text>`).join('');
   return `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
   <rect x="${bx + 3}" y="${by}" width="${bw - 6}" height="${bh}" fill="rgba(255,246,222,0.88)"/>
   <rect x="${bx}" y="${by + 3}" width="${bw}" height="${bh - 6}" fill="rgba(255,246,222,0.88)"/>
@@ -32,7 +32,7 @@ function bubbleSvg(W, H, cx, name, shownText) {
   <rect x="${bx}" y="${by + 3}" width="2" height="${bh - 6}" fill="rgba(90,60,120,0.75)"/>
   <rect x="${bx + bw - 2}" y="${by + 3}" width="2" height="${bh - 6}" fill="rgba(90,60,120,0.75)"/>
   <polygon points="${cx - 5},${by + bh} ${cx + 5},${by + bh} ${cx},${by + bh + 8}" fill="rgba(255,246,222,0.88)"/>
-  <text x="${bx + bw / 2}" y="${by + 15}" text-anchor="middle" font-family="monospace" font-weight="900" font-size="9.5" fill="#c2417a">${esc(String(name || 'kak').slice(0, 18))}</text>
+  <text x="${bx + bw / 2}" y="${by + 12}" text-anchor="middle" font-family="monospace" font-weight="900" font-size="8" fill="#c2417a">${esc(String(name || 'kak').slice(0, 18))}</text>
   ${tspans}
 </svg>`;
 }
