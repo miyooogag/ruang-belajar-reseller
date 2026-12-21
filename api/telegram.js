@@ -120,7 +120,7 @@ export default async function handler(req, res) {
         await tg('sendVideo', {
           chat_id: msg.chat.id,
           video: 'https://ruang-belajar-reseller.vercel.app/assets/welcome-grup-kumo.mp4',
-          caption: '╭─🎀 *Welcome* 🎀─╮\n   ' + mention + '\n╰──────────────╯\n\nhai kak~ 🐰\nselamat datang di grup kami 💖\n\n✿ follow saluran whatsapp kami ya\n✿ ambil key di @Kumoicg_bot\n✿ buka web belajarnya, masukin key\n\ndi sini kita belajar jualan\nbareng dari nol, santai aja~\njangan malu bertanya ya ✨\n\n✦ ── ✧ ── ✦ ── ✧ ── ✦\n   ♡ *yang bisa diketik* ♡\n✦ ── ✧ ── ✦ ── ✧ ── ✦\n\n   ① `.list` — semua price list\n   ② `.capcut` `.canva` `.netflix`\n       dan produk lain, harganya\n       langsung keluar\n   ③ `/polling` — polling seru\n\n   ⋆｡°✩ selamat belajar ✩°｡⋆',
+          caption: '╭─🎀 *Welcome* 🎀─╮\n   ' + mention + '\n╰──────────────╯\n\nhai kak~ 🐰\nselamat datang di grup kami 💖\n\n✿ follow saluran whatsapp kami ya\n✿ ambil key di @Kumoicg_bot\n✿ buka web belajarnya, masukin key\n\ndi sini kita belajar jualan\nbareng dari nol, santai aja~\njangan malu bertanya ya ✨\n\n✦ ── ✧ ── ✦ ── ✧ ── ✦\n   ♡ *yang bisa diketik* ♡\n✦ ── ✧ ── ✦ ── ✧ ── ✦\n\n   ① `.list` — semua price list\n   ② `.capcut` `.canva` `.netflix`\n       dan produk lain, harganya\n       langsung keluar\n   ③ `/polling` — polling seru\n   ④ `/lagu` — minta lagu viral\n\n   ⋆｡°✩ selamat belajar ✩°｡⋆',
           parse_mode: 'Markdown'
         });
       }
