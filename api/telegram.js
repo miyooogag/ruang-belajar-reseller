@@ -112,6 +112,10 @@ export default async function handler(req, res) {
       }
       return res.status(200).json({ ok: true });
     }
+    if (msg && msg.text && /^\/lagu/.test(msg.text.trim())) {
+      await tg('sendAudio', { chat_id: msg.chat.id, audio: 'https://ruang-belajar-reseller.vercel.app/assets/lagu/lagu-kumo.mp3', title: 'Lagu Kumo', performer: 'Kumo Collective', caption: '🎵 lagu buat nemenin jualan~' });
+      return res.status(200).json({ ok: true });
+    }
     // Price list Kumo: ketik .capcut .canva .netflix dst, listnya keluar
     if (msg && msg.text && /^\.[a-z]+$/i.test(msg.text.trim())) {
       const key = msg.text.trim().slice(1).toLowerCase();
