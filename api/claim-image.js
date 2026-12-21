@@ -26,15 +26,15 @@ export async function makeClaimImage({ name, key, profileBuffer }) {
   <rect x="330" y="62" width="812" height="150" rx="18" fill="#1e1b4b" stroke="url(#sign)" stroke-width="8"/>
   <text x="736" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="84" fill="url(#sign)" letter-spacing="2">MADE BY ${displayName}</text>
   <!-- bar tanggal -->
-  <rect x="400" y="214" width="672" height="44" rx="10" fill="#e0e7ff"/>
-  <text x="736" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#3730a3">${esc(dateText)}</text>
+  <rect x="380" y="210" width="712" height="58" rx="10" fill="#e0e7ff"/>
+  <text x="736" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#3730a3">${esc(dateText)}</text>
   <!-- jam meja -->
-  <rect x="168" y="348" width="126" height="42" rx="8" fill="#2a1245"/>
-  <text x="231" y="380" text-anchor="middle" font-family="monospace" font-weight="700" font-size="34" fill="#fda4af">${clock}</text>
+  <rect x="250" y="348" width="126" height="42" rx="8" fill="#2a1245"/>
+  <text x="313" y="380" text-anchor="middle" font-family="monospace" font-weight="700" font-size="34" fill="#fda4af">${clock}</text>
   <!-- layar komputer tengah: key -->
   <rect x="598" y="408" width="286" height="218" rx="12" fill="#f8fafc"/>
   <text x="741" y="478" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#7c4dff">🔑 KEY KAMU</text>
-  <text x="741" y="545" text-anchor="middle" font-family="monospace" font-weight="900" font-size="44" fill="#1e1b4b">${esc(key)}</text>
+  <text x="741" y="545" text-anchor="middle" font-family="monospace" font-weight="900" font-size="36" fill="#1e1b4b">${esc(key)}</text>
   <text x="741" y="592" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#64748b">selamat belajar 🎀</text>
 </svg>`;
 
