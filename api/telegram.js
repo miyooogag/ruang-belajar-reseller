@@ -111,6 +111,24 @@ export default async function handler(req, res) {
       }
       return res.status(200).json({ ok: true });
     }
+    // Pengumuman: pesan diawali Pengumuman/📢 dari admin otomatis di-pin,
+    // pin pengumuman lama dilepas, jadi yang nempel cuma yang terbaru.
+    if (msg && msg.chat && msg.chat.type !== 'private' && msg.text && /^(pengumuman|📢)/i.test(msg.text.trim())) {
+      const mem = await tg('getChatMember', { chat_id: msg.chat.id, user_id: msg.from.id });
+      const st = mem && mem.result && mem.result.status;
+      if (['creator', 'administrator'].includes(st)) {
+        const { blobs } = await list({ prefix: 'data/pinned-announcement.json' });
+        const f = blobs.find(b => b.pathname === 'data/pinned-announcement.json');
+        if (f) {
+          const r = await fetch(f.url + '?v=' + Date.now(), { cache: 'no-store' });
+          const old = await r.json();
+          if (old.messageId) await tg('unpinChatMessage', { chat_id: msg.chat.id, message_id: old.messageId });
+        }
+        await tg('pinChatMessage', { chat_id: msg.chat.id, message_id: msg.message_id, disable_notification: false });
+        await put('data/pinned-announcement.json', JSON.stringify({ messageId: msg.message_id }), { access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 0 });
+      }
+      return res.status(200).json({ ok: true });
+    }
     // Anti spam: hapus pesan berisi link/username promosi dari bukan admin
     if (msg && msg.chat && msg.chat.type !== 'private' && msg.text && !msg.from.is_bot && /(https?:\/\/|t\.me\/|wa\.me\/|bit\.ly|@[A-Za-z0-9_]{4,})/i.test(msg.text)) {
       const mem = await tg('getChatMember', { chat_id: msg.chat.id, user_id: msg.from.id });
