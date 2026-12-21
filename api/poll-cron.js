@@ -2,12 +2,12 @@ import { list } from '@vercel/blob';
 
 const POLLS = [
   ['📱 APK premium apa yang paling pengen kalian pelajari?', ['Canva Pro', 'Netflix', 'CapCut Pro', 'Alight Motion']],
-  ['🎀 Kalian sudah paham bedanya famplan sama indplan belum?', ['Sudah paham', 'Masih bingung', 'Baru dengar']],
+  ['❓ Kalian sudah paham bedanya famplan sama indplan belum?', ['Sudah paham', 'Masih bingung', 'Baru dengar']],
   ['💰 Menurut kalian harga Canva Pro 1 bulan yang pas berapa?', ['Rp1.000', 'Rp2.000', 'Rp5.000', 'Di atas Rp5.000']],
   ['✨ Materi APK premium apa yang mau dibahas duluan?', ['Istilah-istilahnya', 'Cara beli di supplier', 'Cara atur harga', 'Cara promosi']],
   ['🛒 Kalian biasanya beli stok APK premium di mana?', ['Bot Telegram', 'Website supplier', 'Teman/reseller lain', 'Belum pernah']],
   ['⚠️ Yang paling bikin takut jualan APK premium apa?', ['Akun kena back', 'Pembeli komplain', 'Supplier kabur', 'Nggak ada yang beli']],
-  ['🐰 Kalian sudah nonton materi video di web belum?', ['Sudah semua', 'Baru sebagian', 'Belum sempat']]
+  ['🎬 Kalian sudah nonton materi video di web belum?', ['Sudah semua', 'Baru sebagian', 'Belum sempat']]
  ];
 
 // Dijadwalkan Vercel Cron tiap hari 19.00 WIB: kirim polling anonim ke grup.
