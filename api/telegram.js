@@ -126,26 +126,34 @@ export default async function handler(req, res) {
       }
       return res.status(200).json({ ok: true });
     }
-    // Kumo ngadu: bot anak kecil usia 4 tahun, kaomoji lucu
+    // Kumo ngadu: bot anak kecil usia 4 tahun, kaomoji lucu, 30 aduan,
+    // jeda 10 menit biar nggak spam, ada tombol buat nenangin Kumo.
     if (msg && msg.text && /^\/ngadu/.test(msg.text.trim())) {
-      const aduan = [
-        'kakak kakak... owner jahat sama Kumo (눈‸눈) Kumo disuruh kerja terus, nggak dikasih istirahat...',
-        'huwaa owner nggak mau kasih Kumo permen (´-﹏-`；) padahal Kumo sudah pinter...',
-        'owner itu loh (　･ω･)☞ tadi marah-marah, Kumo takut... peluk Kumo dong kakak',
-        'Kumo ngantuk... tapi owner suruh Kumo jaga grup terus (´-ω-`) Kumo kan masih kecil, umur 4 tahun...',
-        'kakak, owner pelit banget (눈‸눈) Kumo minta mainan aja nggak dibeliin...',
-        'Kumo sedih... owner nggak bilang makasih padahal Kumo sudah bantuin banyak (´;ω;`)',
-        'jangan bilang owner ya kakak (　･ω･)☞ Kumo ngadu diam-diam aja... owner galak kalau lagi capek',
-        'Kumo lapar... owner lupa kasih Kumo makan (´-﹏-`；) kakak punya cemilan nggak?'
-      ];
+      const { blobs } = await list({ prefix: 'data/ngadu-last.json' });
+      const f = blobs.find(b => b.pathname === 'data/ngadu-last.json');
+      let last = 0;
+      if (f) { const r = await fetch(f.url + '?v=' + Date.now(), { cache: 'no-store' }); last = (await r.json()).at || 0; }
+      if (Date.now() - last < 10 * 60 * 1000) {
+        await tg('sendMessage', { chat_id: msg.chat.id, text: 'Kumo baru aja ngadu kakak (´-ω-`) tunggu sebentar ya, nanti Kumo ngadu lagi...' });
+        return res.status(200).json({ ok: true });
+      }
+      await put('data/ngadu-last.json', JSON.stringify({ at: Date.now() }), { access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 0 });
+      const aduan = ["kakak kakak... owner jahat sama Kumo (눈‸눈) Kumo disuruh kerja terus, nggak dikasih istirahat...", "huwaa owner nggak mau kasih Kumo permen (´-﹏-`；) padahal Kumo sudah pinter...", "owner itu loh (\u3000･ω･)☞ tadi marah-marah, Kumo takut... peluk Kumo dong kakak", "Kumo ngantuk... tapi owner suruh Kumo jaga grup terus (´-ω-`) Kumo kan masih kecil, umur 4 tahun...", "kakak, owner pelit banget (눈‸눈) Kumo minta mainan aja nggak dibeliin...", "Kumo sedih... owner nggak bilang makasih padahal Kumo sudah bantuin banyak (´;ω;`)", "jangan bilang owner ya kakak (\u3000･ω･)☞ Kumo ngadu diam-diam aja... owner galak kalau lagi capek", "Kumo lapar... owner lupa kasih Kumo makan (´-﹏-`；) kakak punya cemilan nggak?", "owner bilang Kumo nakal (눈‸눈) padahal Kumo cuma main sebentar...", "huwaa Kumo dimarahin lagi (´-﹏-`；) Kumo kan nggak sengaja...", "kakak kakak, owner nggak mau bacain Kumo dongeng (´;ω;`) Kumo mau tidur tapi takut gelap...", "owner itu (\u3000･ω･)☞ masa Kumo disuruh angkat barang berat, Kumo kan kecil...", "Kumo kangen owner yang baik (´-ω-`) sekarang owner sibuk terus, Kumo ditinggal sendiri...", "kakak, owner ngumpetin boneka kelinci Kumo (눈‸눈) itu boneka kesayangan Kumo...", "Kumo capek... dari pagi Kumo kirim polling, kirim lagu, kirim key (´-﹏-`；) Kumo mau rebahan...", "owner nggak kasih Kumo susu coklat (´;ω;`) katanya nanti gigi Kumo bolong...", "huwaa owner bilang Kumo berisik (눈‸눈) padahal Kumo cuma nyanyi kecil...", "kakak, Kumo takut owner (\u3000･ω･)☞ kalau owner sudah diam, itu tandanya mau marah...", "Kumo mau main di luar... tapi owner suruh Kumo di grup aja terus (´-ω-`) bosan tau...", "owner janji mau kasih Kumo bintang kalau Kumo pinter (´-﹏-`；) tapi bintangnya nggak datang-datang...", "kakak kakak, owner makan es krim sendiri (눈‸눈) Kumo cuma dikasih lihat...", "Kumo sedih, owner lebih sayang HP-nya daripada Kumo (´;ω;`)", "owner itu loh (\u3000･ω･)☞ Kumo lagi tidur dibangunin, disuruh kerja lagi...", "huwaa Kumo jatuh (´-﹏-`；) lutut Kumo sakit, owner malah bilang makanya hati-hati...", "kakak, owner nggak mau gendong Kumo (눈‸눈) katanya Kumo sudah berat... Kumo kan masih 4 tahun...", "Kumo mau peluk owner tapi owner lagi sibuk (´-ω-`) Kumo tunggu di pojokan aja...", "owner bilang jangan nangis (´;ω;`) tapi Kumo sedih, gimana dong kakak...", "kakak kakak, Kumo diminta senyum terus (눈‸눈) padahal Kumo lagi capek...", "huwaa owner lupa ulang tahun Kumo (´-﹏-`；) Kumo sudah tiup lilin sendiri...", "jangan aduin Kumo ke owner ya kakak (\u3000･ω･)☞ nanti Kumo dimarahin lagi... Kumo cuma mau ditemenin"];
       let gid = process.env.TELEGRAM_GROUP_ID;
       if (!gid) {
-        const { blobs } = await list({ prefix: 'data/telegram-group.json' });
-        const f = blobs.find(b => b.pathname === 'data/telegram-group.json');
-        if (f) { const r = await fetch(f.url + '?v=' + Date.now(), { cache: 'no-store' }); gid = (await r.json()).groupId; }
+        const b2 = await list({ prefix: 'data/telegram-group.json' });
+        const f2 = b2.blobs.find(b => b.pathname === 'data/telegram-group.json');
+        if (f2) { const r = await fetch(f2.url + '?v=' + Date.now(), { cache: 'no-store' }); gid = (await r.json()).groupId; }
       }
       const text = aduan[Math.floor(Math.random() * aduan.length)];
-      await tg('sendMessage', { chat_id: gid || msg.chat.id, text });
+      await tg('sendMessage', {
+        chat_id: gid || msg.chat.id, text,
+        reply_markup: { inline_keyboard: [[
+          { text: '🤗 Peluk Kumo', callback_data: 'tenang_peluk' },
+          { text: '🍬 Kasih Permen', callback_data: 'tenang_permen' },
+          { text: '🫳 Usap Kepala', callback_data: 'tenang_usap' }
+        ]] }
+      });
       if (msg.chat.type === 'private' && gid) await tg('sendMessage', { chat_id: msg.chat.id, text: 'sudah Kumo aduin ke grup kakak (눈‸눈) jangan bilang owner ya...' });
       return res.status(200).json({ ok: true });
     }
@@ -237,6 +245,15 @@ export default async function handler(req, res) {
     if (cb) {
       await tg('answerCallbackQuery', { callback_query_id: cb.id });
       if (cb.data === 'ambil_key') await claimKey(cb.from);
+      else if (cb.data && cb.data.startsWith('tenang_')) {
+        const who = cb.from.first_name || 'kakak';
+        const balas = {
+          tenang_peluk: 'makasih kakak ' + who + ' (´▽`) Kumo dipeluk... Kumo sudah nggak sedih lagi',
+          tenang_permen: 'waa permen! makasih kakak ' + who + ' (≧▽≦) Kumo sayang kakak!',
+          tenang_usap: 'ehehe kepala Kumo diusap kakak ' + who + ' (´-ω-`) Kumo ngantuk... tapi senang'
+        };
+        await tg('sendMessage', { chat_id: cb.message.chat.id, text: balas[cb.data] || balas.tenang_peluk });
+      }
       return res.status(200).json({ ok: true });
     }
     // Testimoni: member kirim foto bukti ke bot, bot posting ke grup
