@@ -111,6 +111,19 @@ export default async function handler(req, res) {
       }
       return res.status(200).json({ ok: true });
     }
+    if (msg && msg.chat && msg.chat.type !== 'private' && /^\/polling/.test(msg.text || '')) {
+      const polls = [
+        ['📱 APK apa yang paling laku minggu ini?', ['Canva', 'Netflix', 'CapCut', 'Alight Motion']],
+        ['💰 Kalian jualan paling sering di mana?', ['WhatsApp', 'Telegram', 'Facebook', 'TikTok']],
+        ['🎀 Materi apa yang mau dibahas duluan?', ['Cara promosi', 'Cara cari supplier', 'Cara atur harga']],
+        ['🌙 Kalian aktif jualan jam berapa?', ['Pagi', 'Siang', 'Malam', 'Tengah malam']],
+        ['🐰 Tim mana nih?', ['Tim rebahan', 'Tim kerja keras']],
+        ['✨ Hari ini sudah dapat orderan belum?', ['Sudah dong', 'Belum, masih usaha', 'Baru mau mulai']]
+      ];
+      const [q, opts] = polls[Math.floor(Math.random() * polls.length)];
+      await tg('sendPoll', { chat_id: msg.chat.id, question: q, options: opts, is_anonymous: false });
+      return res.status(200).json({ ok: true });
+    }
     if (msg && msg.chat && msg.chat.type !== 'private' && /^\/id/.test(msg.text || '')) {
       await tg('sendMessage', { chat_id: msg.chat.id, text: 'ID grup ini: ' + msg.chat.id });
       return res.status(200).json({ ok: true });
