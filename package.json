@@ -1,1 +1,1 @@
-{"dependencies": {"@vercel/blob": "^0.27.0", "sharp": "^0.33.5"}, "name": "ruang-belajar-reseller", "private": true, "type": "module"}
+{"dependencies":{"@vercel/blob":"^0.27.0","gif-encoder-2":"^1.0.5","sharp":"^0.33.5"},"name":"ruang-belajar-reseller","private":true,"type":"module"}

@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import GIFEncoder from 'gif-encoder-2';
 
 const esc = s => String(s || '').replace(/[<>&'"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
 const HEADS = [45, 85, 130, 180, 245, 305, 365, 420, 465];
@@ -54,5 +55,14 @@ export async function makeChatGif({ name, text, turn }) {
     const svg = bubbleSvg(W, H, cx, name, full.slice(0, reveal));
     frames.push(await sharp(frame).composite([{ input: Buffer.from(svg), top: 0, left: 0 }]).png().toBuffer());
   }
-  return sharp(frames, { joinAnimated: true }).gif({ loop: 0, delay: 100 }).toBuffer();
+  const encoder = new GIFEncoder(W, H, 'neuquant', true);
+  encoder.setDelay(100);
+  encoder.setRepeat(0);
+  encoder.start();
+  for (const f of frames) {
+    const raw = await sharp(f).ensureAlpha().raw().toBuffer();
+    encoder.addFrame(raw);
+  }
+  encoder.finish();
+  return encoder.out.getData();
 }
