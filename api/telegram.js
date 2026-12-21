@@ -73,7 +73,7 @@ async function claimKey(from) {
   await rememberIssued(hash(key));
   await tg('sendMessage', {
     chat_id: userId,
-    text: '╭─🎀 *Reseller Learning Class* 🎀─╮\n\nhai kakak manis~ 🐰\nini key buat buka web belajarnya:\n\n`' + key + '`\n\n✿ ketuk key-nya buat menyalin\n✿ buka ruang-belajar-reseller.vercel.app\n✿ masukin username ' + (username || 'telegram kamu') + ' + key\n✿ tekan Buka Web\n\nkey ini khusus buat akun telegram\nkamu, jangan disebar ya kak 💖\nkalau hilang, tekan tombol di bawah,\nnanti dikirim key yang sama ✨',
+    text: '✦ ── ✧ ── ✦ ── ✧ ── ✦\n   🎀 *Reseller Class* 🎀\n✦ ── ✧ ── ✦ ── ✧ ── ✦\n\n   ♡ hai kak~ 🐰\n   ♡ key kamu sudah siap!\n\n   ╭━━━━━━━━━━━━╮\n   ┃  `' + key + '`  ┃\n   ╰━━━━━━━━━━━━╯\n   ✧ ketuk buat menyalin ✧\n\n   ── cara pakai ──\n   ① buka web belajar\n   ② masukin username ' + (username || 'telegram kamu') + '\n   ③ tempel key-nya\n   ④ tekan Buka Web\n\n   ⋆｡°✩ selamat belajar ✩°｡⋆\n      jangan disebar ya 💖\n✦ ── ✧ ── ✦ ── ✧ ── ✦',
     parse_mode: 'Markdown',
     reply_markup: { inline_keyboard: [[{ text: '🔑 Ambil Key Lagi', callback_data: 'ambil_key' }]] }
   });
@@ -104,7 +104,7 @@ export default async function handler(req, res) {
         await tg('sendVideo', {
           chat_id: msg.chat.id,
           video: 'https://ruang-belajar-reseller.vercel.app/assets/welcome-grup-kumo.mp4',
-          caption: '╭─🎀 *Welcome* 🎀─╮\n   ' + mention + '\n╰──────────────╯\n\nhai kakak manis~ 🐰\nselamat datang di grup kami 💖\n\n✿ follow saluran whatsapp kami ya\n✿ ambil key di @Kumoicg_bot\n✿ buka web belajarnya, masukin key\n\ndi sini kita belajar jualan\nbareng dari nol, santai aja~\njangan malu bertanya ya ✨',
+          caption: '╭─🎀 *Welcome* 🎀─╮\n   ' + mention + '\n╰──────────────╯\n\nhai kak~ 🐰\nselamat datang di grup kami 💖\n\n✿ follow saluran whatsapp kami ya\n✿ ambil key di @Kumoicg_bot\n✿ buka web belajarnya, masukin key\n\ndi sini kita belajar jualan\nbareng dari nol, santai aja~\njangan malu bertanya ya ✨',
           parse_mode: 'Markdown'
         });
       }
@@ -125,7 +125,7 @@ export default async function handler(req, res) {
     if (/^\/start/.test(msg.text || '')) {
       await tg('sendMessage', {
         chat_id: msg.from.id,
-        text: '╭─🎀 *Reseller Learning Class* 🎀─╮\n\nhai kakak manis~ 🐰\ntekan tombol di bawah buat\nambil key web belajarnya ya ✨',
+        text: '╭─🎀 *Reseller Learning Class* 🎀─╮\n\nhai kak~ 🐰\ntekan tombol di bawah buat\nambil key web belajarnya ya ✨',
         parse_mode: 'Markdown',
         reply_markup: { inline_keyboard: [[{ text: '🔑 Ambil Key', callback_data: 'ambil_key' }]] }
       });
