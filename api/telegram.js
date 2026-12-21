@@ -178,6 +178,7 @@ export default async function handler(req, res) {
       const f = blobs.find(b => b.pathname === 'data/lagu.json');
       let songs = [];
       if (f) { const r = await fetch(f.url + '?v=' + Date.now(), { cache: 'no-store' }); songs = await r.json(); if (!Array.isArray(songs)) songs = []; }
+      songs.push({ fileId: 'https://ruang-belajar-reseller.vercel.app/assets/lagu/lagu-1.mp3', title: 'Lagu viral' });
       if (songs.length) {
         const song = songs[Math.floor(Math.random() * songs.length)];
         await tg('sendAudio', { chat_id: msg.chat.id, audio: song.fileId, caption: '🎵 ' + song.title + ' — buat nemenin jualan~' });
