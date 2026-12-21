@@ -1,6 +1,6 @@
 import { put, list } from '@vercel/blob';
 import crypto from 'crypto';
-import { makeChatImage } from './chat-image.js';
+import { makeChatGif } from './chat-image.js';
 
 // Bot key Reseller Learning Class.
 // Env yang dibutuhkan di Vercel:
@@ -195,11 +195,11 @@ export default async function handler(req, res) {
         let turn = 0;
         if (f) { const r = await fetch(f.url + '?v=' + Date.now(), { cache: 'no-store' }); turn = (await r.json()).turn || 0; }
         await put('data/chat-turn.json', JSON.stringify({ turn: turn + 1 }), { access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 0 });
-        const img = await makeChatImage({ name: msg.from.first_name || msg.from.username || 'kak', text: msg.text, turn });
+        const img = await makeChatGif({ name: msg.from.first_name || msg.from.username || 'kak', text: msg.text, turn });
         const form = new FormData();
         form.append('chat_id', String(msg.chat.id));
-        form.append('photo', new Blob([img], { type: 'image/jpeg' }), 'ngobrol.jpg');
-        await fetch('https://api.telegram.org/bot' + process.env.TELEGRAM_BOT_TOKEN + '/sendPhoto', { method: 'POST', body: form });
+        form.append('animation', new Blob([img], { type: 'image/gif' }), 'ngobrol.gif');
+        await fetch('https://api.telegram.org/bot' + process.env.TELEGRAM_BOT_TOKEN + '/sendAnimation', { method: 'POST', body: form });
       } catch (e) { /* gagal gambar tidak apa-apa */ }
       return res.status(200).json({ ok: true });
     }
