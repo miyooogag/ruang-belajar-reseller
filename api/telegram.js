@@ -149,9 +149,9 @@ export default async function handler(req, res) {
       await tg('sendMessage', {
         chat_id: gid || msg.chat.id, text,
         reply_markup: { inline_keyboard: [[
-          { text: '🤗 Peluk Kumo', callback_data: 'tenang_peluk' },
-          { text: '🍬 Kasih Permen', callback_data: 'tenang_permen' },
-          { text: '🫳 Usap Kepala', callback_data: 'tenang_usap' }
+          { text: 'Peluk Kumo', callback_data: 'tenang_peluk' },
+          { text: 'Kasih Permen', callback_data: 'tenang_permen' },
+          { text: 'Usap Kepala', callback_data: 'tenang_usap' }
         ]] }
       });
       if (msg.chat.type === 'private' && gid) await tg('sendMessage', { chat_id: msg.chat.id, text: 'sudah Kumo aduin ke grup kakak (눈‸눈) jangan bilang owner ya...' });
