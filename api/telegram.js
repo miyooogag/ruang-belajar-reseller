@@ -1,6 +1,5 @@
 import { put, list } from '@vercel/blob';
 import crypto from 'crypto';
-import { makeChatGif } from './chat-image.js';
 
 // Bot key Reseller Learning Class.
 // Env yang dibutuhkan di Vercel:
@@ -81,81 +80,6 @@ async function claimKey(from) {
 }
 
 
-async function gameState(read) {
-  const { blobs } = await list({ prefix: 'data/game-state.json' });
-  const f = blobs.find(b => b.pathname === 'data/game-state.json');
-  let state = {};
-  if (f) { const r = await fetch(f.url + '?v=' + Date.now(), { cache: 'no-store' }); state = await r.json(); if (!state || typeof state !== 'object') state = {}; }
-  if (!read) await put('data/game-state.json', JSON.stringify(state), { access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 0 });
-  return state;
-}
-const gameMenu = { inline_keyboard: [
-  [{ text: '✂️ Suit', callback_data: 'game_suit' }, { text: '🎲 Tebak Angka', callback_data: 'game_tebak' }],
-  [{ text: '🎰 Slot', callback_data: 'game_slot' }, { text: '🐰 Tangkap Kelinci', callback_data: 'game_card' }],
-  [{ text: '🔑 Ambil Key', callback_data: 'ambil_key' }]
-]};
-async function gameAction(cb) {
-  const uid = cb.from.id, data = cb.data || '';
-  const send = (text, markup) => tg('sendMessage', { chat_id: uid, text, parse_mode: 'Markdown', reply_markup: markup || gameMenu });
-  if (data === 'game_menu') {
-    return send('✦ ── ✧ ── ✦ ── ✧ ── ✦\n   🎮 *Main Game* 🎮\n✦ ── ✧ ── ✦ ── ✧ ── ✦\n\n   ♡ hai kak~ 🐰\n   ♡ mau main yang mana?');
-  }
-  if (data === 'game_card') {
-    const r = await tg('sendGame', { chat_id: uid, game_short_name: 'tangkap_kelinci' });
-    if (!r || !r.ok) return send('🐰 gamenya lagi disiapkan, coba lagi nanti ya kak~');
-    return;
-  }
-  if (data === 'game_suit') {
-    return send('✂️ *Suit* ✂️\n\npilih jagoanmu, kak~', { inline_keyboard: [[
-      { text: '🪨 Batu', callback_data: 'suit_batu' },
-      { text: '📄 Kertas', callback_data: 'suit_kertas' },
-      { text: '✂️ Gunting', callback_data: 'suit_gunting' }
-    ]] });
-  }
-  if (data.startsWith('suit_')) {
-    const mine = data.slice(5);
-    const opts = ['batu', 'kertas', 'gunting'];
-    const bot = opts[Math.floor(Math.random() * 3)];
-    const icon = { batu: '🪨 Batu', kertas: '📄 Kertas', gunting: '✂️ Gunting' };
-    const win = { batu: 'gunting', kertas: 'batu', gunting: 'kertas' };
-    const hasil = mine === bot ? '🤝 Seri!' : (win[mine] === bot ? '🎉 Kamu menang!' : '😝 Bot menang!');
-    return send('✂️ *Suit* ✂️\n\nkamu: ' + icon[mine] + '\nbot: ' + icon[bot] + '\n\n' + hasil);
-  }
-  if (data === 'game_tebak') {
-    const state = await gameState(true);
-    state[uid] = { n: 1 + Math.floor(Math.random() * 10), tries: 0 };
-    await gameState(false).catch(() => {});
-    const st2 = await gameState(true); st2[uid] = state[uid];
-    await put('data/game-state.json', JSON.stringify(st2), { access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 0 });
-    const rows = [];
-    for (let r = 0; r < 2; r++) { const row = []; for (let c = 1; c <= 5; c++) row.push({ text: String(r * 5 + c), callback_data: 'tebak_' + (r * 5 + c) }); rows.push(row); }
-    return send('🎲 *Tebak Angka* 🎲\n\naku mikirin angka 1 sampai 10,\ntebak ya kak~ 🐰', { inline_keyboard: rows });
-  }
-  if (data.startsWith('tebak_')) {
-    const guess = parseInt(data.slice(6), 10);
-    const state = await gameState(true);
-    const g = state[uid];
-    if (!g) return send('🎲 gamenya belum mulai, tekan Tebak Angka dulu ya kak~');
-    g.tries++;
-    if (guess === g.n) {
-      delete state[uid];
-      await put('data/game-state.json', JSON.stringify(state), { access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 0 });
-      return send('🎉 *Bener!* 🎉\n\nangkanya ' + g.n + ', ketebak dalam ' + g.tries + ' kali coba.\nhebat kak~ 🐰💖');
-    }
-    state[uid] = g;
-    await put('data/game-state.json', JSON.stringify(state), { access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 0 });
-    const rows = [];
-    for (let r = 0; r < 2; r++) { const row = []; for (let c = 1; c <= 5; c++) row.push({ text: String(r * 5 + c), callback_data: 'tebak_' + (r * 5 + c) }); rows.push(row); }
-    return send((guess < g.n ? '⬆️ kekecilan, coba yang lebih besar~' : '⬇️ kegedean, coba yang lebih kecil~') + '\n(sudah ' + g.tries + ' kali coba)', { inline_keyboard: rows });
-  }
-  if (data === 'game_slot') {
-    const sym = ['🍓', '🍋', '🍇', '🐰', '🎀', '⭐'];
-    const a = sym[Math.floor(Math.random() * sym.length)], b = sym[Math.floor(Math.random() * sym.length)], c = sym[Math.floor(Math.random() * sym.length)];
-    const hasil = (a === b && b === c) ? '🎉 JACKPOT! Tiga-tiganya sama!' : (a === b || b === c || a === c) ? '✨ Dua sama, lumayan!' : '😝 Belum beruntung, coba lagi~';
-    return send('🎰 *Slot* 🎰\n\n╭━━━━━━━━━━╮\n┃  ' + a + '  ' + b + '  ' + c + '  ┃\n╰━━━━━━━━━━╯\n\n' + hasil);
-  }
-}
-
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method tidak didukung' });
   if (!process.env.TELEGRAM_BOT_TOKEN) {
@@ -187,22 +111,6 @@ export default async function handler(req, res) {
       }
       return res.status(200).json({ ok: true });
     }
-    // Ngobrol virtual: tiap pesan di grup jadi bubble di atas karakter bergantian
-    if (msg && msg.chat && msg.chat.type !== 'private' && msg.text && !msg.from.is_bot && !/^\//.test(msg.text)) {
-      try {
-        const { blobs } = await list({ prefix: 'data/chat-turn.json' });
-        const f = blobs.find(b => b.pathname === 'data/chat-turn.json');
-        let turn = 0;
-        if (f) { const r = await fetch(f.url + '?v=' + Date.now(), { cache: 'no-store' }); turn = (await r.json()).turn || 0; }
-        await put('data/chat-turn.json', JSON.stringify({ turn: turn + 1 }), { access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 0 });
-        const img = await makeChatGif({ name: msg.from.first_name || msg.from.username || 'kak', text: msg.text, turn });
-        const form = new FormData();
-        form.append('chat_id', String(msg.chat.id));
-        form.append('animation', new Blob([img], { type: 'image/gif' }), 'ngobrol.gif');
-        await fetch('https://api.telegram.org/bot' + process.env.TELEGRAM_BOT_TOKEN + '/sendAnimation', { method: 'POST', body: form });
-      } catch (e) { /* gagal gambar tidak apa-apa */ }
-      return res.status(200).json({ ok: true });
-    }
     if (msg && msg.chat && msg.chat.type !== 'private' && /^\/id/.test(msg.text || '')) {
       await tg('sendMessage', { chat_id: msg.chat.id, text: 'ID grup ini: ' + msg.chat.id });
       return res.status(200).json({ ok: true });
@@ -216,7 +124,6 @@ export default async function handler(req, res) {
     if (cb) {
       await tg('answerCallbackQuery', { callback_query_id: cb.id });
       if (cb.data === 'ambil_key') await claimKey(cb.from);
-      else await gameAction(cb);
       return res.status(200).json({ ok: true });
     }
     if (!msg || !msg.from || msg.chat.type !== 'private') return res.status(200).json({ ok: true });
@@ -225,7 +132,7 @@ export default async function handler(req, res) {
         chat_id: msg.from.id,
         text: '╭─🎀 *Reseller Learning Class* 🎀─╮\n\nhai kak~ 🐰\ntekan tombol di bawah buat\nambil key web belajarnya ya ✨',
         parse_mode: 'Markdown',
-        reply_markup: { inline_keyboard: [[{ text: '🔑 Ambil Key', callback_data: 'ambil_key' }], [{ text: '🎮 Main Game', callback_data: 'game_menu' }]] }
+        reply_markup: { inline_keyboard: [[{ text: '🔑 Ambil Key', callback_data: 'ambil_key' }]] }
       });
       return res.status(200).json({ ok: true });
     }
