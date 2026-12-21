@@ -68,7 +68,7 @@ export default async function handler(req, res) {
         await tg('sendVideo', {
           chat_id: msg.chat.id,
           video: 'https://ruang-belajar-reseller.vercel.app/assets/welcome-grup-kumo.mp4',
-          caption: '🎀 Welcome ' + mention + ' 🎀\n\nSelamat datang di grup, kakak manis~ Senang banget kamu gabung di sini 🐰\n\nJangan lupa follow saluran WhatsApp kami ya, terus ambil key web belajarnya di @Kumoicg_bot, tekan Start di sana. Selamat belajar! 💖',
+          caption: '╭─🎀 *Welcome* 🎀─╮\n   ' + mention + '\n╰──────────────╯\n\nhai kakak manis~ 🐰\nselamat datang di grup kami 💖\n\n✿ follow saluran whatsapp kami ya\n✿ ambil key di @Kumoicg_bot\n✿ buka web belajarnya, masukin key\n\ndi sini kita belajar jualan\nbareng dari nol, santai aja~\njangan malu bertanya ya ✨',
           parse_mode: 'Markdown'
         });
       }
