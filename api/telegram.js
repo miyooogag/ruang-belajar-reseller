@@ -1,5 +1,6 @@
 import { put, list } from '@vercel/blob';
 import crypto from 'crypto';
+import { makeClaimImage } from './claim-image.js';
 
 // Bot key Reseller Learning Class.
 // Env yang dibutuhkan di Vercel:
@@ -103,6 +104,25 @@ export default async function handler(req, res) {
     }
     const key = deriveKey(userId);
     await rememberIssued(hash(key));
+    // Gambar claim: MADE BY nama, tanggal+jam claim, key + foto profil di komputer
+    try {
+      let profileBuffer = null;
+      const photos = await tg('getUserProfilePhotos', { user_id: userId, limit: 1 });
+      const fileId = photos && photos.result && photos.result.photos && photos.result.photos[0] && photos.result.photos[0][0] && photos.result.photos[0][0].file_id;
+      if (fileId) {
+        const f = await tg('getFile', { file_id: fileId });
+        if (f && f.result && f.result.file_path) {
+          const r = await fetch('https://api.telegram.org/file/bot' + process.env.TELEGRAM_BOT_TOKEN + '/' + f.result.file_path);
+          profileBuffer = Buffer.from(await r.arrayBuffer());
+        }
+      }
+      const img = await makeClaimImage({ name: msg.from.first_name || username, key, profileBuffer });
+      const form = new FormData();
+      form.append('chat_id', String(userId));
+      form.append('photo', new Blob([img], { type: 'image/jpeg' }), 'claim-key.jpg');
+      form.append('caption', '🎀 Key berhasil di-claim, ' + (username || msg.from.first_name || 'kak') + '! 🎀');
+      await fetch('https://api.telegram.org/bot' + process.env.TELEGRAM_BOT_TOKEN + '/sendPhoto', { method: 'POST', body: form });
+    } catch (e) { /* gambar gagal tidak apa-apa, key tetap terkirim lewat teks */ }
     await tg('sendMessage', {
       chat_id: userId,
       text: '🎀 Reseller Learning Class 🎀\n\nHalo kak, ini key buat buka web belajarnya ya:\n\n🔑 ' + key + '\n\nCara pakainya:\n1. Buka https://ruang-belajar-reseller.vercel.app\n2. Masukin username Telegram kamu (' + (username || 'username kamu') + ') dan key di atas\n3. Tekan Buka Web\n\nKey ini khusus buat akun Telegram kamu, jangan disebar ya kak. Kalau hilang, tekan /start lagi di sini, nanti dikirim key yang sama. Selamat belajar! 🐰'
