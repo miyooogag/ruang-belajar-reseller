@@ -126,6 +126,29 @@ export default async function handler(req, res) {
       }
       return res.status(200).json({ ok: true });
     }
+    // Kumo ngadu: bot anak kecil usia 4 tahun, kaomoji lucu
+    if (msg && msg.text && /^\/ngadu/.test(msg.text.trim())) {
+      const aduan = [
+        'kakak kakak... owner jahat sama Kumo (눈‸눈) Kumo disuruh kerja terus, nggak dikasih istirahat...',
+        'huwaa owner nggak mau kasih Kumo permen (´-﹏-`；) padahal Kumo sudah pinter...',
+        'owner itu loh (　･ω･)☞ tadi marah-marah, Kumo takut... peluk Kumo dong kakak',
+        'Kumo ngantuk... tapi owner suruh Kumo jaga grup terus (´-ω-`) Kumo kan masih kecil, umur 4 tahun...',
+        'kakak, owner pelit banget (눈‸눈) Kumo minta mainan aja nggak dibeliin...',
+        'Kumo sedih... owner nggak bilang makasih padahal Kumo sudah bantuin banyak (´;ω;`)',
+        'jangan bilang owner ya kakak (　･ω･)☞ Kumo ngadu diam-diam aja... owner galak kalau lagi capek',
+        'Kumo lapar... owner lupa kasih Kumo makan (´-﹏-`；) kakak punya cemilan nggak?'
+      ];
+      let gid = process.env.TELEGRAM_GROUP_ID;
+      if (!gid) {
+        const { blobs } = await list({ prefix: 'data/telegram-group.json' });
+        const f = blobs.find(b => b.pathname === 'data/telegram-group.json');
+        if (f) { const r = await fetch(f.url + '?v=' + Date.now(), { cache: 'no-store' }); gid = (await r.json()).groupId; }
+      }
+      const text = aduan[Math.floor(Math.random() * aduan.length)];
+      await tg('sendMessage', { chat_id: gid || msg.chat.id, text });
+      if (msg.chat.type === 'private' && gid) await tg('sendMessage', { chat_id: msg.chat.id, text: 'sudah Kumo aduin ke grup kakak (눈‸눈) jangan bilang owner ya...' });
+      return res.status(200).json({ ok: true });
+    }
     // Lagu: owner kirim MP3 ke bot, tersimpan; /lagu kirim acak dari koleksi
     if (msg && msg.from && msg.chat.type === 'private' && msg.audio && await isOwner(msg.from.id)) {
       const { blobs } = await list({ prefix: 'data/lagu.json' });
