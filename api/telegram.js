@@ -45,16 +45,39 @@ async function rememberIssued(keyHash) {
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method tidak didukung' });
-  if (!process.env.TELEGRAM_BOT_TOKEN || !process.env.TELEGRAM_GROUP_ID) {
+  if (!process.env.TELEGRAM_BOT_TOKEN) {
     return res.status(501).json({ error: 'Bot belum disetup' });
   }
   try {
     const update = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+    // Bot baru dimasukkan ke grup: simpan id grupnya otomatis
+    if (update && update.my_chat_member && update.my_chat_member.chat) {
+      const gid = update.my_chat_member.chat.id;
+      await put('data/telegram-group.json', JSON.stringify({ groupId: gid }), {
+        access: 'public', addRandomSuffix: false, allowOverwrite: true,
+        contentType: 'application/json', cacheControlMaxAge: 0
+      });
+      return res.status(200).json({ ok: true });
+    }
     const msg = update && update.message;
+    if (msg && msg.chat && msg.chat.type !== 'private' && /^\/id/.test(msg.text || '')) {
+      await tg('sendMessage', { chat_id: msg.chat.id, text: 'ID grup ini: ' + msg.chat.id });
+      return res.status(200).json({ ok: true });
+    }
     if (!msg || !msg.from || msg.chat.type !== 'private') return res.status(200).json({ ok: true });
     const userId = msg.from.id;
     const username = msg.from.username ? '@' + msg.from.username : '';
-    const member = await tg('getChatMember', { chat_id: process.env.TELEGRAM_GROUP_ID, user_id: userId });
+    let groupId = process.env.TELEGRAM_GROUP_ID;
+    if (!groupId) {
+      const { blobs } = await list({ prefix: 'data/telegram-group.json' });
+      const f = blobs.find(b => b.pathname === 'data/telegram-group.json');
+      if (f) { const r = await fetch(f.url + '?v=' + Date.now(), { cache: 'no-store' }); groupId = (await r.json()).groupId; }
+    }
+    if (!groupId) {
+      await tg('sendMessage', { chat_id: userId, text: 'Botnya belum disambungkan ke grup, coba lagi nanti ya kak.' });
+      return res.status(200).json({ ok: true });
+    }
+    const member = await tg('getChatMember', { chat_id: groupId, user_id: userId });
     const status = member && member.result && member.result.status;
     const isMember = ['creator', 'administrator', 'member', 'restricted'].includes(status);
     if (!isMember) {
