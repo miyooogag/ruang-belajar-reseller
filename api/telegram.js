@@ -43,6 +43,42 @@ async function rememberIssued(keyHash) {
   }
 }
 
+
+async function claimKey(from) {
+  const userId = from.id;
+  const username = from.username ? '@' + from.username : '';
+  let groupId = process.env.TELEGRAM_GROUP_ID;
+  if (!groupId) {
+    const { blobs } = await list({ prefix: 'data/telegram-group.json' });
+    const f = blobs.find(b => b.pathname === 'data/telegram-group.json');
+    if (f) { const r = await fetch(f.url + '?v=' + Date.now(), { cache: 'no-store' }); groupId = (await r.json()).groupId; }
+  }
+  if (!groupId) {
+    await tg('sendMessage', { chat_id: userId, text: 'Botnya belum disambungkan ke grup, coba lagi nanti ya kak.' });
+    return;
+  }
+  const member = await tg('getChatMember', { chat_id: groupId, user_id: userId });
+  const status = member && member.result && member.result.status;
+  const isMember = ['creator', 'administrator', 'member', 'restricted'].includes(status);
+  if (!isMember) {
+    await tg('sendMessage', {
+      chat_id: userId,
+      text: '╭─🎀 *Reseller Learning Class* 🎀─╮\n\nhai kak, kamu belum join\ngrup Telegram kami, jadi key-nya\nbelum bisa dikirim 😞\n\n✿ join grupnya dulu ya\n✿ follow saluran whatsapp kami\n✿ terus tekan tombol Ambil Key lagi',
+      parse_mode: 'Markdown',
+      reply_markup: { inline_keyboard: [[{ text: '🔑 Ambil Key', callback_data: 'ambil_key' }]] }
+    });
+    return;
+  }
+  const key = deriveKey(userId);
+  await rememberIssued(hash(key));
+  await tg('sendMessage', {
+    chat_id: userId,
+    text: '╭─🎀 *Reseller Learning Class* 🎀─╮\n\nhai kakak manis~ 🐰\nini key buat buka web belajarnya:\n\n`' + key + '`\n\n✿ ketuk key-nya buat menyalin\n✿ buka ruang-belajar-reseller.vercel.app\n✿ masukin username ' + (username || 'telegram kamu') + ' + key\n✿ tekan Buka Web\n\nkey ini khusus buat akun telegram\nkamu, jangan disebar ya kak 💖\nkalau hilang, tekan tombol di bawah,\nnanti dikirim key yang sama ✨',
+    parse_mode: 'Markdown',
+    reply_markup: { inline_keyboard: [[{ text: '🔑 Ambil Key Lagi', callback_data: 'ambil_key' }]] }
+  });
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method tidak didukung' });
   if (!process.env.TELEGRAM_BOT_TOKEN) {
@@ -78,35 +114,24 @@ export default async function handler(req, res) {
       await tg('sendMessage', { chat_id: msg.chat.id, text: 'ID grup ini: ' + msg.chat.id });
       return res.status(200).json({ ok: true });
     }
-    if (!msg || !msg.from || msg.chat.type !== 'private') return res.status(200).json({ ok: true });
-    const userId = msg.from.id;
-    const username = msg.from.username ? '@' + msg.from.username : '';
-    let groupId = process.env.TELEGRAM_GROUP_ID;
-    if (!groupId) {
-      const { blobs } = await list({ prefix: 'data/telegram-group.json' });
-      const f = blobs.find(b => b.pathname === 'data/telegram-group.json');
-      if (f) { const r = await fetch(f.url + '?v=' + Date.now(), { cache: 'no-store' }); groupId = (await r.json()).groupId; }
-    }
-    if (!groupId) {
-      await tg('sendMessage', { chat_id: userId, text: 'Botnya belum disambungkan ke grup, coba lagi nanti ya kak.' });
+    // Tombol "Ambil Key" ditekan
+    const cb = update && update.callback_query;
+    if (cb && cb.data === 'ambil_key') {
+      await tg('answerCallbackQuery', { callback_query_id: cb.id });
+      await claimKey(cb.from);
       return res.status(200).json({ ok: true });
     }
-    const member = await tg('getChatMember', { chat_id: groupId, user_id: userId });
-    const status = member && member.result && member.result.status;
-    const isMember = ['creator', 'administrator', 'member', 'restricted'].includes(status);
-    if (!isMember) {
+    if (!msg || !msg.from || msg.chat.type !== 'private') return res.status(200).json({ ok: true });
+    if (/^\/start/.test(msg.text || '')) {
       await tg('sendMessage', {
-        chat_id: userId,
-        text: 'Halo kak 🎀\n\nKamu belum join grup Telegram kami, jadi key-nya belum bisa dikirim.\n\nJoin dulu ya, terus tekan /start lagi di sini.\nJangan lupa follow saluran WhatsApp kami juga ya!'
+        chat_id: msg.from.id,
+        text: '╭─🎀 *Reseller Learning Class* 🎀─╮\n\nhai kakak manis~ 🐰\ntekan tombol di bawah buat\nambil key web belajarnya ya ✨',
+        parse_mode: 'Markdown',
+        reply_markup: { inline_keyboard: [[{ text: '🔑 Ambil Key', callback_data: 'ambil_key' }]] }
       });
       return res.status(200).json({ ok: true });
     }
-    const key = deriveKey(userId);
-    await rememberIssued(hash(key));
-    await tg('sendMessage', {
-      chat_id: userId,
-      text: '🎀 Reseller Learning Class 🎀\n\nHalo kak, ini key buat buka web belajarnya ya:\n\n🔑 ' + key + '\n\nCara pakainya:\n1. Buka https://ruang-belajar-reseller.vercel.app\n2. Masukin username Telegram kamu (' + (username || 'username kamu') + ') dan key di atas\n3. Tekan Buka Web\n\nKey ini khusus buat akun Telegram kamu, jangan disebar ya kak. Kalau hilang, tekan /start lagi di sini, nanti dikirim key yang sama. Selamat belajar! 🐰'
-    });
+    await claimKey(msg.from);
     return res.status(200).json({ ok: true });
   } catch (e) {
     return res.status(200).json({ ok: true });
