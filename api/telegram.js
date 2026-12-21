@@ -195,21 +195,30 @@ export default async function handler(req, res) {
         return res.status(200).json({ ok: true });
       }
     }
-    // Pengumuman: pesan diawali Pengumuman/📢 dari admin otomatis di-pin,
-    // pin pengumuman lama dilepas, jadi yang nempel cuma yang terbaru.
-    if (msg && msg.chat && msg.chat.type !== 'private' && msg.text && /^(pengumuman|📢)/i.test(msg.text.trim())) {
+    // Pengumuman: pesan diawali Pengumuman/📢 dari admin otomatis di-pin.
+    // Admin juga bisa balas pesan apa pun dengan /pin buat nge-pin pesan itu.
+    const pinText = (msg && (msg.text || msg.caption) || '').trim();
+    const wantsPin = msg && msg.chat && msg.chat.type !== 'private' && (/^[\s*_~>#\-]*?(pengumuman|📢)/i.test(pinText) || (/^\/pin\b/i.test(pinText) && msg.reply_to_message));
+    if (wantsPin) {
       const mem = await tg('getChatMember', { chat_id: msg.chat.id, user_id: msg.from.id });
       const st = mem && mem.result && mem.result.status;
-      if (['creator', 'administrator'].includes(st)) {
-        const { blobs } = await list({ prefix: 'data/pinned-announcement.json' });
-        const f = blobs.find(b => b.pathname === 'data/pinned-announcement.json');
-        if (f) {
-          const r = await fetch(f.url + '?v=' + Date.now(), { cache: 'no-store' });
-          const old = await r.json();
-          if (old.messageId) await tg('unpinChatMessage', { chat_id: msg.chat.id, message_id: old.messageId });
-        }
-        await tg('pinChatMessage', { chat_id: msg.chat.id, message_id: msg.message_id, disable_notification: false });
-        await put('data/pinned-announcement.json', JSON.stringify({ messageId: msg.message_id }), { access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 0 });
+      if (!['creator', 'administrator'].includes(st)) {
+        await tg('sendMessage', { chat_id: msg.chat.id, text: 'yang bisa pin cuma owner/admin grup ya kak~', reply_to_message_id: msg.message_id });
+        return res.status(200).json({ ok: true });
+      }
+      const targetId = /^\/pin\b/i.test(pinText) ? msg.reply_to_message.message_id : msg.message_id;
+      const { blobs } = await list({ prefix: 'data/pinned-announcement.json' });
+      const f = blobs.find(b => b.pathname === 'data/pinned-announcement.json');
+      if (f) {
+        const r = await fetch(f.url + '?v=' + Date.now(), { cache: 'no-store' });
+        const old = await r.json();
+        if (old.messageId && old.messageId !== targetId) await tg('unpinChatMessage', { chat_id: msg.chat.id, message_id: old.messageId });
+      }
+      const pinned = await tg('pinChatMessage', { chat_id: msg.chat.id, message_id: targetId, disable_notification: false });
+      if (pinned && pinned.ok) {
+        await put('data/pinned-announcement.json', JSON.stringify({ messageId: targetId }), { access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 0 });
+      } else {
+        await tg('sendMessage', { chat_id: msg.chat.id, text: 'Kumo belum bisa pin kakak (´-ω-`) jadikan Kumo admin grup dan nyalakan izin Pin Messages / Sematkan Pesan ya, terus coba lagi~', reply_to_message_id: msg.message_id });
       }
       return res.status(200).json({ ok: true });
     }
