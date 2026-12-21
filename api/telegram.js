@@ -81,6 +81,20 @@ async function claimKey(from) {
 }
 
 
+
+async function isOwner(userId) {
+  let gid = process.env.TELEGRAM_GROUP_ID;
+  if (!gid) {
+    const { blobs } = await list({ prefix: 'data/telegram-group.json' });
+    const f = blobs.find(b => b.pathname === 'data/telegram-group.json');
+    if (f) { const r = await fetch(f.url + '?v=' + Date.now(), { cache: 'no-store' }); gid = (await r.json()).groupId; }
+  }
+  if (!gid) return false;
+  const mem = await tg('getChatMember', { chat_id: gid, user_id: userId });
+  const st = mem && mem.result && mem.result.status;
+  return ['creator', 'administrator'].includes(st);
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method tidak didukung' });
   if (!process.env.TELEGRAM_BOT_TOKEN) {
@@ -113,7 +127,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
     // Lagu: owner kirim MP3 ke bot, tersimpan; /lagu kirim acak dari koleksi
-    if (msg && msg.from && msg.chat.type === 'private' && msg.audio) {
+    if (msg && msg.from && msg.chat.type === 'private' && msg.audio && await isOwner(msg.from.id)) {
       const { blobs } = await list({ prefix: 'data/lagu.json' });
       const f = blobs.find(b => b.pathname === 'data/lagu.json');
       let songs = [];
