@@ -27,16 +27,11 @@ export async function makeChatImage({ name, text, turn }) {
   const bh = 58 + lines.length * 34;
   const bx = Math.max(8, Math.min(W - bw - 8, cx - bw / 2));
   const by = Math.max(10, 250 - bh);
-  const tspans = lines.map((l, i) => `<text x="${bx + bw / 2}" y="${by + 84 + i * 34}" text-anchor="middle" font-family="monospace" font-weight="700" font-size="27" fill="#2b1b4b">${esc(l)}</text>`).join('');
+  const tspans = lines.map((l, i) => `<text x="${bx + bw / 2}" y="${by + 84 + i * 34}" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#2b1b4b">${esc(l)}</text>`).join('');
   const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-  <rect x="${bx + 6}" y="${by}" width="${bw - 12}" height="${bh}" fill="#fff8e6"/>
-  <rect x="${bx}" y="${by + 6}" width="${bw}" height="${bh - 12}" fill="#fff8e6"/>
-  <rect x="${bx + 6}" y="${by}" width="${bw - 12}" height="5" fill="#2b1b4b"/>
-  <rect x="${bx + 6}" y="${by + bh - 5}" width="${bw - 12}" height="5" fill="#2b1b4b"/>
-  <rect x="${bx}" y="${by + 6}" width="5" height="${bh - 12}" fill="#2b1b4b"/>
-  <rect x="${bx + bw - 5}" y="${by + 6}" width="5" height="${bh - 12}" fill="#2b1b4b"/>
-  <polygon points="${cx - 13},${by + bh} ${cx + 13},${by + bh} ${cx},${by + bh + 22}" fill="#fff8e6"/>
-  <text x="${bx + bw / 2}" y="${by + 40}" text-anchor="middle" font-family="monospace" font-weight="900" font-size="25" fill="#c2417a">${esc(String(name || 'kak').slice(0, 20))}</text>
+  <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="34" fill="rgba(255,255,255,0.96)" stroke="#ff96be" stroke-width="6"/>
+  <polygon points="${cx - 18},${by + bh - 4} ${cx + 18},${by + bh - 4} ${cx},${by + bh + 26}" fill="rgba(255,255,255,0.96)"/>
+  <text x="${bx + bw / 2}" y="${by + 42}" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="26" fill="#c2417a">${esc(String(name || 'kak').slice(0, 20))}</text>
   ${tspans}
 </svg>`;
   const baseRes = await fetch('https://ruang-belajar-reseller.vercel.app/assets/chat-scene.jpg');
