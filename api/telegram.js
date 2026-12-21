@@ -60,6 +60,20 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
     const msg = update && update.message;
+    // Member baru masuk grup: kirim video welcome + sebut namanya
+    if (msg && Array.isArray(msg.new_chat_members) && msg.new_chat_members.length) {
+      for (const m of msg.new_chat_members) {
+        if (m.is_bot) continue;
+        const mention = m.username ? '@' + m.username : '[' + (m.first_name || 'kakak') + '](tg://user?id=' + m.id + ')';
+        await tg('sendVideo', {
+          chat_id: msg.chat.id,
+          video: 'https://ruang-belajar-reseller.vercel.app/assets/welcome-grup-kumo.mp4',
+          caption: '🎀 Welcome ' + mention + ' 🎀\n\nSelamat datang di grup, kakak manis~ Senang banget kamu gabung di sini 🐰\n\nJangan lupa follow saluran WhatsApp kami ya, terus ambil key web belajarnya di @Kumoicg_bot, tekan Start di sana. Selamat belajar! 💖',
+          parse_mode: 'Markdown'
+        });
+      }
+      return res.status(200).json({ ok: true });
+    }
     if (msg && msg.chat && msg.chat.type !== 'private' && /^\/id/.test(msg.text || '')) {
       await tg('sendMessage', { chat_id: msg.chat.id, text: 'ID grup ini: ' + msg.chat.id });
       return res.status(200).json({ ok: true });
