@@ -189,6 +189,40 @@ label.l{display:block;margin-top:14px;font-weight:600;color:var(--ink);font-size
 </style>
 </head>
 <body>
+<div id="keyGate" style="position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#2B1B5E,#7C4DFF);display:grid;place-items:center;padding:20px">
+  <div style="background:#fff;border-radius:22px;padding:28px 24px;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)">
+    <div style="font-size:52px">🔑</div>
+    <h1 style="font-size:24px;margin:8px 0">Reseller Learning Class</h1>
+    <p style="color:#4A4370;font-size:15px">Web ini khusus member ya 🎀<br>Join saluran WhatsApp dulu buat dapet key, lalu masukin key-nya di bawah ini.</p>
+    <a href="https://whatsapp.com/channel/0029Vb9ax9TEquiP6zFhWj02" target="_blank" rel="noopener" style="display:block;margin:18px 0 12px;background:#25D366;color:#fff;font-weight:700;padding:13px;border-radius:12px;text-decoration:none">💬 Join Saluran WhatsApp</a>
+    <input id="keyInput" type="text" placeholder="Masukin key kamu di sini" autocomplete="off" style="width:100%;padding:13px;border:2px solid #E3DCF7;border-radius:12px;text-align:center;font-weight:700;letter-spacing:1px;text-transform:uppercase;outline:none">
+    <button id="keyBtn" style="width:100%;margin-top:12px;background:#7C4DFF;color:#fff;border:0;font-weight:700;padding:13px;border-radius:12px;cursor:pointer">Buka Web 🔓</button>
+    <p id="keyMsg" style="color:#D64550;font-size:14px;margin-top:12px;min-height:20px"></p>
+    <p style="color:#8A82AD;font-size:12.5px">Satu key hanya bisa dipakai satu orang ya.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var gate=document.getElementById('keyGate');
+  try{ if(localStorage.getItem('wb_key_ok')==='1'){ gate.remove(); return; } }catch(e){}
+  document.documentElement.style.overflow='hidden';
+  var btn=document.getElementById('keyBtn'), inp=document.getElementById('keyInput'), msg=document.getElementById('keyMsg');
+  function unlock(){
+    var key=inp.value.trim().toUpperCase();
+    if(!key){ msg.textContent='Masukin key-nya dulu ya.'; return; }
+    btn.disabled=true; btn.textContent='Mengecek key...'; msg.textContent='';
+    fetch('/api/key',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:key})})
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
+      .then(function(x){
+        if(x.ok){ try{localStorage.setItem('wb_key_ok','1')}catch(e){} gate.remove(); document.documentElement.style.overflow=''; }
+        else{ msg.textContent=(x.j&&x.j.error)||'Key salah, cek lagi ya.'; btn.disabled=false; btn.textContent='Buka Web 🔓'; }
+      })
+      .catch(function(){ msg.textContent='Gagal konek, coba lagi ya.'; btn.disabled=false; btn.textContent='Buka Web 🔓'; });
+  }
+  btn.addEventListener('click',unlock);
+  inp.addEventListener('keydown',function(e){ if(e.key==='Enter') unlock(); });
+})();
+</script>
 <div id="adminbar" class="adminbar" hidden>
   <div class="in">
     <button class="btn small" id="aAdd">+ Materi</button>
