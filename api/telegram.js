@@ -158,12 +158,17 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
     // Lagu: owner kirim MP3 ke bot, tersimpan; /lagu kirim acak dari koleksi
-    if (msg && msg.from && msg.chat.type === 'private' && msg.audio && await isOwner(msg.from.id)) {
+    const audioFile = msg && (msg.audio || (msg.document && /audio|mp3/i.test((msg.document.mime_type || '') + (msg.document.file_name || '')) ? msg.document : null));
+    if (msg && msg.from && msg.chat.type === 'private' && audioFile) {
+      if (!(await isOwner(msg.from.id))) {
+        await tg('sendMessage', { chat_id: msg.from.id, text: 'maaf kakak, yang bisa top up lagu cuma owner grup (´-ω-`)' });
+        return res.status(200).json({ ok: true });
+      }
       const { blobs } = await list({ prefix: 'data/lagu.json' });
       const f = blobs.find(b => b.pathname === 'data/lagu.json');
       let songs = [];
       if (f) { const r = await fetch(f.url + '?v=' + Date.now(), { cache: 'no-store' }); songs = await r.json(); if (!Array.isArray(songs)) songs = []; }
-      songs.push({ fileId: msg.audio.file_id, title: msg.audio.title || msg.audio.file_name || 'Lagu' });
+      songs.push({ fileId: audioFile.file_id, title: audioFile.title || audioFile.file_name || 'Lagu' });
       await put('data/lagu.json', JSON.stringify(songs), { access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 0 });
       await tg('sendMessage', { chat_id: msg.from.id, text: '🎵 lagunya sudah kusimpan, sekarang ada ' + songs.length + ' lagu. Nanti kalau ada yang ketik /lagu di grup, kukirim acak dari koleksi ini ya~' });
       return res.status(200).json({ ok: true });
