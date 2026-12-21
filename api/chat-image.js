@@ -2,7 +2,8 @@ import sharp from 'sharp';
 import GIFEncoder from 'gif-encoder-2';
 
 const esc = s => String(s || '').replace(/[<>&'"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
-const HEADS = [45, 85, 130, 180, 245, 305, 365, 420, 465];
+// Kepala 3 karakter kafe di GIF 500x300: cewek, rambut hijau, rambut gelap
+const HEADS = [186, 321, 383];
 
 function wrap(text, per) {
   const words = String(text).split(/\s+/).filter(Boolean);
@@ -17,51 +18,41 @@ function wrap(text, per) {
   return lines.slice(0, 3);
 }
 
-function bubbleSvg(W, H, cx, name, shownText) {
+// Bubble kecil putih garis hitam persis gaya video welcome,
+// pas di atas kepala karakter, huruf muncul satu-satu.
+function bubbleSvg(W, H, cx, shownText) {
   const lines = wrap(shownText, 18);
-  const bw = Math.max(64, Math.min(104, Math.max(...lines.map(l => l.length), String(name).length, 8) * 4.8 + 12));
-  const bh = 18 + Math.max(1, lines.length) * 11;
+  const bw = Math.max(70, Math.min(150, Math.max(...lines.map(l => l.length), 6) * 6.4 + 18));
+  const bh = 14 + Math.max(1, lines.length) * 14;
   const bx = Math.max(4, Math.min(W - bw - 4, cx - bw / 2));
-  const by = 14;
-  const tspans = lines.map((l, i) => `<text x="${bx + bw / 2}" y="${by + 29 + i * 11}" text-anchor="middle" font-family="monospace" font-weight="700" font-size="8.5" fill="#3a2a5e">${esc(l)}</text>`).join('');
+  const by = 96 - bh;
+  const tspans = lines.map((l, i) => `<text x="${bx + bw / 2}" y="${by + 20 + i * 14}" text-anchor="middle" font-family="monospace" font-weight="700" font-size="11" fill="#111">${esc(l)}</text>`).join('');
   return `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-  <rect x="${bx + 3}" y="${by}" width="${bw - 6}" height="${bh}" fill="rgba(255,246,222,0.88)"/>
-  <rect x="${bx}" y="${by + 3}" width="${bw}" height="${bh - 6}" fill="rgba(255,246,222,0.88)"/>
-  <rect x="${bx + 3}" y="${by}" width="${bw - 6}" height="2" fill="rgba(90,60,120,0.75)"/>
-  <rect x="${bx + 3}" y="${by + bh - 2}" width="${bw - 6}" height="2" fill="rgba(90,60,120,0.75)"/>
-  <rect x="${bx}" y="${by + 3}" width="2" height="${bh - 6}" fill="rgba(90,60,120,0.75)"/>
-  <rect x="${bx + bw - 2}" y="${by + 3}" width="2" height="${bh - 6}" fill="rgba(90,60,120,0.75)"/>
-  <polygon points="${cx - 5},${by + bh} ${cx + 5},${by + bh} ${cx},${by + bh + 8}" fill="rgba(255,246,222,0.88)"/>
-  <text x="${bx + bw / 2}" y="${by + 12}" text-anchor="middle" font-family="monospace" font-weight="900" font-size="8" fill="#c2417a">${esc(String(name || 'kak').slice(0, 18))}</text>
+  <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="#fff" stroke="#111" stroke-width="2"/>
+  <polygon points="${cx - 5},${by + bh} ${cx + 5},${by + bh} ${cx},${by + bh + 8}" fill="#fff" stroke="#111" stroke-width="2"/>
+  <rect x="${cx - 5}" y="${by + bh - 2}" width="10" height="3" fill="#fff"/>
   ${tspans}
 </svg>`;
 }
 
-// GIF ngobrol virtual: bergerak seperti video aslinya, bubble pixel kecil
-// menyatu dengan background, hurufnya muncul satu-satu seperti lagi ngetik,
-// karakter yang ngomong bergantian tiap pesan.
 export async function makeChatGif({ name, text, turn }) {
-  const W = 500, H = 288;
+  const W = 500, H = 300;
   const cx = HEADS[Math.abs(turn) % HEADS.length];
   const full = String(text || '').slice(0, 80);
   const baseRes = await fetch('https://ruang-belajar-reseller.vercel.app/assets/chat-scene.gif');
   const base = Buffer.from(await baseRes.arrayBuffer());
   const meta = await sharp(base, { animated: true }).metadata();
   const pages = meta.pages || 1;
-  const frames = [];
-  for (let i = 0; i < pages; i++) {
-    const frame = await sharp(base, { page: i }).png().toBuffer();
-    const reveal = Math.min(full.length, Math.ceil(full.length * (i + 1) / Math.max(1, pages * 0.65)));
-    const svg = bubbleSvg(W, H, cx, name, full.slice(0, reveal));
-    frames.push(await sharp(frame).composite([{ input: Buffer.from(svg), top: 0, left: 0 }]).png().toBuffer());
-  }
   const encoder = new GIFEncoder(W, H, 'neuquant', true);
   encoder.setDelay(100);
   encoder.setRepeat(0);
   encoder.start();
-  for (const f of frames) {
-    const raw = await sharp(f).ensureAlpha().raw().toBuffer();
-    encoder.addFrame(raw);
+  for (let i = 0; i < pages; i++) {
+    const frame = await sharp(base, { page: i }).resize(W, H).png().toBuffer();
+    const reveal = Math.min(full.length, Math.ceil(full.length * (i + 1) / Math.max(1, pages * 0.65)));
+    const svg = bubbleSvg(W, H, cx, full.slice(0, reveal));
+    const composed = await sharp(frame).composite([{ input: Buffer.from(svg), top: 0, left: 0 }]).ensureAlpha().raw().toBuffer();
+    encoder.addFrame(composed);
   }
   encoder.finish();
   return encoder.out.getData();
