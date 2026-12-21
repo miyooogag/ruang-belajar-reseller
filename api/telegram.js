@@ -139,11 +139,31 @@ export default async function handler(req, res) {
       if (cb.data === 'ambil_key') await claimKey(cb.from);
       return res.status(200).json({ ok: true });
     }
+    // Testimoni: member kirim foto bukti ke bot, bot posting ke grup
+    if (msg && msg.from && msg.chat.type === 'private' && Array.isArray(msg.photo) && msg.photo.length) {
+      let gid = process.env.TELEGRAM_GROUP_ID;
+      if (!gid) {
+        const { blobs } = await list({ prefix: 'data/telegram-group.json' });
+        const f = blobs.find(b => b.pathname === 'data/telegram-group.json');
+        if (f) { const r = await fetch(f.url + '?v=' + Date.now(), { cache: 'no-store' }); gid = (await r.json()).groupId; }
+      }
+      if (gid) {
+        const who = msg.from.username ? '@' + msg.from.username : (msg.from.first_name || 'kak');
+        await tg('sendPhoto', {
+          chat_id: gid,
+          photo: msg.photo[msg.photo.length - 1].file_id,
+          caption: '✦ ── ✧ ── ✦ ── ✧ ── ✦\n   ⭐ *Testimoni* ⭐\n✦ ── ✧ ── ✦ ── ✧ ── ✦\n\n   ♡ dari ' + who + '\n' + (msg.caption ? '   ♡ ' + msg.caption + '\n' : '') + '\n   ⋆｡°✩ makasih sudah jualan\n      bareng kami ✩°｡⋆',
+          parse_mode: 'Markdown'
+        });
+        await tg('sendMessage', { chat_id: msg.from.id, text: '⭐ testimonimu sudah kuposting ke grup, makasih ya kak~ 🐰' });
+      }
+      return res.status(200).json({ ok: true });
+    }
     if (!msg || !msg.from || msg.chat.type !== 'private') return res.status(200).json({ ok: true });
     if (/^\/start/.test(msg.text || '')) {
       await tg('sendMessage', {
         chat_id: msg.from.id,
-        text: '╭─🎀 *Reseller Learning Class* 🎀─╮\n\nhai kak~ 🐰\ntekan tombol di bawah buat\nambil key web belajarnya ya ✨',
+        text: '╭─🎀 *Reseller Learning Class* 🎀─╮\n\nhai kak~ 🐰\ntekan tombol di bawah buat\nambil key web belajarnya ya ✨\n\n⭐ mau kirim testimoni?\nkirim foto buktinya ke sini aja,\nnanti kuposting ke grup~',
         parse_mode: 'Markdown',
         reply_markup: { inline_keyboard: [[{ text: '🔑 Ambil Key', callback_data: 'ambil_key' }]] }
       });
