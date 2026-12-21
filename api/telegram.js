@@ -112,8 +112,28 @@ export default async function handler(req, res) {
       }
       return res.status(200).json({ ok: true });
     }
+    // Lagu: owner kirim MP3 ke bot, tersimpan; /lagu kirim acak dari koleksi
+    if (msg && msg.from && msg.chat.type === 'private' && msg.audio) {
+      const { blobs } = await list({ prefix: 'data/lagu.json' });
+      const f = blobs.find(b => b.pathname === 'data/lagu.json');
+      let songs = [];
+      if (f) { const r = await fetch(f.url + '?v=' + Date.now(), { cache: 'no-store' }); songs = await r.json(); if (!Array.isArray(songs)) songs = []; }
+      songs.push({ fileId: msg.audio.file_id, title: msg.audio.title || msg.audio.file_name || 'Lagu' });
+      await put('data/lagu.json', JSON.stringify(songs), { access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 0 });
+      await tg('sendMessage', { chat_id: msg.from.id, text: '🎵 lagunya sudah kusimpan, sekarang ada ' + songs.length + ' lagu. Nanti kalau ada yang ketik /lagu di grup, kukirim acak dari koleksi ini ya~' });
+      return res.status(200).json({ ok: true });
+    }
     if (msg && msg.text && /^\/lagu/.test(msg.text.trim())) {
-      await tg('sendAudio', { chat_id: msg.chat.id, audio: 'https://ruang-belajar-reseller.vercel.app/assets/lagu/lagu-kumo.mp3', title: 'Lagu Kumo', performer: 'Kumo Collective', caption: '🎵 lagu buat nemenin jualan~' });
+      const { blobs } = await list({ prefix: 'data/lagu.json' });
+      const f = blobs.find(b => b.pathname === 'data/lagu.json');
+      let songs = [];
+      if (f) { const r = await fetch(f.url + '?v=' + Date.now(), { cache: 'no-store' }); songs = await r.json(); if (!Array.isArray(songs)) songs = []; }
+      if (songs.length) {
+        const song = songs[Math.floor(Math.random() * songs.length)];
+        await tg('sendAudio', { chat_id: msg.chat.id, audio: song.fileId, caption: '🎵 ' + song.title + ' — buat nemenin jualan~' });
+      } else {
+        await tg('sendMessage', { chat_id: msg.chat.id, text: '🎵 koleksi lagunya masih kosong, owner belum kirim MP3 ke bot~' });
+      }
       return res.status(200).json({ ok: true });
     }
     // Price list Kumo: ketik .capcut .canva .netflix dst, listnya keluar
