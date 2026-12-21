@@ -90,13 +90,19 @@ async function gameState(read) {
 }
 const gameMenu = { inline_keyboard: [
   [{ text: '✂️ Suit', callback_data: 'game_suit' }, { text: '🎲 Tebak Angka', callback_data: 'game_tebak' }],
-  [{ text: '🎰 Slot', callback_data: 'game_slot' }, { text: '🔑 Ambil Key', callback_data: 'ambil_key' }]
+  [{ text: '🎰 Slot', callback_data: 'game_slot' }, { text: '🐰 Tangkap Kelinci', callback_data: 'game_card' }],
+  [{ text: '🔑 Ambil Key', callback_data: 'ambil_key' }]
 ]};
 async function gameAction(cb) {
   const uid = cb.from.id, data = cb.data || '';
   const send = (text, markup) => tg('sendMessage', { chat_id: uid, text, parse_mode: 'Markdown', reply_markup: markup || gameMenu });
   if (data === 'game_menu') {
     return send('✦ ── ✧ ── ✦ ── ✧ ── ✦\n   🎮 *Main Game* 🎮\n✦ ── ✧ ── ✦ ── ✧ ── ✦\n\n   ♡ hai kak~ 🐰\n   ♡ mau main yang mana?');
+  }
+  if (data === 'game_card') {
+    const r = await tg('sendGame', { chat_id: uid, game_short_name: 'tangkap_kelinci' });
+    if (!r || !r.ok) return send('🐰 gamenya lagi disiapkan, coba lagi nanti ya kak~');
+    return;
   }
   if (data === 'game_suit') {
     return send('✂️ *Suit* ✂️\n\npilih jagoanmu, kak~', { inline_keyboard: [[
@@ -186,6 +192,10 @@ export default async function handler(req, res) {
     }
     // Tombol "Ambil Key" ditekan
     const cb = update && update.callback_query;
+    if (cb && cb.game_short_name) {
+      await tg('answerCallbackQuery', { callback_query_id: cb.id, url: 'https://ruang-belajar-reseller.vercel.app/game.html' });
+      return res.status(200).json({ ok: true });
+    }
     if (cb) {
       await tg('answerCallbackQuery', { callback_query_id: cb.id });
       if (cb.data === 'ambil_key') await claimKey(cb.from);
