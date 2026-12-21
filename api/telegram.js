@@ -121,7 +121,7 @@ export default async function handler(req, res) {
         ['✨ Hari ini sudah dapat orderan belum?', ['Sudah dong', 'Belum, masih usaha', 'Baru mau mulai']]
       ];
       const [q, opts] = polls[Math.floor(Math.random() * polls.length)];
-      await tg('sendPoll', { chat_id: msg.chat.id, question: q, options: opts, is_anonymous: false });
+      await tg('sendPoll', { chat_id: msg.chat.id, question: q, options: opts, is_anonymous: true });
       return res.status(200).json({ ok: true });
     }
     if (msg && msg.chat && msg.chat.type !== 'private' && /^\/id/.test(msg.text || '')) {
