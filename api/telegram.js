@@ -111,6 +111,17 @@ export default async function handler(req, res) {
       }
       return res.status(200).json({ ok: true });
     }
+    // Anti spam: hapus pesan berisi link/username promosi dari bukan admin
+    if (msg && msg.chat && msg.chat.type !== 'private' && msg.text && !msg.from.is_bot && /(https?:\/\/|t\.me\/|wa\.me\/|bit\.ly|@[A-Za-z0-9_]{4,})/i.test(msg.text)) {
+      const mem = await tg('getChatMember', { chat_id: msg.chat.id, user_id: msg.from.id });
+      const st = mem && mem.result && mem.result.status;
+      if (!['creator', 'administrator'].includes(st)) {
+        await tg('deleteMessage', { chat_id: msg.chat.id, message_id: msg.message_id });
+        const who = msg.from.username ? '@' + msg.from.username : (msg.from.first_name || 'kak');
+        await tg('sendMessage', { chat_id: msg.chat.id, text: '🛡️ hai ' + who + ', pesanmu kuhapus ya karena ada link/username promosi. Di grup ini nggak boleh spam jualan, makasih pengertiannya~ 🐰' });
+        return res.status(200).json({ ok: true });
+      }
+    }
     if (msg && msg.chat && msg.chat.type !== 'private' && /^\/polling/.test(msg.text || '')) {
       const polls = [
         ['📱 APK apa yang paling laku minggu ini?', ['Canva', 'Netflix', 'CapCut', 'Alight Motion']],
